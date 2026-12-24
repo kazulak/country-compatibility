@@ -319,6 +319,32 @@
     "unit": "EF EPI score",
     "transform": "Linear fixed anchor: EF EPI 650 = 0.0 (no barrier), 350 = 10.0 (very high barrier). The 7 primary/native English-speaking countries excluded by EF EPI (AUS, CAN, GBR, IRL, NZL, SGP, USA) are assigned score 0.0 with raw = null.",
     "invertedInSite": true
+   },
+   "largest_city_scale": {
+    "source": "World Bank, WDI (UN WUP); smaller states via CIA World Factbook; Taiwan via Taiwan MOI",
+    "shortSource": "WB",
+    "sourceUrl": "https://data.worldbank.org/indicator/EN.URB.LCTY",
+    "license": "CC BY 4.0",
+    "indicators": [
+     "EN.URB.LCTY"
+    ],
+    "measure": "Population in the largest urban agglomeration",
+    "unit": "people",
+    "transform": "Log scale: 100,000 or less = 0, 1M = 5, 10M or more = 10.",
+    "invertedInSite": false
+   },
+   "countryside_space": {
+    "source": "World Bank, WDI (Taiwan: Taiwan MOI; Kosovo: WB / CIA Factbook)",
+    "shortSource": "WB",
+    "sourceUrl": "https://data.worldbank.org/indicator/EN.POP.DNST",
+    "license": "CC BY 4.0",
+    "indicators": [
+     "EN.POP.DNST"
+    ],
+    "measure": "Population density (people per sq. km of land area), inverted to open space",
+    "unit": "people/km²",
+    "transform": "Inverted log scale: 3 people/km² or less = 10 (most open space), 30 = 6.7, 300 = 3.3, 3,000 or more = 0.",
+    "invertedInSite": false
    }
   },
   "facts": {
@@ -331,6 +357,11 @@
     "source": "World Bank, WDI (Taiwan: IMF WEO)",
     "indicator": "NY.GDP.PCAP.PP.CD",
     "measure": "GDP per capita, PPP (current international $)"
+   },
+   "urbanPct": {
+    "source": "World Bank, WDI (Taiwan: CIA World Factbook)",
+    "indicator": "SP.URB.TOTL.IN.ZS",
+    "measure": "Urban population (% of total)"
    }
   }
  },
@@ -466,6 +497,17 @@
      "raw": 605,
      "year": 2026,
      "score": 1.5
+    },
+    "largest_city_scale": {
+     "raw": 3028268,
+     "year": 2025,
+     "score": 7.4,
+     "cityName": "Lisbon"
+    },
+    "countryside_space": {
+     "raw": 123.3,
+     "year": 2024,
+     "score": 4.6
     }
    },
    "facts": {
@@ -476,6 +518,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 50637,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 61.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -612,6 +659,17 @@
      "raw": 539,
      "year": 2026,
      "score": 3.7
+    },
+    "largest_city_scale": {
+     "raw": 6810530,
+     "year": 2025,
+     "score": 9.2,
+     "cityName": "Madrid"
+    },
+    "countryside_space": {
+     "raw": 97.8,
+     "year": 2024,
+     "score": 5.0
     }
    },
    "facts": {
@@ -622,6 +680,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 59964,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 80.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -758,6 +821,17 @@
      "raw": 611,
      "year": 2026,
      "score": 1.3
+    },
+    "largest_city_scale": {
+     "raw": 3580188,
+     "year": 2025,
+     "score": 7.8,
+     "cityName": "Berlin"
+    },
+    "countryside_space": {
+     "raw": 239.0,
+     "year": 2024,
+     "score": 3.7
     }
    },
    "facts": {
@@ -768,6 +842,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 76387,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 82.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -904,6 +983,17 @@
      "raw": 450,
      "year": 2026,
      "score": 6.7
+    },
+    "largest_city_scale": {
+     "raw": 37036204,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Tokyo"
+    },
+    "countryside_space": {
+     "raw": 340.1,
+     "year": 2024,
+     "score": 3.2
     }
    },
    "facts": {
@@ -914,6 +1004,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 55422,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 92.3,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1053,6 +1148,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 6491286,
+     "year": 2025,
+     "score": 9.1,
+     "cityName": "Toronto"
+    },
+    "countryside_space": {
+     "raw": 4.7,
+     "year": 2024,
+     "score": 9.4
     }
    },
    "facts": {
@@ -1063,6 +1169,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 66783,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 82.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1202,6 +1313,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 5391886,
+     "year": 2025,
+     "score": 8.7,
+     "cityName": "Melbourne"
+    },
+    "countryside_space": {
+     "raw": 3.5,
+     "year": 2024,
+     "score": 9.8
     }
    },
    "facts": {
@@ -1212,6 +1334,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 72198,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 87.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1343,6 +1470,17 @@
      "raw": 406,
      "year": 2026,
      "score": 8.1
+    },
+    "largest_city_scale": {
+     "raw": 11391704,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Bangkok"
+    },
+    "countryside_space": {
+     "raw": 140.3,
+     "year": 2024,
+     "score": 4.4
     }
    },
    "facts": {
@@ -1353,6 +1491,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 26250,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 62.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1489,6 +1632,17 @@
      "raw": 488,
      "year": 2026,
      "score": 5.4
+    },
+    "largest_city_scale": {
+     "raw": 1502635,
+     "year": 2025,
+     "score": 5.9,
+     "cityName": "San José"
+    },
+    "countryside_space": {
+     "raw": 101.5,
+     "year": 2024,
+     "score": 4.9
     }
    },
    "facts": {
@@ -1499,6 +1653,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 33815,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 79.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1635,6 +1794,17 @@
      "raw": 586,
      "year": 2026,
      "score": 2.1
+    },
+    "largest_city_scale": {
+     "raw": 1354892,
+     "year": 2025,
+     "score": 5.7,
+     "cityName": "Helsinki"
+    },
+    "countryside_space": {
+     "raw": 18.5,
+     "year": 2024,
+     "score": 7.4
     }
    },
    "facts": {
@@ -1645,6 +1815,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 66193,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 74.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1781,6 +1956,17 @@
      "raw": 557,
      "year": 2026,
      "score": 3.1
+    },
+    "largest_city_scale": {
+     "raw": 1455098,
+     "year": 2025,
+     "score": 5.8,
+     "cityName": "Zürich"
+    },
+    "countryside_space": {
+     "raw": 228.0,
+     "year": 2024,
+     "score": 3.7
     }
    },
    "facts": {
@@ -1791,6 +1977,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 102567,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 85.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -1930,6 +2121,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 19154024,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "New York"
+    },
+    "countryside_space": {
+     "raw": 37.2,
+     "year": 2024,
+     "score": 6.4
     }
    },
    "facts": {
@@ -1940,6 +2142,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 90027,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 80.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2079,6 +2286,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 9840742,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "London"
+    },
+    "countryside_space": {
+     "raw": 286.4,
+     "year": 2024,
+     "score": 3.4
     }
    },
    "facts": {
@@ -2089,6 +2307,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 64693,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 83.3,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2225,6 +2448,17 @@
      "raw": 609,
      "year": 2026,
      "score": 1.4
+    },
+    "largest_city_scale": {
+     "raw": 1189205,
+     "year": 2025,
+     "score": 5.4,
+     "cityName": "Amsterdam"
+    },
+    "countryside_space": {
+     "raw": 534.4,
+     "year": 2024,
+     "score": 2.5
     }
    },
    "facts": {
@@ -2235,6 +2469,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 86665,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 95.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2374,6 +2613,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 6157267,
+     "year": 2025,
+     "score": 8.9,
+     "cityName": "Singapore"
+    },
+    "countryside_space": {
+     "raw": 8329.0,
+     "year": 2024,
+     "score": 0.0
     }
    },
    "facts": {
@@ -2384,6 +2634,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 163354,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 100.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2523,6 +2778,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 1711127,
+     "year": 2025,
+     "score": 6.2,
+     "cityName": "Auckland"
+    },
+    "countryside_space": {
+     "raw": 20.1,
+     "year": 2024,
+     "score": 7.2
     }
    },
    "facts": {
@@ -2533,6 +2799,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 57350,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 84.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2669,6 +2940,17 @@
      "raw": 431,
      "year": 2026,
      "score": 7.3
+    },
+    "largest_city_scale": {
+     "raw": 22752414,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Mexico City"
+    },
+    "countryside_space": {
+     "raw": 67.3,
+     "year": 2024,
+     "score": 5.5
     }
    },
    "facts": {
@@ -2679,6 +2961,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 25902,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 80.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2815,6 +3102,17 @@
      "raw": 541,
      "year": 2026,
      "score": 3.6
+    },
+    "largest_city_scale": {
+     "raw": 4347104,
+     "year": 2025,
+     "score": 8.2,
+     "cityName": "Rome"
+    },
+    "countryside_space": {
+     "raw": 199.4,
+     "year": 2024,
+     "score": 3.9
     }
    },
    "facts": {
@@ -2825,6 +3123,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 62967,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 69.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -2961,6 +3264,17 @@
      "raw": 530,
      "year": 2026,
      "score": 4.0
+    },
+    "largest_city_scale": {
+     "raw": 11346802,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Paris"
+    },
+    "countryside_space": {
+     "raw": 127.6,
+     "year": 2024,
+     "score": 4.6
     }
    },
    "facts": {
@@ -2971,6 +3285,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 63974,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 78.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3097,6 +3416,17 @@
      "raw": 489,
      "year": 2026,
      "score": 5.4
+    },
+    "largest_city_scale": {
+     "raw": 9816318,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Ho Chi Minh City"
+    },
+    "countryside_space": {
+     "raw": 322.2,
+     "year": 2024,
+     "score": 3.2
     }
    },
    "facts": {
@@ -3107,6 +3437,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 18088,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 38.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3243,6 +3578,17 @@
      "raw": 603,
      "year": 2026,
      "score": 1.6
+    },
+    "largest_city_scale": {
+     "raw": 1115584,
+     "year": 2025,
+     "score": 5.2,
+     "cityName": "Oslo"
+    },
+    "countryside_space": {
+     "raw": 15.3,
+     "year": 2024,
+     "score": 7.6
     }
    },
    "facts": {
@@ -3253,6 +3599,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 104044,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 83.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3389,6 +3740,17 @@
      "raw": 613,
      "year": 2026,
      "score": 1.2
+    },
+    "largest_city_scale": {
+     "raw": 2005497,
+     "year": 2025,
+     "score": 6.5,
+     "cityName": "Vienna"
+    },
+    "countryside_space": {
+     "raw": 111.2,
+     "year": 2024,
+     "score": 4.8
     }
    },
    "facts": {
@@ -3399,6 +3761,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 77597,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 69.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3535,6 +3902,17 @@
      "raw": 597,
      "year": 2026,
      "score": 1.8
+    },
+    "largest_city_scale": {
+     "raw": 2141515,
+     "year": 2025,
+     "score": 6.7,
+     "cityName": "Brussels"
+    },
+    "countryside_space": {
+     "raw": 388.6,
+     "year": 2024,
+     "score": 3.0
     }
    },
    "facts": {
@@ -3545,6 +3923,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 74816,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 87.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3681,6 +4064,17 @@
      "raw": 615,
      "year": 2026,
      "score": 1.2
+    },
+    "largest_city_scale": {
+     "raw": 1737765,
+     "year": 2025,
+     "score": 6.2,
+     "cityName": "Stockholm"
+    },
+    "countryside_space": {
+     "raw": 26.0,
+     "year": 2024,
+     "score": 6.9
     }
    },
    "facts": {
@@ -3691,6 +4085,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 73347,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 89.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3827,6 +4226,17 @@
      "raw": 612,
      "year": 2026,
      "score": 1.3
+    },
+    "largest_city_scale": {
+     "raw": 1400736,
+     "year": 2025,
+     "score": 5.7,
+     "cityName": "Copenhagen"
+    },
+    "countryside_space": {
+     "raw": 149.4,
+     "year": 2024,
+     "score": 4.3
     }
    },
    "facts": {
@@ -3837,6 +4247,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 84733,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 88.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -3976,6 +4391,17 @@
      "note": "Primary / native English-speaking country",
      "source": "Native English",
      "shortSource": "Native"
+    },
+    "largest_city_scale": {
+     "raw": 1299109,
+     "year": 2025,
+     "score": 5.6,
+     "cityName": "Dublin"
+    },
+    "countryside_space": {
+     "raw": 78.3,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -3986,6 +4412,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 146528,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 64.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4117,6 +4548,20 @@
      "raw": 219.7,
      "year": 2021,
      "score": 1.0
+    },
+    "largest_city_scale": {
+     "raw": 216000,
+     "year": 2018,
+     "score": 1.7,
+     "cityName": "Reykjavík",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 3.8,
+     "year": 2024,
+     "score": 9.6
     }
    },
    "facts": {
@@ -4127,6 +4572,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 83299,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 94.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4263,6 +4713,17 @@
      "raw": 595,
      "year": 2026,
      "score": 1.8
+    },
+    "largest_city_scale": {
+     "raw": 3155318,
+     "year": 2025,
+     "score": 7.5,
+     "cityName": "Athens"
+    },
+    "countryside_space": {
+     "raw": 80.5,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -4273,6 +4734,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 45458,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 79.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4409,6 +4875,17 @@
      "raw": 608,
      "year": 2026,
      "score": 1.4
+    },
+    "largest_city_scale": {
+     "raw": 684359,
+     "year": 2025,
+     "score": 4.2,
+     "cityName": "Zagreb"
+    },
+    "countryside_space": {
+     "raw": 69.1,
+     "year": 2024,
+     "score": 5.5
     }
    },
    "facts": {
@@ -4419,6 +4896,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 51538,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 57.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4555,6 +5037,17 @@
      "raw": 569,
      "year": 2026,
      "score": 2.7
+    },
+    "largest_city_scale": {
+     "raw": 1331935,
+     "year": 2025,
+     "score": 5.6,
+     "cityName": "Prague"
+    },
+    "countryside_space": {
+     "raw": 141.3,
+     "year": 2024,
+     "score": 4.4
     }
    },
    "facts": {
@@ -4565,6 +5058,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 60344,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 72.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4701,6 +5199,17 @@
      "raw": 587,
      "year": 2026,
      "score": 2.1
+    },
+    "largest_city_scale": {
+     "raw": 1800233,
+     "year": 2025,
+     "score": 6.3,
+     "cityName": "Warsaw"
+    },
+    "countryside_space": {
+     "raw": 119.4,
+     "year": 2024,
+     "score": 4.7
     }
    },
    "facts": {
@@ -4711,6 +5220,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 54591,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 60.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4847,6 +5361,17 @@
      "raw": 585,
      "year": 2026,
      "score": 2.2
+    },
+    "largest_city_scale": {
+     "raw": 1782243,
+     "year": 2025,
+     "score": 6.3,
+     "cityName": "Budapest"
+    },
+    "countryside_space": {
+     "raw": 104.8,
+     "year": 2024,
+     "score": 4.9
     }
    },
    "facts": {
@@ -4857,6 +5382,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 49839,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 70.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -4993,6 +5523,17 @@
      "raw": 593,
      "year": 2026,
      "score": 1.9
+    },
+    "largest_city_scale": {
+     "raw": 1758699,
+     "year": 2025,
+     "score": 6.2,
+     "cityName": "Bucharest"
+    },
+    "countryside_space": {
+     "raw": 82.8,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -5003,6 +5544,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 51195,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 52.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5134,6 +5680,17 @@
      "raw": 118.9,
      "year": 2021,
      "score": 3.1
+    },
+    "largest_city_scale": {
+     "raw": 457657,
+     "year": 2025,
+     "score": 3.3,
+     "cityName": "Tallinn"
+    },
+    "countryside_space": {
+     "raw": 32.1,
+     "year": 2024,
+     "score": 6.6
     }
    },
    "facts": {
@@ -5144,6 +5701,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 52466,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 70.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5280,6 +5842,17 @@
      "raw": 592,
      "year": 2026,
      "score": 1.9
+    },
+    "largest_city_scale": {
+     "raw": 615764,
+     "year": 2025,
+     "score": 3.9,
+     "cityName": "Riga"
+    },
+    "countryside_space": {
+     "raw": 30.0,
+     "year": 2024,
+     "score": 6.7
     }
    },
    "facts": {
@@ -5290,6 +5863,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 46682,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 68.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5426,6 +6004,17 @@
      "raw": 552,
      "year": 2026,
      "score": 3.3
+    },
+    "largest_city_scale": {
+     "raw": 541517,
+     "year": 2025,
+     "score": 3.7,
+     "cityName": "Vilnius"
+    },
+    "countryside_space": {
+     "raw": 46.1,
+     "year": 2024,
+     "score": 6.0
     }
    },
    "facts": {
@@ -5436,6 +6025,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 57407,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 69.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5567,6 +6161,20 @@
      "raw": 110.5,
      "year": 2021,
      "score": 3.3
+    },
+    "largest_city_scale": {
+     "raw": 269000,
+     "year": 2018,
+     "score": 2.1,
+     "cityName": "Nicosia",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 147.0,
+     "year": 2024,
+     "score": 4.4
     }
    },
    "facts": {
@@ -5577,6 +6185,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 67815,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 66.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5703,6 +6316,20 @@
      "raw": 87.5,
      "year": 2021,
      "score": 4.1
+    },
+    "largest_city_scale": {
+     "raw": 213000,
+     "year": 2018,
+     "score": 1.6,
+     "cityName": "Valletta",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 1805.0,
+     "year": 2024,
+     "score": 0.7
     }
    },
    "facts": {
@@ -5713,6 +6340,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 72347,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 95.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5849,6 +6481,17 @@
      "raw": 515,
      "year": 2026,
      "score": 4.5
+    },
+    "largest_city_scale": {
+     "raw": 10025770,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Seoul"
+    },
+    "countryside_space": {
+     "raw": 530.2,
+     "year": 2024,
+     "score": 2.5
     }
    },
    "facts": {
@@ -5859,6 +6502,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 63441,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 81.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -5986,6 +6634,23 @@
      "source": "Taiwan FANCA",
      "shortSource": "Gov",
      "sourceUrl": "https://www.forest.gov.tw/"
+    },
+    "largest_city_scale": {
+     "raw": 6806812,
+     "year": 2025,
+     "score": 9.2,
+     "cityName": "Taipei–Keelung",
+     "source": "Taiwan MOI",
+     "shortSource": "Gov",
+     "sourceUrl": "https://www.ris.gov.tw/"
+    },
+    "countryside_space": {
+     "raw": 643.7,
+     "year": 2025,
+     "score": 2.2,
+     "source": "Taiwan MOI",
+     "shortSource": "Gov",
+     "sourceUrl": "https://www.ris.gov.tw/"
     }
    },
    "facts": {
@@ -6000,6 +6665,12 @@
      "year": 2025,
      "source": "IMF WEO",
      "sourceUrl": "https://www.imf.org/external/datamapper/PPPPC@WEO/TWN"
+    },
+    "urbanPct": {
+     "value": 80.1,
+     "year": 2023,
+     "source": "CIA World Factbook",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
     }
    }
   },
@@ -6134,6 +6805,17 @@
      "raw": 574,
      "year": 2026,
      "score": 2.5
+    },
+    "largest_city_scale": {
+     "raw": 9000280,
+     "year": 2025,
+     "score": 9.8,
+     "cityName": "Kuala Lumpur"
+    },
+    "countryside_space": {
+     "raw": 108.2,
+     "year": 2024,
+     "score": 4.8
     }
    },
    "facts": {
@@ -6144,6 +6826,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 41529,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 77.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -6280,6 +6967,17 @@
      "raw": 469,
      "year": 2026,
      "score": 6.0
+    },
+    "largest_city_scale": {
+     "raw": 11634078,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Jakarta"
+    },
+    "countryside_space": {
+     "raw": 149.8,
+     "year": 2024,
+     "score": 4.3
     }
    },
    "facts": {
@@ -6290,6 +6988,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 17660,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 59.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -6426,6 +7129,17 @@
      "raw": 565,
      "year": 2026,
      "score": 2.8
+    },
+    "largest_city_scale": {
+     "raw": 15230559,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Manila"
+    },
+    "countryside_space": {
+     "raw": 388.5,
+     "year": 2024,
+     "score": 3.0
     }
    },
    "facts": {
@@ -6436,6 +7150,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 12577,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 55.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -6572,6 +7291,17 @@
      "raw": 479,
      "year": 2026,
      "score": 5.7
+    },
+    "largest_city_scale": {
+     "raw": 34665569,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Delhi"
+    },
+    "countryside_space": {
+     "raw": 488.0,
+     "year": 2024,
+     "score": 2.6
     }
    },
    "facts": {
@@ -6582,6 +7312,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 11825,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 35.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -6718,6 +7453,17 @@
      "raw": 484,
      "year": 2026,
      "score": 5.5
+    },
+    "largest_city_scale": {
+     "raw": 16236703,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Istanbul"
+    },
+    "countryside_space": {
+     "raw": 111.1,
+     "year": 2024,
+     "score": 4.8
     }
    },
    "facts": {
@@ -6728,6 +7474,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 45446,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 89.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -6864,6 +7615,17 @@
      "raw": 482,
      "year": 2026,
      "score": 5.6
+    },
+    "largest_city_scale": {
+     "raw": 3094643,
+     "year": 2025,
+     "score": 7.5,
+     "cityName": "Dubai"
+    },
+    "countryside_space": {
+     "raw": 154.7,
+     "year": 2024,
+     "score": 4.3
     }
    },
    "facts": {
@@ -6874,6 +7636,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 84730,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 86.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7010,6 +7777,17 @@
      "raw": 588,
      "year": 2026,
      "score": 2.1
+    },
+    "largest_city_scale": {
+     "raw": 6444575,
+     "year": 2025,
+     "score": 9.0,
+     "cityName": "Johannesburg"
+    },
+    "countryside_space": {
+     "raw": 52.8,
+     "year": 2024,
+     "score": 5.8
     }
    },
    "facts": {
@@ -7020,6 +7798,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 16540,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 63.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7156,6 +7939,17 @@
      "raw": 582,
      "year": 2026,
      "score": 2.3
+    },
+    "largest_city_scale": {
+     "raw": 5766989,
+     "year": 2025,
+     "score": 8.8,
+     "cityName": "Nairobi"
+    },
+    "countryside_space": {
+     "raw": 97.2,
+     "year": 2024,
+     "score": 5.0
     }
    },
    "facts": {
@@ -7166,6 +7960,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 7016,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 32.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7302,6 +8101,17 @@
      "raw": 492,
      "year": 2026,
      "score": 5.3
+    },
+    "largest_city_scale": {
+     "raw": 4012307,
+     "year": 2025,
+     "score": 8.0,
+     "cityName": "Casablanca"
+    },
+    "countryside_space": {
+     "raw": 85.3,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -7312,6 +8122,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 11215,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 63.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7438,6 +8253,17 @@
      "raw": 452,
      "year": 2026,
      "score": 6.6
+    },
+    "largest_city_scale": {
+     "raw": 23074225,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Cairo"
+    },
+    "countryside_space": {
+     "raw": 117.1,
+     "year": 2024,
+     "score": 4.7
     }
    },
    "facts": {
@@ -7448,6 +8274,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 20204,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 42.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7584,6 +8415,17 @@
      "raw": 469,
      "year": 2026,
      "score": 6.0
+    },
+    "largest_city_scale": {
+     "raw": 22990007,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "São Paulo"
+    },
+    "countryside_space": {
+     "raw": 25.4,
+     "year": 2024,
+     "score": 6.9
     }
    },
    "facts": {
@@ -7594,6 +8436,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 23433,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 88.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7730,6 +8577,17 @@
      "raw": 563,
      "year": 2026,
      "score": 2.9
+    },
+    "largest_city_scale": {
+     "raw": 15752275,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Buenos Aires"
+    },
+    "countryside_space": {
+     "raw": 16.7,
+     "year": 2024,
+     "score": 7.5
     }
    },
    "facts": {
@@ -7740,6 +8598,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 32616,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 92.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -7876,6 +8739,17 @@
      "raw": 521,
      "year": 2026,
      "score": 4.3
+    },
+    "largest_city_scale": {
+     "raw": 6999457,
+     "year": 2025,
+     "score": 9.2,
+     "cityName": "Santiago"
+    },
+    "countryside_space": {
+     "raw": 26.6,
+     "year": 2024,
+     "score": 6.8
     }
    },
    "facts": {
@@ -7886,6 +8760,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 37774,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 89.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8022,6 +8901,17 @@
      "raw": 481,
      "year": 2026,
      "score": 5.6
+    },
+    "largest_city_scale": {
+     "raw": 11795829,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Bogotá"
+    },
+    "countryside_space": {
+     "raw": 47.7,
+     "year": 2024,
+     "score": 6.0
     }
    },
    "facts": {
@@ -8032,6 +8922,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 22625,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 78.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8168,6 +9063,17 @@
      "raw": 523,
      "year": 2026,
      "score": 4.2
+    },
+    "largest_city_scale": {
+     "raw": 11517333,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Lima"
+    },
+    "countryside_space": {
+     "raw": 26.7,
+     "year": 2024,
+     "score": 6.8
     }
    },
    "facts": {
@@ -8178,6 +9084,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 18816,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 85.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8314,6 +9225,17 @@
      "raw": 547,
      "year": 2026,
      "score": 3.4
+    },
+    "largest_city_scale": {
+     "raw": 1788172,
+     "year": 2025,
+     "score": 6.3,
+     "cityName": "Montevideo"
+    },
+    "countryside_space": {
+     "raw": 19.4,
+     "year": 2024,
+     "score": 7.3
     }
    },
    "facts": {
@@ -8324,6 +9246,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 38315,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 95.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8460,6 +9387,17 @@
      "raw": 485,
      "year": 2026,
      "score": 5.5
+    },
+    "largest_city_scale": {
+     "raw": 2054541,
+     "year": 2025,
+     "score": 6.6,
+     "cityName": "Panama City"
+    },
+    "countryside_space": {
+     "raw": 60.9,
+     "year": 2024,
+     "score": 5.6
     }
    },
    "facts": {
@@ -8470,6 +9408,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 43913,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 66.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8606,6 +9549,17 @@
      "raw": 441,
      "year": 2026,
      "score": 7.0
+    },
+    "largest_city_scale": {
+     "raw": 3244749,
+     "year": 2025,
+     "score": 7.6,
+     "cityName": "Guayaquil"
+    },
+    "countryside_space": {
+     "raw": 73.0,
+     "year": 2024,
+     "score": 5.4
     }
    },
    "facts": {
@@ -8616,6 +9570,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 16757,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 63.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8752,6 +9711,17 @@
      "raw": 500,
      "year": 2026,
      "score": 5.0
+    },
+    "largest_city_scale": {
+     "raw": 3648106,
+     "year": 2025,
+     "score": 7.8,
+     "cityName": "Santo Domingo"
+    },
+    "countryside_space": {
+     "raw": 237.1,
+     "year": 2024,
+     "score": 3.7
     }
    },
    "facts": {
@@ -8762,6 +9732,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 28721,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 72.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -8898,6 +9873,17 @@
      "raw": 540,
      "year": 2026,
      "score": 3.7
+    },
+    "largest_city_scale": {
+     "raw": 1087022,
+     "year": 2025,
+     "score": 5.2,
+     "cityName": "Tbilisi"
+    },
+    "countryside_space": {
+     "raw": 68.5,
+     "year": 2024,
+     "score": 5.5
     }
    },
    "facts": {
@@ -8908,6 +9894,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 29682,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 61.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9044,6 +10035,17 @@
      "raw": 519,
      "year": 2026,
      "score": 4.4
+    },
+    "largest_city_scale": {
+     "raw": 1100237,
+     "year": 2025,
+     "score": 5.2,
+     "cityName": "Yerevan"
+    },
+    "countryside_space": {
+     "raw": 107.6,
+     "year": 2024,
+     "score": 4.8
     }
    },
    "facts": {
@@ -9054,6 +10056,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 24732,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 65.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9190,6 +10197,17 @@
      "raw": 424,
      "year": 2026,
      "score": 7.5
+    },
+    "largest_city_scale": {
+     "raw": 2042036,
+     "year": 2025,
+     "score": 6.6,
+     "cityName": "Almaty"
+    },
+    "countryside_space": {
+     "raw": 7.6,
+     "year": 2024,
+     "score": 8.6
     }
    },
    "facts": {
@@ -9200,6 +10218,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 44293,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 62.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9336,6 +10359,17 @@
      "raw": 526,
      "year": 2026,
      "score": 4.1
+    },
+    "largest_city_scale": {
+     "raw": 4568533,
+     "year": 2025,
+     "score": 8.3,
+     "cityName": "Tel Aviv"
+    },
+    "countryside_space": {
+     "raw": 462.2,
+     "year": 2024,
+     "score": 2.7
     }
    },
    "facts": {
@@ -9346,6 +10380,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 60286,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 91.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9482,6 +10521,17 @@
      "raw": 406,
      "year": 2026,
      "score": 8.1
+    },
+    "largest_city_scale": {
+     "raw": 7952861,
+     "year": 2025,
+     "score": 9.5,
+     "cityName": "Riyadh"
+    },
+    "countryside_space": {
+     "raw": 16.4,
+     "year": 2024,
+     "score": 7.5
     }
    },
    "facts": {
@@ -9492,6 +10542,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 73849,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 84.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9623,6 +10678,17 @@
      "raw": 435,
      "year": 2026,
      "score": 7.2
+    },
+    "largest_city_scale": {
+     "raw": 831689,
+     "year": 2025,
+     "score": 4.6,
+     "cityName": "Doha"
+    },
+    "countryside_space": {
+     "raw": 273.6,
+     "year": 2024,
+     "score": 3.5
     }
    },
    "facts": {
@@ -9633,6 +10699,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 133383,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 99.4,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9769,6 +10840,17 @@
      "raw": 583,
      "year": 2026,
      "score": 2.2
+    },
+    "largest_city_scale": {
+     "raw": 1286460,
+     "year": 2025,
+     "score": 5.5,
+     "cityName": "Sofia"
+    },
+    "countryside_space": {
+     "raw": 59.3,
+     "year": 2024,
+     "score": 5.7
     }
    },
    "facts": {
@@ -9779,6 +10861,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 44675,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 74.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -9915,6 +11002,17 @@
      "raw": 594,
      "year": 2026,
      "score": 1.9
+    },
+    "largest_city_scale": {
+     "raw": 443679,
+     "year": 2025,
+     "score": 3.2,
+     "cityName": "Bratislava"
+    },
+    "countryside_space": {
+     "raw": 112.8,
+     "year": 2024,
+     "score": 4.7
     }
    },
    "facts": {
@@ -9925,6 +11023,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 49303,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 53.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10056,6 +11159,20 @@
      "raw": 108.0,
      "year": 2021,
      "score": 3.4
+    },
+    "largest_city_scale": {
+     "raw": 286000,
+     "year": 2018,
+     "score": 2.3,
+     "cityName": "Ljubljana",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 105.7,
+     "year": 2024,
+     "score": 4.8
     }
    },
    "facts": {
@@ -10066,6 +11183,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 59764,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 56.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10187,6 +11309,20 @@
      "raw": 49.6,
      "year": 2021,
      "score": 6.0
+    },
+    "largest_city_scale": {
+     "raw": 177000,
+     "year": 2018,
+     "score": 1.2,
+     "cityName": "Podgorica",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 46.4,
+     "year": 2024,
+     "score": 6.0
     }
    },
    "facts": {
@@ -10197,6 +11333,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 35850,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 65.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10333,6 +11474,17 @@
      "raw": 495,
      "year": 2026,
      "score": 5.2
+    },
+    "largest_city_scale": {
+     "raw": 535702,
+     "year": 2025,
+     "score": 3.6,
+     "cityName": "Tirana"
+    },
+    "countryside_space": {
+     "raw": 86.8,
+     "year": 2024,
+     "score": 5.1
     }
    },
    "facts": {
@@ -10343,6 +11495,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 28194,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 58.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10479,6 +11636,17 @@
      "raw": 489,
      "year": 2026,
      "score": 5.4
+    },
+    "largest_city_scale": {
+     "raw": 647557,
+     "year": 2025,
+     "score": 4.1,
+     "cityName": "Colombo"
+    },
+    "countryside_space": {
+     "raw": 354.3,
+     "year": 2024,
+     "score": 3.1
     }
    },
    "facts": {
@@ -10489,6 +11657,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 17065,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 20.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10620,6 +11793,20 @@
      "raw": 272.6,
      "year": 2021,
      "score": 0.3
+    },
+    "largest_city_scale": {
+     "raw": 120000,
+     "year": 2018,
+     "score": 0.4,
+     "cityName": "Luxembourg City",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 263.0,
+     "year": 2024,
+     "score": 3.5
     }
    },
    "facts": {
@@ -10630,6 +11817,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 156657,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 94.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10701,11 +11893,30 @@
      "raw": 2599.0,
      "year": 2025,
      "score": 6.2
+    },
+    "largest_city_scale": {
+     "raw": 5000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Vaduz",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 252.8,
+     "year": 2024,
+     "score": 3.6
     }
    },
    "facts": {
     "population": {
      "value": 41057,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 14.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10797,6 +12008,20 @@
      "raw": 2946.0,
      "year": 2025,
      "score": 8.3
+    },
+    "largest_city_scale": {
+     "raw": 23000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Andorra la Vella",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 175.1,
+     "year": 2024,
+     "score": 4.1
     }
    },
    "facts": {
@@ -10807,6 +12032,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 79567,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 88.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10878,11 +12108,30 @@
      "raw": 162.0,
      "year": 2025,
      "score": 0.1
+    },
+    "largest_city_scale": {
+     "raw": 39000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Monaco",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 18536.9,
+     "year": 2024,
+     "score": 0.0
     }
    },
    "facts": {
     "population": {
      "value": 38341,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 100.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -10969,6 +12218,20 @@
      "raw": 739.0,
      "year": 2025,
      "score": 2.1
+    },
+    "largest_city_scale": {
+     "raw": 4000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "San Marino",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 555.2,
+     "year": 2024,
+     "score": 2.4
     }
    },
    "facts": {
@@ -10980,6 +12243,11 @@
     "gdpPerCapitaPPP": {
      "value": 78810,
      "year": 2023,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 97.2,
+     "year": 2025,
      "source": "World Bank"
     }
    }
@@ -11115,6 +12383,17 @@
      "raw": 577,
      "year": 2026,
      "score": 2.4
+    },
+    "largest_city_scale": {
+     "raw": 1412952,
+     "year": 2025,
+     "score": 5.8,
+     "cityName": "Belgrade"
+    },
+    "countryside_space": {
+     "raw": 75.2,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -11125,6 +12404,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 34447,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 62.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11256,6 +12540,17 @@
      "raw": 38.9,
      "year": 2021,
      "score": 6.8
+    },
+    "largest_city_scale": {
+     "raw": 348404,
+     "year": 2025,
+     "score": 2.7,
+     "cityName": "Sarajevo"
+    },
+    "countryside_space": {
+     "raw": 61.8,
+     "year": 2024,
+     "score": 5.6
     }
    },
    "facts": {
@@ -11266,6 +12561,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 26554,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 52.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11392,6 +12692,17 @@
      "raw": 47.0,
      "year": 2021,
      "score": 6.2
+    },
+    "largest_city_scale": {
+     "raw": 620825,
+     "year": 2025,
+     "score": 4.0,
+     "cityName": "Skopje"
+    },
+    "countryside_space": {
+     "raw": 72.3,
+     "year": 2024,
+     "score": 5.4
     }
    },
    "facts": {
@@ -11402,6 +12713,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 29683,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 62.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11493,6 +12809,23 @@
      "raw": 0.814,
      "year": 2025,
      "score": 8.1
+    },
+    "largest_city_scale": {
+     "raw": 218782,
+     "year": 2020,
+     "score": 1.7,
+     "cityName": "Pristina",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 145.5,
+     "year": 2025,
+     "score": 4.4,
+     "source": "World Bank / CIA Factbook",
+     "shortSource": "WB/CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
     }
    },
    "facts": {
@@ -11503,6 +12836,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 19212,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 50.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11639,6 +12977,17 @@
      "raw": 524,
      "year": 2026,
      "score": 4.2
+    },
+    "largest_city_scale": {
+     "raw": 3018156,
+     "year": 2025,
+     "score": 7.4,
+     "cityName": "Kyiv"
+    },
+    "countryside_space": {
+     "raw": 65.3,
+     "year": 2024,
+     "score": 5.5
     }
    },
    "facts": {
@@ -11649,6 +12998,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 18905,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 69.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11785,6 +13139,17 @@
      "raw": 528,
      "year": 2026,
      "score": 4.1
+    },
+    "largest_city_scale": {
+     "raw": 2070934,
+     "year": 2025,
+     "score": 6.6,
+     "cityName": "Minsk"
+    },
+    "countryside_space": {
+     "raw": 45.0,
+     "year": 2024,
+     "score": 6.1
     }
    },
    "facts": {
@@ -11795,6 +13160,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 34729,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 79.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -11931,6 +13301,17 @@
      "raw": 527,
      "year": 2026,
      "score": 4.1
+    },
+    "largest_city_scale": {
+     "raw": 484352,
+     "year": 2025,
+     "score": 3.4,
+     "cityName": "Chișinău"
+    },
+    "countryside_space": {
+     "raw": 83.5,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -11941,6 +13322,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 19856,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 43.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12077,6 +13463,17 @@
      "raw": 422,
      "year": 2026,
      "score": 7.6
+    },
+    "largest_city_scale": {
+     "raw": 2273237,
+     "year": 2025,
+     "score": 6.8,
+     "cityName": "Amman"
+    },
+    "countryside_space": {
+     "raw": 130.1,
+     "year": 2024,
+     "score": 4.5
     }
    },
    "facts": {
@@ -12087,6 +13484,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 12632,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 93.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12223,6 +13625,17 @@
      "raw": 448,
      "year": 2026,
      "score": 6.7
+    },
+    "largest_city_scale": {
+     "raw": 2379326,
+     "year": 2025,
+     "score": 6.9,
+     "cityName": "Beirut"
+    },
+    "countryside_space": {
+     "raw": 567.5,
+     "year": 2024,
+     "score": 2.4
     }
    },
    "facts": {
@@ -12233,6 +13646,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 11985,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 91.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12369,6 +13787,17 @@
      "raw": 418,
      "year": 2026,
      "score": 7.7
+    },
+    "largest_city_scale": {
+     "raw": 1702506,
+     "year": 2025,
+     "score": 6.2,
+     "cityName": "Muscat"
+    },
+    "countryside_space": {
+     "raw": 17.1,
+     "year": 2024,
+     "score": 7.5
     }
    },
    "facts": {
@@ -12379,6 +13808,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 42248,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 79.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12510,6 +13944,17 @@
      "raw": 69.0,
      "year": 2021,
      "score": 4.9
+    },
+    "largest_city_scale": {
+     "raw": 743066,
+     "year": 2025,
+     "score": 4.4,
+     "cityName": "Manama"
+    },
+    "countryside_space": {
+     "raw": 1985.8,
+     "year": 2024,
+     "score": 0.6
     }
    },
    "facts": {
@@ -12520,6 +13965,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 70869,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 100.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12656,6 +14106,17 @@
      "raw": 447,
      "year": 2026,
      "score": 6.8
+    },
+    "largest_city_scale": {
+     "raw": 3404995,
+     "year": 2025,
+     "score": 7.7,
+     "cityName": "Kuwait City"
+    },
+    "countryside_space": {
+     "raw": 274.8,
+     "year": 2024,
+     "score": 3.5
     }
    },
    "facts": {
@@ -12666,6 +14127,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 56468,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 100.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12797,6 +14263,17 @@
      "raw": 451,
      "year": 2026,
      "score": 6.6
+    },
+    "largest_city_scale": {
+     "raw": 2496495,
+     "year": 2025,
+     "score": 7.0,
+     "cityName": "Baku"
+    },
+    "countryside_space": {
+     "raw": 123.4,
+     "year": 2024,
+     "score": 4.6
     }
    },
    "facts": {
@@ -12807,6 +14284,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 26121,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 58.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -12943,6 +14425,17 @@
      "raw": 421,
      "year": 2026,
      "score": 7.6
+    },
+    "largest_city_scale": {
+     "raw": 2665076,
+     "year": 2025,
+     "score": 7.1,
+     "cityName": "Tashkent"
+    },
+    "countryside_space": {
+     "raw": 82.9,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -12953,6 +14446,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 15609,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 51.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13089,6 +14587,17 @@
      "raw": 445,
      "year": 2026,
      "score": 6.8
+    },
+    "largest_city_scale": {
+     "raw": 1151223,
+     "year": 2025,
+     "score": 5.3,
+     "cityName": "Bishkek"
+    },
+    "countryside_space": {
+     "raw": 37.7,
+     "year": 2024,
+     "score": 6.3
     }
    },
    "facts": {
@@ -13099,6 +14608,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 9220,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 34.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13235,6 +14749,17 @@
      "raw": 405,
      "year": 2026,
      "score": 8.2
+    },
+    "largest_city_scale": {
+     "raw": 1039903,
+     "year": 2025,
+     "score": 5.1,
+     "cityName": "Dushanbe"
+    },
+    "countryside_space": {
+     "raw": 76.3,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -13245,6 +14770,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 5923,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 26.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13356,6 +14886,17 @@
      "raw": 476,
      "year": 2026,
      "score": 5.8
+    },
+    "largest_city_scale": {
+     "raw": 941130,
+     "year": 2025,
+     "score": 4.9,
+     "cityName": "Ashgabat"
+    },
+    "countryside_space": {
+     "raw": 15.9,
+     "year": 2024,
+     "score": 7.6
     }
    },
    "facts": {
@@ -13366,6 +14907,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 22602,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 47.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13502,6 +15048,17 @@
      "raw": 466,
      "year": 2026,
      "score": 6.1
+    },
+    "largest_city_scale": {
+     "raw": 30482140,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Shanghai"
+    },
+    "countryside_space": {
+     "raw": 150.1,
+     "year": 2024,
+     "score": 4.3
     }
    },
    "facts": {
@@ -13512,6 +15069,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 29333,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 66.3,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13648,6 +15210,17 @@
      "raw": 518,
      "year": 2026,
      "score": 4.4
+    },
+    "largest_city_scale": {
+     "raw": 1672903,
+     "year": 2025,
+     "score": 6.1,
+     "cityName": "Kathmandu"
+    },
+    "countryside_space": {
+     "raw": 206.8,
+     "year": 2024,
+     "score": 3.9
     }
    },
    "facts": {
@@ -13658,6 +15231,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 6175,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 67.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13794,6 +15372,17 @@
      "raw": 503,
      "year": 2026,
      "score": 4.9
+    },
+    "largest_city_scale": {
+     "raw": 24652864,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Dhaka"
+    },
+    "countryside_space": {
+     "raw": 1333.4,
+     "year": 2024,
+     "score": 1.2
     }
    },
    "facts": {
@@ -13804,6 +15393,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 10154,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 33.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -13940,6 +15534,17 @@
      "raw": 496,
      "year": 2026,
      "score": 5.1
+    },
+    "largest_city_scale": {
+     "raw": 18076794,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Karachi"
+    },
+    "countryside_space": {
+     "raw": 326.0,
+     "year": 2024,
+     "score": 3.2
     }
    },
    "facts": {
@@ -13950,6 +15555,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 6577,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 39.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14076,6 +15686,20 @@
      "raw": 136.9,
      "year": 2021,
      "score": 2.6
+    },
+    "largest_city_scale": {
+     "raw": 177000,
+     "year": 2018,
+     "score": 1.2,
+     "cityName": "Malé",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 1771.1,
+     "year": 2024,
+     "score": 0.8
     }
    },
    "facts": {
@@ -14086,6 +15710,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 28637,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 42.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14217,6 +15846,17 @@
      "raw": 397,
      "year": 2026,
      "score": 8.4
+    },
+    "largest_city_scale": {
+     "raw": 2425801,
+     "year": 2025,
+     "score": 6.9,
+     "cityName": "Phnom Penh"
+    },
+    "countryside_space": {
+     "raw": 99.9,
+     "year": 2024,
+     "score": 4.9
     }
    },
    "facts": {
@@ -14227,6 +15867,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 8543,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 41.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14358,6 +16003,17 @@
      "raw": 449,
      "year": 2026,
      "score": 6.7
+    },
+    "largest_city_scale": {
+     "raw": 755941,
+     "year": 2025,
+     "score": 4.4,
+     "cityName": "Vientiane"
+    },
+    "countryside_space": {
+     "raw": 33.7,
+     "year": 2024,
+     "score": 6.5
     }
    },
    "facts": {
@@ -14368,6 +16024,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 10412,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 40.3,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14484,6 +16145,20 @@
      "raw": 46.7,
      "year": 2021,
      "score": 6.2
+    },
+    "largest_city_scale": {
+     "raw": 266682,
+     "year": 2021,
+     "score": 2.1,
+     "cityName": "Bandar Seri Begawan",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 87.8,
+     "year": 2024,
+     "score": 5.1
     }
    },
    "facts": {
@@ -14494,6 +16169,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 92719,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 75.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14620,6 +16300,17 @@
      "raw": 443,
      "year": 2026,
      "score": 6.9
+    },
+    "largest_city_scale": {
+     "raw": 5813186,
+     "year": 2025,
+     "score": 8.8,
+     "cityName": "Yangon"
+    },
+    "countryside_space": {
+     "raw": 83.5,
+     "year": 2024,
+     "score": 5.2
     }
    },
    "facts": {
@@ -14630,6 +16321,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 6012,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 30.6,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14766,6 +16462,17 @@
      "raw": 490,
      "year": 2026,
      "score": 5.3
+    },
+    "largest_city_scale": {
+     "raw": 2545034,
+     "year": 2025,
+     "score": 7.0,
+     "cityName": "Tunis"
+    },
+    "countryside_space": {
+     "raw": 79.0,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -14776,6 +16483,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 15233,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 70.7,
      "year": 2025,
      "source": "World Bank"
     }
@@ -14907,6 +16619,17 @@
      "raw": 464,
      "year": 2026,
      "score": 6.2
+    },
+    "largest_city_scale": {
+     "raw": 3004133,
+     "year": 2025,
+     "score": 7.4,
+     "cityName": "Algiers"
+    },
+    "countryside_space": {
+     "raw": 19.7,
+     "year": 2024,
+     "score": 7.3
     }
    },
    "facts": {
@@ -14917,6 +16640,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 18586,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 75.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15023,6 +16751,17 @@
      "raw": 402,
      "year": 2026,
      "score": 8.3
+    },
+    "largest_city_scale": {
+     "raw": 1203391,
+     "year": 2025,
+     "score": 5.4,
+     "cityName": "Tripoli"
+    },
+    "countryside_space": {
+     "raw": 4.2,
+     "year": 2024,
+     "score": 9.5
     }
    },
    "facts": {
@@ -15033,6 +16772,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 17247,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 87.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15169,6 +16913,17 @@
      "raw": 440,
      "year": 2026,
      "score": 7.0
+    },
+    "largest_city_scale": {
+     "raw": 3658643,
+     "year": 2025,
+     "score": 7.8,
+     "cityName": "Dakar"
+    },
+    "countryside_space": {
+     "raw": 96.1,
+     "year": 2024,
+     "score": 5.0
     }
    },
    "facts": {
@@ -15179,6 +16934,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 6184,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 55.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15315,6 +17075,17 @@
      "raw": 535,
      "year": 2026,
      "score": 3.8
+    },
+    "largest_city_scale": {
+     "raw": 4036227,
+     "year": 2025,
+     "score": 8.0,
+     "cityName": "Kumasi"
+    },
+    "countryside_space": {
+     "raw": 151.3,
+     "year": 2024,
+     "score": 4.3
     }
    },
    "facts": {
@@ -15325,6 +17096,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 8610,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 58.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15456,6 +17232,17 @@
      "raw": 578,
      "year": 2026,
      "score": 2.4
+    },
+    "largest_city_scale": {
+     "raw": 17156393,
+     "year": 2025,
+     "score": 10.0,
+     "cityName": "Lagos"
+    },
+    "countryside_space": {
+     "raw": 255.5,
+     "year": 2024,
+     "score": 3.6
     }
    },
    "facts": {
@@ -15466,6 +17253,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 9532,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 63.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15597,6 +17389,17 @@
      "raw": 506,
      "year": 2026,
      "score": 4.8
+    },
+    "largest_city_scale": {
+     "raw": 5956679,
+     "year": 2025,
+     "score": 8.9,
+     "cityName": "Addis Ababa"
+    },
+    "countryside_space": {
+     "raw": 117.7,
+     "year": 2024,
+     "score": 4.7
     }
    },
    "facts": {
@@ -15607,6 +17410,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 3622,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 24.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15743,6 +17551,17 @@
      "raw": 477,
      "year": 2026,
      "score": 5.8
+    },
+    "largest_city_scale": {
+     "raw": 8561525,
+     "year": 2025,
+     "score": 9.7,
+     "cityName": "Dar es Salaam"
+    },
+    "countryside_space": {
+     "raw": 77.6,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -15753,6 +17572,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 4471,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 36.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -15889,6 +17713,17 @@
      "raw": 517,
      "year": 2026,
      "score": 4.4
+    },
+    "largest_city_scale": {
+     "raw": 4265162,
+     "year": 2025,
+     "score": 8.1,
+     "cityName": "Kampala"
+    },
+    "countryside_space": {
+     "raw": 249.4,
+     "year": 2024,
+     "score": 3.6
     }
    },
    "facts": {
@@ -15899,6 +17734,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 3488,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 31.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16035,6 +17875,17 @@
      "raw": 415,
      "year": 2026,
      "score": 7.8
+    },
+    "largest_city_scale": {
+     "raw": 1329829,
+     "year": 2025,
+     "score": 5.6,
+     "cityName": "Kigali"
+    },
+    "countryside_space": {
+     "raw": 599.9,
+     "year": 2024,
+     "score": 2.3
     }
    },
    "facts": {
@@ -16045,6 +17896,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 4164,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 30.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16176,6 +18032,20 @@
      "raw": 35.5,
      "year": 2021,
      "score": 7.1
+    },
+    "largest_city_scale": {
+     "raw": 149000,
+     "year": 2018,
+     "score": 0.9,
+     "cityName": "Port Louis",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 622.9,
+     "year": 2024,
+     "score": 2.3
     }
    },
    "facts": {
@@ -16186,6 +18056,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 36239,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 39.0,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16297,6 +18172,20 @@
      "raw": 67.0,
      "year": 2021,
      "score": 5.0
+    },
+    "largest_city_scale": {
+     "raw": 28000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Victoria",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 265.5,
+     "year": 2024,
+     "score": 3.5
     }
    },
    "facts": {
@@ -16307,6 +18196,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 35854,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 45.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16438,6 +18332,17 @@
      "raw": 455,
      "year": 2026,
      "score": 6.5
+    },
+    "largest_city_scale": {
+     "raw": 4228984,
+     "year": 2025,
+     "score": 8.1,
+     "cityName": "Antananarivo"
+    },
+    "countryside_space": {
+     "raw": 54.9,
+     "year": 2024,
+     "score": 5.8
     }
    },
    "facts": {
@@ -16448,6 +18353,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 1952,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 32.9,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16574,6 +18484,20 @@
      "raw": 43.6,
      "year": 2021,
      "score": 6.4
+    },
+    "largest_city_scale": {
+     "raw": 178000,
+     "year": 2018,
+     "score": 1.3,
+     "cityName": "Suva",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 50.7,
+     "year": 2024,
+     "score": 5.9
     }
    },
    "facts": {
@@ -16584,6 +18508,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 16287,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 59.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16680,6 +18609,20 @@
      "raw": 45.11,
      "year": 2025,
      "score": 8.0
+    },
+    "largest_city_scale": {
+     "raw": 36000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Apia",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 78.4,
+     "year": 2024,
+     "score": 5.3
     }
    },
    "facts": {
@@ -16690,6 +18633,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 9319,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 17.5,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16791,6 +18739,20 @@
      "raw": 30.74,
      "year": 2025,
      "score": 2.3
+    },
+    "largest_city_scale": {
+     "raw": 23000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Nukuʻalofa",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 144.7,
+     "year": 2024,
+     "score": 4.4
     }
    },
    "facts": {
@@ -16801,6 +18763,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 8832,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 21.2,
      "year": 2025,
      "source": "World Bank"
     }
@@ -16912,6 +18879,17 @@
      "raw": 40.84,
      "year": 2025,
      "score": 6.3
+    },
+    "largest_city_scale": {
+     "raw": 431903,
+     "year": 2025,
+     "score": 3.2,
+     "cityName": "Port Moresby"
+    },
+    "countryside_space": {
+     "raw": 23.4,
+     "year": 2024,
+     "score": 7.0
     }
    },
    "facts": {
@@ -16922,6 +18900,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 5243,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 15.8,
      "year": 2025,
      "source": "World Bank"
     }
@@ -17033,6 +19016,20 @@
      "raw": 28.32,
      "year": 2025,
      "score": 1.3
+    },
+    "largest_city_scale": {
+     "raw": 53000,
+     "year": 2018,
+     "score": 0.0,
+     "cityName": "Port Vila",
+     "source": "CIA World Factbook",
+     "shortSource": "CIA",
+     "sourceUrl": "https://www.cia.gov/the-world-factbook/"
+    },
+    "countryside_space": {
+     "raw": 26.9,
+     "year": 2024,
+     "score": 6.8
     }
    },
    "facts": {
@@ -17043,6 +19040,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 4552,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 22.3,
      "year": 2025,
      "source": "World Bank"
     }
@@ -17179,6 +19181,17 @@
      "raw": 420,
      "year": 2026,
      "score": 7.7
+    },
+    "largest_city_scale": {
+     "raw": 1724894,
+     "year": 2025,
+     "score": 6.2,
+     "cityName": "Ulaanbaatar"
+    },
+    "countryside_space": {
+     "raw": 2.3,
+     "year": 2024,
+     "score": 10.0
     }
    },
    "facts": {
@@ -17189,6 +19202,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 20775,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 71.1,
      "year": 2025,
      "source": "World Bank"
     }
@@ -17310,6 +19328,17 @@
      "raw": 536,
      "year": 2026,
      "score": 3.8
+    },
+    "largest_city_scale": {
+     "raw": 7768510,
+     "year": 2025,
+     "score": 9.5,
+     "cityName": "Hong Kong"
+    },
+    "countryside_space": {
+     "raw": 7165.8,
+     "year": 2024,
+     "score": 0.0
     }
    },
    "facts": {
@@ -17320,6 +19349,11 @@
     },
     "gdpPerCapitaPPP": {
      "value": 80523,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "urbanPct": {
+     "value": 100.0,
      "year": 2025,
      "source": "World Bank"
     }

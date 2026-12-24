@@ -196,6 +196,28 @@ WB_METRICS = {
         "transform": "-2.5 = 0, +2.5 = 10, linear.",
         "score": linear(-2.5, 2.5),
     },
+    "largest_city_scale": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/EN.URB.LCTY",
+        "license": "CC BY 4.0",
+        "indicators": ["EN.URB.LCTY"],
+        "measure": "Population in the largest urban agglomeration",
+        "unit": "people",
+        "transform": "Log scale: 100k or fewer = 0 (small town), 1M = 5 (mid-size), 10M+ = 10 (megacity).",
+        "score": safe_log_scale(100000.0, 10000000.0),
+    },
+    "countryside_space": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/EN.POP.DNST",
+        "license": "CC BY 4.0",
+        "indicators": ["EN.POP.DNST"],
+        "measure": "Population density (people per sq. km of land area)",
+        "unit": "people/km²",
+        "transform": "Inverted log scale: 3 people/km² or fewer = 10 (vast countryside), 3,000+ = 0 (dense city-state).",
+        "score": safe_log_scale(3000.0, 3.0),
+    },
 }
 
 ICP_METRICS = {
@@ -226,6 +248,7 @@ ICP_METRICS = {
 WB_FACTS = {
     "population": {"indicator": "SP.POP.TOTL", "measure": "Population"},
     "gdpPerCapitaPPP": {"indicator": "NY.GDP.PCAP.PP.CD", "measure": "GDP per capita, PPP (current international $)"},
+    "urbanPct": {"indicator": "SP.URB.TOTL.IN.ZS", "measure": "Urban population (% of total)"},
 }
 
 
@@ -432,7 +455,8 @@ def main():
             res = latest_value(series[(f["indicator"], None)].get(iso, {}))
             if res is not None:
                 val, yr = res
-                entry["facts"][fkey] = {"value": round(val), "year": yr, "source": "World Bank"}
+                out_val = round(val, 1) if fkey == "urbanPct" else round(val)
+                entry["facts"][fkey] = {"value": out_val, "year": yr, "source": "World Bank"}
         for key, (_, _, scorer) in owid_specs.items():
             res = latest_value(owid_data[key].get(iso, {}))
             if res is not None:
@@ -453,6 +477,10 @@ def main():
             out_countries["taiwan"]["metrics"].setdefault(key, val)
         for fkey, val in supplements["taiwan_official"]["facts"].items():
             out_countries["taiwan"]["facts"].setdefault(fkey, val)
+    for mkey, cmap in supplements.get("city_countryside_fallbacks", {}).items():
+        for cid, val in cmap.items():
+            if cid in out_countries:
+                out_countries[cid]["metrics"].setdefault(mkey, val)
 
     doc = {
         "meta": {

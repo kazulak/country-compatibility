@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Country profiles and fallback subjective 0-10 scores. Real data for 26 of 32 metrics is overlaid at load time from data/indicators.json.",
+    "description": "Country profiles and fallback subjective 0-10 scores. Real data for 28 of 34 metrics is overlaid at load time from data/indicators.json.",
     "curated": "70 countries have individually researched profiles, verified 2026 visa notes, official immigration portal links, pros/cons, and calibrated subjective estimates.",
     "template": "51 countries use 14 regional templates for text and the 6 subjective metrics (plus any open-data gaps).",
     "facts": "Capital, currency and languages are reference facts verified in 2026; city lists are major cities.",
@@ -57,7 +57,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 3,
+        "countryside_space": 5
       }
     },
     "cold_europe": {
@@ -109,7 +111,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 9,
         "ease_of_doing_business": 8,
-        "childcare_quality": 9
+        "childcare_quality": 9,
+        "largest_city_scale": 4,
+        "countryside_space": 6
       }
     },
     "eurasia_steppe_mountain": {
@@ -161,7 +165,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 5,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 6,
+        "countryside_space": 6
       }
     },
     "warm_europe": {
@@ -213,7 +219,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 0,
+        "countryside_space": 2
       }
     },
     "warm_island": {
@@ -265,7 +273,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 1,
+        "countryside_space": 4
       }
     },
     "asia_tropical": {
@@ -317,7 +327,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 4,
+        "countryside_space": 5
       }
     },
     "latam_tropical": {
@@ -369,7 +381,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 5,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 8,
+        "countryside_space": 4
       }
     },
     "desert_gulf": {
@@ -421,7 +435,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 8,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 8,
+        "countryside_space": 4
       }
     },
     "sub_saharan_africa": {
@@ -473,7 +489,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 5,
         "ease_of_doing_business": 4,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 8,
+        "countryside_space": 5
       }
     },
     "mena_non_gulf": {
@@ -525,7 +543,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 5,
         "ease_of_doing_business": 4,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 7,
+        "countryside_space": 5
       }
     },
     "caucasus_central_asia": {
@@ -577,7 +597,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 5,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 7,
+        "countryside_space": 5
       }
     },
     "south_asia_developing": {
@@ -629,7 +651,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 4,
         "ease_of_doing_business": 4,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       }
     },
     "melanesia_developing": {
@@ -681,7 +705,9 @@
         "academic_satisfaction": 3,
         "happiness_index": 5,
         "ease_of_doing_business": 3,
-        "childcare_quality": 3
+        "childcare_quality": 3,
+        "largest_city_scale": 3,
+        "countryside_space": 7
       }
     },
     "pacific_islands": {
@@ -733,7 +759,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 7,
         "ease_of_doing_business": 4,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 0,
+        "countryside_space": 5
       }
     }
   },
@@ -805,7 +833,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 7,
+        "countryside_space": 5
       },
       "personas": {
         "phd": {
@@ -935,7 +965,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 9,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -1011,7 +1043,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 8,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 8,
+        "countryside_space": 4
       },
       "personas": {
         "phd": {
@@ -1141,7 +1175,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 8,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       },
       "region": "Asia",
       "officialPortal": {
@@ -1217,7 +1253,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 8,
         "ease_of_doing_business": 8,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 9,
+        "countryside_space": 9
       },
       "region": "Americas",
       "officialPortal": {
@@ -1293,7 +1331,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 8,
         "ease_of_doing_business": 7,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 9,
+        "countryside_space": 10
       },
       "region": "Oceania",
       "officialPortal": {
@@ -1369,7 +1409,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 7,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 4
       },
       "region": "Asia",
       "officialPortal": {
@@ -1445,7 +1487,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 5,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       },
       "region": "Americas",
       "officialPortal": {
@@ -1521,7 +1565,9 @@
         "academic_satisfaction": 9,
         "happiness_index": 10,
         "ease_of_doing_business": 8,
-        "childcare_quality": 10
+        "childcare_quality": 10,
+        "largest_city_scale": 6,
+        "countryside_space": 7
       },
       "region": "Europe",
       "officialPortal": {
@@ -1597,7 +1643,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 9,
         "ease_of_doing_business": 8,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 6,
+        "countryside_space": 4
       },
       "region": "Europe",
       "officialPortal": {
@@ -1673,7 +1721,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 9,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 6
       },
       "region": "Americas",
       "officialPortal": {
@@ -1749,7 +1799,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 9,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       },
       "region": "Europe",
       "officialPortal": {
@@ -1825,7 +1877,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 9,
         "ease_of_doing_business": 8,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 5,
+        "countryside_space": 2
       },
       "region": "Europe",
       "officialPortal": {
@@ -1901,7 +1955,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 10,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 9,
+        "countryside_space": 0
       },
       "region": "Asia",
       "officialPortal": {
@@ -1977,7 +2033,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 8,
         "ease_of_doing_business": 9,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 6,
+        "countryside_space": 7
       },
       "region": "Oceania",
       "officialPortal": {
@@ -2053,7 +2111,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 6
       },
       "region": "Americas",
       "officialPortal": {
@@ -2129,7 +2189,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 8,
+        "countryside_space": 4
       },
       "region": "Europe",
       "officialPortal": {
@@ -2205,7 +2267,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 10,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -2281,7 +2345,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       },
       "region": "Asia",
       "officialPortal": {
@@ -2357,7 +2423,9 @@
         "academic_satisfaction": 9,
         "happiness_index": 9,
         "ease_of_doing_business": 8,
-        "childcare_quality": 9
+        "childcare_quality": 9,
+        "largest_city_scale": 5,
+        "countryside_space": 8
       },
       "region": "Europe",
       "officialPortal": {
@@ -2431,7 +2499,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -2512,7 +2582,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 7,
+        "countryside_space": 3
       }
     },
     {
@@ -2581,7 +2653,9 @@
         "academic_satisfaction": 9,
         "happiness_index": 7,
         "ease_of_doing_business": 8,
-        "childcare_quality": 9
+        "childcare_quality": 9,
+        "largest_city_scale": 6,
+        "countryside_space": 7
       },
       "region": "Europe",
       "officialPortal": {
@@ -2655,7 +2729,9 @@
         "academic_satisfaction": 9,
         "happiness_index": 8,
         "ease_of_doing_business": 8,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 6,
+        "countryside_space": 4
       },
       "region": "Europe",
       "officialPortal": {
@@ -2729,7 +2805,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 8,
-        "childcare_quality": 9
+        "childcare_quality": 9,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -2810,7 +2888,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 8,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 2,
+        "countryside_space": 10
       }
     },
     {
@@ -2879,7 +2959,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 8,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -2953,7 +3035,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 4,
+        "countryside_space": 6
       },
       "region": "Europe",
       "officialPortal": {
@@ -3027,7 +3111,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 6,
+        "countryside_space": 4
       },
       "region": "Europe",
       "officialPortal": {
@@ -3101,7 +3187,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       },
       "region": "Europe",
       "officialPortal": {
@@ -3182,7 +3270,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       }
     },
     {
@@ -3258,7 +3348,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       }
     },
     {
@@ -3334,7 +3426,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 6,
         "ease_of_doing_business": 8,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 3,
+        "countryside_space": 7
       }
     },
     {
@@ -3458,7 +3552,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 7,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 2,
+        "countryside_space": 4
       }
     },
     {
@@ -3534,7 +3630,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 2,
+        "countryside_space": 1
       }
     },
     {
@@ -3605,7 +3703,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 8,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 10,
+        "countryside_space": 2
       },
       "region": "Asia",
       "officialPortal": {
@@ -3681,7 +3781,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 8,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 9,
+        "countryside_space": 2
       },
       "region": "Asia",
       "officialPortal": {
@@ -3757,7 +3859,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 8,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 10,
+        "countryside_space": 5
       },
       "region": "Asia",
       "officialPortal": {
@@ -3833,7 +3937,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 4
       },
       "region": "Asia",
       "officialPortal": {
@@ -3914,7 +4020,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 3
+        "childcare_quality": 3,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       }
     },
     {
@@ -3985,7 +4093,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 5,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 3
       },
       "region": "Asia",
       "officialPortal": {
@@ -4061,7 +4171,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 5,
         "ease_of_doing_business": 6,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 10,
+        "countryside_space": 5
       },
       "region": "Middle East",
       "officialPortal": {
@@ -4137,7 +4249,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 9,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 8,
+        "countryside_space": 4
       },
       "region": "Middle East",
       "officialPortal": {
@@ -4213,7 +4327,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 5,
         "ease_of_doing_business": 5,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 9,
+        "countryside_space": 6
       },
       "region": "Africa",
       "officialPortal": {
@@ -4319,7 +4435,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 5,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 8,
+        "countryside_space": 5
       },
       "region": "Africa",
       "officialPortal": {
@@ -4423,7 +4541,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 4,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 10,
+        "countryside_space": 7
       },
       "region": "Americas",
       "officialPortal": {
@@ -4497,7 +4617,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 8
       },
       "region": "Americas",
       "officialPortal": {
@@ -4571,7 +4693,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 9,
+        "countryside_space": 7
       },
       "region": "Americas",
       "officialPortal": {
@@ -4645,7 +4769,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 6
       },
       "region": "Americas",
       "officialPortal": {
@@ -4726,7 +4852,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 10,
+        "countryside_space": 7
       }
     },
     {
@@ -4795,7 +4923,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 6,
+        "countryside_space": 7
       },
       "region": "Americas",
       "officialPortal": {
@@ -4876,7 +5006,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 3
+        "childcare_quality": 3,
+        "largest_city_scale": 7,
+        "countryside_space": 6
       }
     },
     {
@@ -4952,7 +5084,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 4,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 8,
+        "countryside_space": 5
       }
     },
     {
@@ -5047,7 +5181,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 8,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 5,
+        "countryside_space": 6
       },
       "region": "Europe",
       "officialPortal": {
@@ -5171,7 +5307,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 7,
         "ease_of_doing_business": 7,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 8,
+        "countryside_space": 3
       },
       "advisory": {
         "level": "Reconsider Travel / Regional Level 4",
@@ -5258,7 +5396,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 4
+        "childcare_quality": 4,
+        "largest_city_scale": 10,
+        "countryside_space": 8
       }
     },
     {
@@ -5334,7 +5474,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 6,
         "ease_of_doing_business": 7,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 5,
+        "countryside_space": 4
       }
     },
     {
@@ -5410,7 +5552,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 6,
+        "countryside_space": 6
       }
     },
     {
@@ -5510,7 +5654,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 7,
         "ease_of_doing_business": 6,
-        "childcare_quality": 8
+        "childcare_quality": 8,
+        "largest_city_scale": 2,
+        "countryside_space": 5
       }
     },
     {
@@ -5586,7 +5732,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 6,
         "ease_of_doing_business": 5,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 1,
+        "countryside_space": 6
       }
     },
     {
@@ -5662,7 +5810,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 4,
+        "countryside_space": 5
       }
     },
     {
@@ -5762,7 +5912,9 @@
         "academic_satisfaction": 8,
         "happiness_index": 7,
         "ease_of_doing_business": 8,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 0,
+        "countryside_space": 4
       }
     },
     {
@@ -5934,7 +6086,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 5,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 6,
+        "countryside_space": 5
       }
     },
     {
@@ -6076,7 +6230,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 5,
         "ease_of_doing_business": 4,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 7,
+        "countryside_space": 6
       },
       "advisory": {
         "level": "Do Not Travel (Active War)",
@@ -6157,7 +6313,9 @@
         "academic_satisfaction": 4,
         "happiness_index": 6,
         "ease_of_doing_business": 2,
-        "childcare_quality": 7
+        "childcare_quality": 7,
+        "largest_city_scale": 7,
+        "countryside_space": 6
       },
       "advisory": {
         "level": "Do Not Travel (Sanctions & Detention Risk)",
@@ -6322,7 +6480,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 6,
+        "countryside_space": 8
       }
     },
     {
@@ -6567,7 +6727,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 6,
-        "childcare_quality": 6
+        "childcare_quality": 6,
+        "largest_city_scale": 10,
+        "countryside_space": 4
       },
       "region": "Asia",
       "officialPortal": {
@@ -7122,7 +7284,9 @@
         "academic_satisfaction": 6,
         "happiness_index": 6,
         "ease_of_doing_business": 7,
-        "childcare_quality": 5
+        "childcare_quality": 5,
+        "largest_city_scale": 1,
+        "countryside_space": 2
       }
     },
     {
@@ -7246,7 +7410,9 @@
         "academic_satisfaction": 5,
         "happiness_index": 7,
         "ease_of_doing_business": 5,
-        "childcare_quality": 3
+        "childcare_quality": 3,
+        "largest_city_scale": 1,
+        "countryside_space": 6
       }
     },
     {
@@ -7448,7 +7614,9 @@
         "academic_satisfaction": 7,
         "happiness_index": 6,
         "ease_of_doing_business": 9,
-        "childcare_quality": 9
+        "childcare_quality": 9,
+        "largest_city_scale": 10,
+        "countryside_space": 0
       }
     }
   ]

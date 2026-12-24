@@ -4,61 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Country Compass</title>
-  <meta name="description" content="A just-for-fun country matcher: set your priorities, compare up to 3 countries side by side, and explore 121 countries using 26 public-dataset indicators and 6 subjective estimates.">
+  <meta name="description" content="Explore 121 countries on an interactive world map: compare big cities vs. countryside, pick a vibe or fine-tune 34 metrics backed by 28 public datasets.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Country Compass">
-  <meta property="og:description" content="A just-for-fun country matcher: set your priorities, compare up to 3 countries side by side, and explore 121 countries using 26 public-dataset indicators and 6 subjective estimates.">
+  <meta property="og:description" content="Explore 121 countries on an interactive world map: compare big cities vs. countryside, pick a vibe or fine-tune 34 metrics backed by 28 public datasets.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
-  <div class="app-container">
+  <div class="app-shell">
 
-    <!-- Sidebar: Preferences Inputs -->
-    <aside class="preferences-panel">
-      <header class="panel-header">
-        <div class="header-top-row">
-          <button type="button" class="quiz-trigger-btn large" id="open-quiz-btn">📝 Take the Quiz</button>
-        </div>
-        <h1>🌏 Country Compass</h1>
-        <p>Adjust the core metrics or enable each section's advanced toggle for extra ones.</p>
-        <div class="disclaimer-banner" role="note"><strong>Just for fun — proxies &amp; estimates.</strong> 26 of 32 metrics come from public datasets (World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA Factbook, World Happiness Report, V-Dem, ILOSTAT, UNU-WIDER, EF EPI); the other 6 are subjective estimates. 70 countries have individually researched profiles; 51 use regional templates for text and estimates. Check official sources before making real decisions. <a href="about.html">Read the limitations</a></div>
-        <nav class="page-links" aria-label="About this site">
-          <a href="about.html">How it works &amp; limitations</a>
-          <a href="table.html">All data</a>
-          <a href="https://github.com/kazulak/country-compatibility/issues/new" target="_blank" rel="noopener noreferrer">Report an error</a>
-        </nav>
-      </header>
-
-      <!-- Persona Presets Bar -->
-      <div class="persona-panel">
-        <span class="persona-label">Expat Persona Presets:</span>
-        <div class="persona-grid">
-          <button type="button" class="persona-btn active" data-persona="custom" aria-pressed="true">⚙️ Custom</button>
-          <button type="button" class="persona-btn" data-persona="phd" aria-pressed="false">🎓 PhD Academic</button>
-          <button type="button" class="persona-btn" data-persona="family" aria-pressed="false">🏡 Family</button>
-          <button type="button" class="persona-btn" data-persona="entrepreneur" aria-pressed="false">💼 Business</button>
-          <button type="button" class="persona-btn" data-persona="nomad" aria-pressed="false">💻 Nomad</button>
-        </div>
+    <!-- Compact Single-Row Top Bar -->
+    <header class="top-bar">
+      <div class="top-brand">
+        <h1>🧭 Country Compass</h1>
+        <span class="top-pill" title="28 of 34 metrics come from public datasets; 6 are subjective estimates">28 open datasets · 6 estimates</span>
       </div>
+      <div class="top-actions">
+        <button type="button" class="action-btn surprise" id="surprise-btn" title="Jump to a random country with a real-data highlight">🎲 Surprise me</button>
+        <button type="button" class="action-btn" id="open-quiz-btn">📝 Quiz</button>
+        <button type="button" class="action-btn primary" id="open-tune-btn">🎛️ Fine-tune <span id="active-metrics-badge" class="count-badge">3</span></button>
+        <button type="button" class="action-btn" id="copy-link-btn" title="Copy a link to these settings">🔗 Share</button>
+      </div>
+      <nav class="top-nav" aria-label="Site">
+        <a href="table.html">All data</a>
+        <a href="about.html">How it works</a>
+        <a href="https://github.com/kazulak/country-compatibility/issues/new" target="_blank" rel="noopener noreferrer">Report error</a>
+      </nav>
+    </header>
 
-      <form id="preferences-form" class="preferences-form" onsubmit="return false;">
-        <!-- Sections & controls built by js/life.js from js/metrics.js -->
-      </form>
-    </aside>
+    <!-- One-Click Explore Vibes Strip -->
+    <section class="explore-bar" aria-label="Explore presets">
+      <div class="vibe-strip" role="group" aria-label="Explore vibes">
+        <span class="bar-label">Vibes:</span>
+        <button type="button" class="persona-btn active" data-persona="custom" aria-pressed="true">✨ Custom</button>
+        <button type="button" class="persona-btn" data-persona="warm_budget" aria-pressed="false">☀️ Warm &amp; Cheap</button>
+        <button type="button" class="persona-btn" data-persona="megacity" aria-pressed="false">🏙️ Megacity Life</button>
+        <button type="button" class="persona-btn" data-persona="countryside" aria-pressed="false">🌲 Quiet Countryside</button>
+        <button type="button" class="persona-btn" data-persona="safe_happy" aria-pressed="false">🛡️ Safest &amp; Happiest</button>
+        <button type="button" class="persona-btn" data-persona="nomad" aria-pressed="false">💻 Nomad</button>
+        <button type="button" class="persona-btn" data-persona="family" aria-pressed="false">🏡 Family</button>
+        <button type="button" class="persona-btn" data-persona="phd" aria-pressed="false">🎓 PhD / Academic</button>
+        <button type="button" class="persona-btn" data-persona="entrepreneur" aria-pressed="false">💼 Business</button>
+      </div>
+    </section>
 
-    <!-- Main Display Section -->
-    <main class="main-display">
+    <!-- Main 2-Pane Workspace: Rankings & Quick Controls on left, Hero Map/Details/Compare on right -->
+    <main class="workspace">
 
-      <!-- List Panel: Ranked Countries -->
+      <!-- Left Pane: Simple Controls + Ranked Matches -->
       <section class="results-panel" aria-label="Compatibility Rankings">
         <header class="results-header-container">
-          <div class="results-header">
-            <h2>Country Rankings</h2>
-            <span class="results-count" id="results-count">Loading...</span>
-            <button type="button" class="share-btn" id="copy-link-btn" title="Copy a link to these settings">🔗 Copy link</button>
+          <!-- Effortless Living Setting + 5 Quick Chips -->
+          <div class="quick-explore-box">
+            <div class="setting-row" role="group" aria-label="City vs. Countryside preference">
+              <span class="quick-label">Setting:</span>
+              <button type="button" class="setting-chip active" data-setting="any" aria-pressed="true">🌍 Any</button>
+              <button type="button" class="setting-chip" data-setting="megacity" aria-pressed="false">🏙️ Big city</button>
+              <button type="button" class="setting-chip" data-setting="midsize" aria-pressed="false">🌆 Mid-size</button>
+              <button type="button" class="setting-chip" data-setting="countryside" aria-pressed="false">🏡 Countryside</button>
+            </div>
+            <div class="quick-chips-row" role="group" aria-label="Quick priorities">
+              <button type="button" class="quick-chip" data-quick="warm" aria-pressed="false">☀️ Warm</button>
+              <button type="button" class="quick-chip" data-quick="affordable" aria-pressed="false">💰 Affordable</button>
+              <button type="button" class="quick-chip" data-quick="safe" aria-pressed="false">🛡️ Very Safe</button>
+              <button type="button" class="quick-chip" data-quick="english" aria-pressed="false">🇬🇧 English</button>
+              <button type="button" class="quick-chip" data-quick="nature" aria-pressed="false">⛰️ Nature</button>
+            </div>
           </div>
+
+          <div class="results-header">
+            <h2>Matches</h2>
+            <span class="results-count" id="results-count">Loading...</span>
+          </div>
+
           <div class="search-filter-controls">
             <input type="text" id="search-country" class="search-input" placeholder="Search country by name..." aria-label="Search country">
             <div class="filter-row">
@@ -88,40 +108,80 @@
                 <input type="checkbox" id="filter-coastal">
                 Coastal only
               </label>
+              <label class="quick-filter-chip">
+                <input type="checkbox" id="include-templates">
+                +51 templates
+              </label>
             </div>
           </div>
-          <label class="template-toggle">
-            <input type="checkbox" id="include-templates">
-            Include 51 template-based countries (public indicators + generic regional text)
-          </label>
         </header>
+
         <div id="results-list" class="results-list">
           <!-- Populated by js/life.js -->
         </div>
       </section>
 
-      <!-- Details Panel: Map, Country Details & Side-by-Side Comparison -->
+      <!-- Right Hero Pane: Interactive Map with Lenses, Country Details & Side-by-Side Comparison -->
       <section id="details-panel" class="details-panel panel-with-tabs" aria-label="Country map, details and comparison">
         <div class="rankings-tabs" role="tablist" aria-label="Right panel view">
-          <button type="button" class="tab-btn active" id="tab-map" role="tab" aria-selected="true" aria-controls="map-view">🗺 Map</button>
+          <button type="button" class="tab-btn active" id="tab-map" role="tab" aria-selected="true" aria-controls="map-pane">🗺 Map</button>
           <button type="button" class="tab-btn" id="tab-details" role="tab" aria-selected="false" aria-controls="details-view">📄 Details</button>
           <button type="button" class="tab-btn" id="tab-compare" role="tab" aria-selected="false" aria-controls="compare-view">⚖ Compare (0)</button>
+          <span class="tab-disclaimer">Just for fun — <a href="about.html">limitations</a></span>
         </div>
-        <div id="map-view" class="map-view" role="tabpanel" aria-labelledby="tab-map"></div>
+
+        <div id="spotlight-bar" class="spotlight-bar" hidden></div>
+
+        <div id="map-pane" class="map-pane" role="tabpanel" aria-labelledby="tab-map">
+          <div id="map-lens-bar" class="map-lens-bar" role="group" aria-label="Color map by indicator">
+            <!-- Populated by js/life.js -->
+          </div>
+          <div id="map-view" class="map-view"></div>
+        </div>
+
         <div id="details-view" class="details-view" role="tabpanel" aria-labelledby="tab-details" hidden>
           <div class="empty-state">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-            <p>Select a country from the rankings list to see how it matches your priorities, with pros &amp; cons and visa notes.</p>
+            <p>Select a country from the map or list to see its city vs. countryside profile, real-world numbers, pros &amp; cons, and visa notes.</p>
           </div>
         </div>
+
         <div id="compare-view" class="compare-view" role="tabpanel" aria-labelledby="tab-compare" hidden></div>
       </section>
 
     </main>
+  </div>
+
+  <!-- Spacious Fine-Tune All 34 Metrics Modal -->
+  <div id="tune-modal" class="modal-overlay" hidden>
+    <div class="modal-card tune-modal-card" role="dialog" aria-modal="true" aria-labelledby="tune-title">
+      <header class="modal-header">
+        <div>
+          <h2 id="tune-title">🎛️ Fine-Tune All 34 Metrics</h2>
+          <p class="modal-sub">Set importance (Off / Low / Med / High) and targets. Rankings and map update live.</p>
+        </div>
+        <button type="button" class="close-modal-btn" id="close-tune-btn" aria-label="Close fine-tune panel">&times;</button>
+      </header>
+
+      <div class="tune-toolbar">
+        <div id="tune-category-tabs" class="tune-cats" role="group" aria-label="Metric category"></div>
+        <div class="tune-tools-right">
+          <input type="search" id="tune-search" class="tune-search" placeholder="Filter metrics..." aria-label="Filter metrics">
+          <label class="quick-filter-chip"><input type="checkbox" id="tune-active-only"> Active only</label>
+          <button type="button" class="btn secondary btn-sm" id="tune-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="modal-body tune-body">
+        <form id="preferences-form" class="tune-form" onsubmit="return false;">
+          <!-- Metric cards built by js/life.js from js/metrics.js -->
+        </form>
+      </div>
+
+      <footer class="modal-footer tune-footer">
+        <div id="tune-live-preview" class="tune-live-preview"></div>
+        <button type="button" class="btn primary" id="done-tune-btn">Done</button>
+      </footer>
+    </div>
   </div>
 
   <!-- Quiz Modal -->
@@ -151,6 +211,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/life.js?v=12"></script>
+  <script type="module" src="js/life.js?v=13"></script>
 </body>
 </html>

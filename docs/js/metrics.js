@@ -6,14 +6,37 @@
 import { loadJSON, resolveCountry } from "./engine.js";
 
 export const METRIC_SECTIONS = [
-  { id: "climate_nature", title: "Climate & Nature", toggleTitle: "Toggle extra climate and nature metrics" },
-  { id: "cost_visas", title: "Cost & Visas", toggleTitle: "Toggle extra financial and visa metrics" },
-  { id: "society_lifestyle", title: "Society & Lifestyle", toggleTitle: "Toggle extra social metrics" },
-  { id: "infrastructure_work", title: "Infrastructure & Work", toggleTitle: "Toggle extra infrastructure and work metrics" },
-  { id: "academia_research", title: "Academia & Research", toggleTitle: "Toggle academia and research metrics" },
+  { id: "city_space", title: "City vs. Countryside", toggleTitle: "City size and open space metrics" },
+  { id: "climate_nature", title: "Climate & Nature", toggleTitle: "Climate and nature metrics" },
+  { id: "cost_visas", title: "Cost & Visas", toggleTitle: "Financial and visa metrics" },
+  { id: "society_lifestyle", title: "Society & Lifestyle", toggleTitle: "Social and lifestyle metrics" },
+  { id: "infrastructure_work", title: "Infrastructure & Work", toggleTitle: "Infrastructure and work metrics" },
+  { id: "academia_research", title: "Academia & Research", toggleTitle: "Academia and research metrics" },
 ];
 
 export const METRICS = {
+  // City vs. Countryside
+  largest_city_scale: {
+    label: "Largest City Size (metro pop.)",
+    type: "preference",
+    section: "city_space",
+    advanced: false,
+    desc: "0 = Small (<100k), 5 = ~1M, 10 = Megacity (10M+)",
+    defaultTarget: 5,
+    defaultImportance: 0,
+    info: "Largest urban agglomeration population (World Bank EN.URB.LCTY + verified capital/metro stats; log scale: 100k = 0, 1M = 5, 10M+ = 10). Set high if you want a global megacity like Tokyo or London; set low for smaller cities like Helsinki or Ljubljana.",
+  },
+  countryside_space: {
+    label: "Open Space & Countryside (low density)",
+    type: "preference",
+    section: "city_space",
+    advanced: false,
+    desc: "0 = Dense city-state, 10 = Vast countryside",
+    defaultTarget: 5,
+    defaultImportance: 0,
+    info: "Derived from national population density (World Bank EN.POP.DNST; log scale: 3 people/km² = 10 vast open space, 3,000+/km² = 0 ultra-dense city-state). High scores match spacious countryside countries like Finland, Norway, Canada, and Iceland.",
+  },
+
   // Climate & Nature
   warm_weather: {
     label: "Warm Weather (mean temp)",
@@ -338,9 +361,8 @@ export function countryMetrics(country) {
 
 // Loads countries.json and overlays real public indicators from indicators.json.
 // Every country gets `sources[key]`:
-//   { kind: "data", source, shortSource, year, raw, note?, sourceUrl?, estimate } for real data, or
+//   { kind: "data", source, shortSource, year, raw, note?, cityName?, sourceUrl?, estimate } for real data, or
 //   { kind: "estimate" | "template" } for hand-made/template numbers.
-// If indicators.json fails to load, the site still works on fallback estimates alone.
 export async function loadCountryData() {
   const [data, ind] = await Promise.all([
     loadJSON("data/countries.json"),
@@ -369,11 +391,19 @@ export function withIndicators(country, ind) {
       year: v.year,
       raw: v.raw,
       note: v.note || "",
+      cityName: v.cityName || "",
       estimate: metrics[key],
     };
     metrics[key] = v.score;
   }
   return { ...country, metrics, sources, indicatorFacts: real?.facts || {} };
+}
+
+export function formatPopShort(n) {
+  if (n == null) return "";
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 1 : 2)}M`;
+  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
+  return String(Math.round(n));
 }
 
 // Short provenance text for one metric of one country, e.g. "World Bank, WDI 2023: 0.72 per 100k".
@@ -383,6 +413,10 @@ export function describeSource(country, key, indicatorsMeta) {
   if (src.kind === "data") {
     if (src.raw == null) {
       return src.note ? `${src.source} (${src.year}): ${src.note}` : `${src.source} (${src.year})`;
+    }
+    if (key === "largest_city_scale") {
+      const prefix = src.cityName ? `${src.cityName}: ` : "";
+      return `${src.source} ${src.year}: ${prefix}${formatPopShort(src.raw)}`;
     }
     const unit = indicatorsMeta?.metrics?.[key]?.unit || "";
     return `${src.source} ${src.year}: ${formatNumber(src.raw)} ${unit}`.trim();

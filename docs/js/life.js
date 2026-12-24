@@ -1,109 +1,165 @@
 /**
- * Country Compass - UI controller.
- * Reads sliders/importance pills, ranks countries with the shared engine, renders cards + details,
- * and runs the persona quiz. Data comes from data/countries.json with open datasets merged from data/indicators.json.
+ * Country Compass - Map-first UI controller.
+ * Features:
+ *  - One-click Vibe presets, Living Setting chips (City vs. Countryside), Quick Priority chips
+ *  - Interactive World Map with 9 one-click Explorer Lenses (Match %, Largest City, Open Space, Temp, Cost, etc.)
+ *  - Surprise Me country spotlight, Side-by-Side 3-Country Comparison, Persona Quiz
+ *  - Spacious 2-column Fine-Tune modal for all 34 metrics with category tabs, search, and live top-3 preview
  */
 import {
   scoreMetrics, rank, escapeHTML, matchClass, scoreText, debounce,
   readHashState, writeHashState, setupCopyLink, reloadOnExternalHashChange,
 } from "./engine.js";
 import {
-  METRIC_SECTIONS, METRICS, ADVANCED_METRIC_SECTIONS,
-  countryMetrics, loadCountryData, describeSource, formatNumber,
+  METRIC_SECTIONS, METRICS,
+  countryMetrics, loadCountryData, describeSource, formatNumber, formatPopShort,
 } from "./metrics.js";
 import { createWorldMap } from "./map.js";
 
-const ALL_TOGGLES = [...new Set(Object.values(ADVANCED_METRIC_SECTIONS))];
 const IMPORTANCE_LEVELS = [["0", "Off"], ["3", "Low"], ["6", "Med"], ["10", "High"]];
 const PAGE_SIZE = 15;
 const MAX_COMPARE = 3;
+const REPO = "https://github.com/kazulak/country-compatibility";
 
 const PERSONA_LABELS = {
-  phd: "🎓 PhD Perspective",
+  phd: "🎓 PhD / Academic Perspective",
   family: "🏡 Family Perspective",
-  entrepreneur: "💼 Entrepreneur Perspective",
+  entrepreneur: "💼 Business Perspective",
   nomad: "💻 Digital Nomad Perspective",
 };
 
+// Vibe presets: only turn ON the metrics that define the vibe (everything else stays Off so scoring is crisp).
 const PERSONA_PRESETS = {
-  custom: { toggles: {}, metrics: {} },
-  phd: {
-    toggles: { "toggle-academia_research": true },
-    metrics: {
-      phd_stipend_ppp: { importance: 10 },
-      academic_satisfaction: { importance: 10 },
-      cost_of_living: { importance: 6, value: 4 },
-      internet_speed: { importance: 6 },
-    },
+  custom: {},
+  warm_budget: {
+    warm_weather: { importance: 10, value: 8 },
+    cost_of_living: { importance: 10, value: 2 },
+    sunshine_hours: { importance: 6 },
+    dining_food_cost: { importance: 6 },
+    safety: { importance: 6 },
   },
-  family: {
-    toggles: { "toggle-society_lifestyle": true, "toggle-cost_visas": true, "toggle-climate_nature": true },
-    metrics: {
-      safety: { importance: 10 },
-      healthcare_quality: { importance: 10 },
-      childcare_quality: { importance: 10 },
-      childcare_education_cost: { importance: 10 },
-      happiness_index: { importance: 6 },
-      air_quality: { importance: 6 },
-      cost_of_living: { importance: 6, value: 5 },
-      housing_affordability: { importance: 6 },
-    },
+  megacity: {
+    largest_city_scale: { importance: 10, value: 10 },
+    walkability_transit: { importance: 10 },
+    local_job_market: { importance: 6 },
+    internet_speed: { importance: 6 },
+    safety: { importance: 6 },
   },
-  entrepreneur: {
-    toggles: { "toggle-infrastructure_work": true, "toggle-society_lifestyle": true },
-    metrics: {
-      ease_of_doing_business: { importance: 10 },
-      internet_speed: { importance: 10 },
-      tax_burden: { importance: 10, value: 2 },
-      bureaucracy_difficulty: { importance: 10 },
-      local_job_market: { importance: 6 },
-    },
+  countryside: {
+    countryside_space: { importance: 10, value: 9 },
+    largest_city_scale: { importance: 6, value: 3 },
+    nature_forests_greenery: { importance: 6 },
+    nature_mountains: { importance: 6 },
+    air_quality: { importance: 10 },
+    safety: { importance: 6 },
+  },
+  safe_happy: {
+    safety: { importance: 10 },
+    happiness_index: { importance: 10 },
+    healthcare_quality: { importance: 10 },
+    social_tolerance: { importance: 6 },
+    air_quality: { importance: 6 },
   },
   nomad: {
-    toggles: { "toggle-society_lifestyle": true, "toggle-cost_visas": true },
-    metrics: {
-      internet_speed: { importance: 10 },
-      cost_of_living: { importance: 10, value: 3 },
-      dining_food_cost: { importance: 10 },
-      visa_difficulty: { importance: 10 },
-      bureaucracy_difficulty: { importance: 6 },
-      social_tolerance: { importance: 6 },
-      foreigner_friendliness: { importance: 6 },
-      english_barrier: { importance: 6 },
-    },
+    internet_speed: { importance: 10 },
+    cost_of_living: { importance: 10, value: 3 },
+    dining_food_cost: { importance: 6 },
+    visa_difficulty: { importance: 10 },
+    english_barrier: { importance: 6 },
+    safety: { importance: 6 },
+  },
+  family: {
+    safety: { importance: 10 },
+    healthcare_quality: { importance: 10 },
+    childcare_quality: { importance: 10 },
+    childcare_education_cost: { importance: 6 },
+    happiness_index: { importance: 6 },
+    air_quality: { importance: 6 },
+    cost_of_living: { importance: 6, value: 5 },
+  },
+  phd: {
+    phd_stipend_ppp: { importance: 10 },
+    academic_satisfaction: { importance: 10 },
+    cost_of_living: { importance: 6, value: 4 },
+    internet_speed: { importance: 6 },
+    safety: { importance: 6 },
+  },
+  entrepreneur: {
+    ease_of_doing_business: { importance: 10 },
+    bureaucracy_difficulty: { importance: 10 },
+    tax_burden: { importance: 10, value: 2 },
+    internet_speed: { importance: 6 },
+    local_job_market: { importance: 6 },
   },
 };
+
+// One-click Living Setting chips (adjusts largest_city_scale + countryside_space)
+const SETTING_PROFILES = {
+  any: { largest_city_scale: { importance: 0, value: 5 }, countryside_space: { importance: 0, value: 5 } },
+  megacity: { largest_city_scale: { importance: 10, value: 10 }, countryside_space: { importance: 0, value: 2 } },
+  midsize: { largest_city_scale: { importance: 10, value: 6 }, countryside_space: { importance: 6, value: 5 } },
+  countryside: { largest_city_scale: { importance: 6, value: 2 }, countryside_space: { importance: 10, value: 9 } },
+};
+
+// One-click Quick Priority chips (toggle a simple metric on/off)
+const QUICK_CHIPS = {
+  warm: { key: "warm_weather", on: { importance: 10, value: 8 } },
+  affordable: { key: "cost_of_living", on: { importance: 10, value: 2 } },
+  safe: { key: "safety", on: { importance: 10 } },
+  english: { key: "english_barrier", on: { importance: 10 } },
+  nature: { key: "nature_mountains", on: { importance: 6 }, extra: [["nature_forests_greenery", null, 6]] },
+};
+
+// Interactive World Map Lenses
+const MAP_LENSES = [
+  { id: "match", label: "🎯 Match %", title: "Match %", min: 30, max: 100, ticks: ["30%", "65%", "100%"] },
+  { id: "largest_city_scale", label: "🏙️ Largest City", title: "Largest Metro", min: 0, max: 10, ticks: ["<100k", "1M", "10M+"] },
+  { id: "countryside_space", label: "🌿 Open Space", title: "Open Space (low density)", min: 0, max: 10, ticks: ["Dense", "100/km²", "Spacious"] },
+  { id: "warm_weather", label: "🌡️ Temp", title: "Avg Temp (capital)", min: 0, max: 10, ticks: ["0°C", "14°C", "28°C+"] },
+  { id: "cost_of_living", label: "💰 Cost", title: "Price Level vs US", min: 0, max: 10, ticks: ["0.2× US", "0.5× US", "1.2×+"] },
+  { id: "safety", label: "🛡️ Safety", title: "Safety (low homicide)", min: 0, max: 10, ticks: ["Low", "Med", "Very high"] },
+  { id: "happiness_index", label: "😊 Happiness", title: "Happiness (WHR)", min: 3, max: 8, ticks: ["3.0", "5.5", "8.0"] },
+  { id: "sunshine_hours", label: "☀️ Sunshine", title: "Sunshine (ERA5)", min: 0, max: 10, ticks: ["Cloudy", "Moderate", "Sunny"] },
+  { id: "english_barrier", label: "🇬🇧 English", title: "English Proficiency", min: 0, max: 10, ticks: ["Low", "Moderate", "Fluent"] },
+];
 
 // ---------- State & DOM ----------
 let allCountries = [];
 let meta = {};
-let indicators = null;      // Open indicator metadata (sources, units, transforms), or null if it failed to load
-let rankings = [];          // [{item, score, breakdown}] for the current pool
+let indicators = null;
+let rankings = [];
 let activeId = null;
 let visibleCount = PAGE_SIZE;
 let activePersona = "custom";
 let compareIds = [];
 let activeTab = "map";
+let activeLensId = "match";
+let activeTuneCategory = "all";
 
 const $ = (id) => document.getElementById(id);
 const form = $("preferences-form");
 const resultsList = $("results-list");
 const resultsCount = $("results-count");
-const detailsView = $("details-view");
+const mapPane = $("map-pane");
 const mapView = $("map-view");
+const detailsView = $("details-view");
 const compareView = $("compare-view");
+const spotlightBar = $("spotlight-bar");
 const searchInput = $("search-country");
 const scoreFilter = $("filter-score");
 const regionFilter = $("filter-region");
 const safeOnlyFilter = $("filter-safe-only");
 const coastalFilter = $("filter-coastal");
 const includeTemplates = $("include-templates");
+const tuneModal = $("tune-modal");
+const tuneSearch = $("tune-search");
+const tuneActiveOnly = $("tune-active-only");
 
 const qualityBadge = (c) => c.quality === "template"
   ? `<span class="quality-badge template">Template</span>`
   : `<span class="quality-badge">Curated</span>`;
 
-// ---------- Build preference form from METRICS ----------
+// ---------- Build spacious Fine-Tune modal controls from METRICS ----------
 function metricControlHTML(key, def) {
   const isPref = def.type === "preference";
   const target = def.defaultTarget ?? 5;
@@ -118,7 +174,7 @@ function metricControlHTML(key, def) {
       <span class="slider-val" id="val-${key}">${target}</span>
     </div>` : "";
   return `
-    <div class="preference-item">
+    <div class="preference-item tune-card" data-metric="${key}" data-section="${def.section}">
       <div class="pref-label-row">
         <span class="pref-name" id="label-${key}">
           ${escapeHTML(def.label)}
@@ -137,24 +193,74 @@ function metricControlHTML(key, def) {
 function buildPreferenceForm() {
   const entries = Object.entries(METRICS);
   form.innerHTML = METRIC_SECTIONS.map(sec => {
-    const core = entries.filter(([, d]) => d.section === sec.id && !d.advanced);
-    const adv = entries.filter(([, d]) => d.section === sec.id && d.advanced);
+    const items = entries.filter(([, d]) => d.section === sec.id);
     return `
-      <section class="form-section">
-        <div class="section-header-row">
-          <h2 class="section-title">${escapeHTML(sec.title)}</h2>
-          <label class="toggle-switch" title="${escapeHTML(sec.toggleTitle)}">
-            <input type="checkbox" id="toggle-${sec.id}" class="advanced-toggle">
-            <span class="toggle-slider"></span>
-            <span class="toggle-label">Advanced</span>
-          </label>
-        </div>
-        ${core.map(([k, d]) => metricControlHTML(k, d)).join("")}
-        <div id="adv-${sec.id}" class="advanced-container" hidden>
-          ${adv.map(([k, d]) => metricControlHTML(k, d)).join("")}
+      <section class="tune-section" data-section="${sec.id}">
+        <h3 class="tune-section-title">${escapeHTML(sec.title)}</h3>
+        <div class="tune-grid">
+          ${items.map(([k, d]) => metricControlHTML(k, d)).join("")}
         </div>
       </section>`;
   }).join("");
+
+  const catBar = $("tune-category-tabs");
+  catBar.innerHTML = [
+    `<button type="button" class="tune-cat-btn active" data-cat="all" aria-pressed="true">All (${entries.length})</button>`,
+    ...METRIC_SECTIONS.map(sec => {
+      const count = entries.filter(([, d]) => d.section === sec.id).length;
+      return `<button type="button" class="tune-cat-btn" data-cat="${sec.id}" aria-pressed="false">${escapeHTML(sec.title)} (${count})</button>`;
+    }),
+  ].join("");
+
+  catBar.querySelectorAll(".tune-cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTuneCategory = btn.dataset.cat;
+      catBar.querySelectorAll(".tune-cat-btn").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      filterTuneCards();
+    });
+  });
+}
+
+function filterTuneCards() {
+  const q = tuneSearch.value.trim().toLowerCase();
+  const activeOnly = tuneActiveOnly.checked;
+  const prefs = getPreferences();
+  form.querySelectorAll(".tune-section").forEach(secEl => {
+    const secId = secEl.dataset.section;
+    const catMatch = activeTuneCategory === "all" || activeTuneCategory === secId;
+    let visibleInSection = 0;
+    secEl.querySelectorAll(".tune-card").forEach(card => {
+      const key = card.dataset.metric;
+      const def = METRICS[key];
+      const textMatch = !q || def.label.toLowerCase().includes(q) || (def.desc || "").toLowerCase().includes(q) || (def.info || "").toLowerCase().includes(q);
+      const impMatch = !activeOnly || (prefs[key]?.importance || 0) > 0;
+      const show = catMatch && textMatch && impMatch;
+      card.hidden = !show;
+      card.classList.toggle("is-active-metric", (prefs[key]?.importance || 0) > 0);
+      if (show) visibleInSection++;
+    });
+    secEl.hidden = visibleInSection === 0;
+  });
+}
+
+function updateLiveTunePreview() {
+  const prefs = getPreferences();
+  const activeCount = Object.values(prefs).filter(p => p.importance > 0).length;
+  $("active-metrics-badge").textContent = String(activeCount);
+  const top3 = getFilteredRankings().slice(0, 3);
+  const preview = $("tune-live-preview");
+  if (!preview) return;
+  if (!top3.length) {
+    preview.textContent = "No matching countries with current filters.";
+    return;
+  }
+  preview.innerHTML = `<span class="preview-label">Top matches:</span> ` + top3.map((r, i) =>
+    `<span class="preview-chip">#${i + 1} ${escapeHTML(r.item.name)} <strong>${scoreText(r.score)}</strong></span>`
+  ).join("");
 }
 
 // ---------- Form <-> preferences ----------
@@ -166,18 +272,9 @@ function setSliderValue(key, value) {
   if (display) display.textContent = value;
 }
 
-function setToggle(toggleId, checked) {
-  const toggle = $(toggleId);
-  if (!toggle) return;
-  toggle.checked = checked;
-  $(toggleId.replace("toggle-", "adv-")).hidden = !checked;
-}
-
-// Set a slider target and/or importance (0/3/6/10) for one metric; opens its advanced section if needed.
 function setPref(key, value, importance) {
   if (value != null) setSliderValue(key, value);
   if (importance == null) return;
-  if (importance > 0 && ADVANCED_METRIC_SECTIONS[key]) setToggle(ADVANCED_METRIC_SECTIONS[key], true);
   const radio = $(`imp-${key}-${importance}`);
   if (radio) radio.checked = true;
 }
@@ -185,33 +282,37 @@ function setPref(key, value, importance) {
 function getPreferences() {
   const prefs = {};
   for (const key of Object.keys(METRICS)) {
-    const toggle = ADVANCED_METRIC_SECTIONS[key] && $(ADVANCED_METRIC_SECTIONS[key]);
-    const active = !toggle || toggle.checked;
     const slider = $(`pref-${key}`);
     const radio = form.querySelector(`input[name="imp-${key}"]:checked`);
     prefs[key] = {
       value: slider ? Number(slider.value) : 5,
-      importance: active && radio ? Number(radio.value) : 0,
+      importance: radio ? Number(radio.value) : 0,
     };
   }
   return prefs;
 }
 
+function resetToDefaults() {
+  activePersona = "custom";
+  setActivePersonaButton("custom");
+  for (const [key, def] of Object.entries(METRICS)) {
+    if (def.type === "preference") setSliderValue(key, def.defaultTarget ?? 5);
+    setPref(key, null, def.defaultImportance ?? 0);
+  }
+  syncQuickChipsFromPrefs();
+  updateCompatibility();
+}
+
 function applyPreset(persona) {
   activePersona = persona;
-  if (persona === "custom") return; // keep the user's current settings when switching back to Custom
-  const preset = PERSONA_PRESETS[persona];
-  const toggles = { ...preset.toggles };
-  for (const [key, p] of Object.entries(preset.metrics)) {
-    if ((p.importance ?? 0) > 0 && ADVANCED_METRIC_SECTIONS[key]) toggles[ADVANCED_METRIC_SECTIONS[key]] = true;
+  if (persona === "custom") return;
+  const preset = PERSONA_PRESETS[persona] || {};
+  for (const [key, def] of Object.entries(METRICS)) {
+    const p = preset[key];
+    if (def.type === "preference") setSliderValue(key, p?.value ?? def.defaultTarget ?? 5);
+    setPref(key, null, p?.importance ?? 0);
   }
-  for (const id of ALL_TOGGLES) setToggle(id, !!toggles[id]);
-  for (const key of Object.keys(METRICS)) {
-    const p = preset.metrics[key] || {};
-    setSliderValue(key, p.value ?? 5);
-    const radio = $(`imp-${key}-${p.importance ?? (ADVANCED_METRIC_SECTIONS[key] ? 0 : 6)}`);
-    if (radio) radio.checked = true;
-  }
+  syncQuickChipsFromPrefs();
 }
 
 function setActivePersonaButton(persona) {
@@ -219,6 +320,36 @@ function setActivePersonaButton(persona) {
     const active = btn.dataset.persona === persona;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function syncQuickChipsFromPrefs() {
+  const prefs = getPreferences();
+  // Detect living setting
+  const cityImp = prefs.largest_city_scale?.importance || 0;
+  const cityVal = prefs.largest_city_scale?.value ?? 5;
+  const spaceImp = prefs.countryside_space?.importance || 0;
+  const spaceVal = prefs.countryside_space?.value ?? 5;
+  let setting = "any";
+  if (cityImp >= 6 && cityVal >= 8 && spaceImp === 0) setting = "megacity";
+  else if (spaceImp >= 6 && spaceVal >= 8) setting = "countryside";
+  else if (cityImp >= 6 && cityVal >= 4 && cityVal <= 7) setting = "midsize";
+  document.querySelectorAll(".setting-chip").forEach(btn => {
+    const on = btn.dataset.setting === setting;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+
+  // Sync quick priority chips
+  document.querySelectorAll(".quick-chip").forEach(btn => {
+    const q = QUICK_CHIPS[btn.dataset.quick];
+    if (!q) return;
+    const p = prefs[q.key];
+    let on = (p?.importance || 0) >= 6;
+    if (q.key === "warm_weather") on = on && p.value >= 7;
+    if (q.key === "cost_of_living") on = on && p.value <= 4;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
   });
 }
 
@@ -230,17 +361,16 @@ function syncHash() {
     reg: regionFilter.value === "all" ? null : regionFilter.value,
     safe: safeOnlyFilter.checked,
     sea: coastalFilter.checked,
+    lens: activeLensId === "match" ? null : activeLensId,
     cmp: compareIds.length ? compareIds.join(",") : null,
     sel: activeId,
     v: activeTab === "map" ? null : activeTab,
   });
 }
 
-// Restores a shared link's settings. Returns the requested right-panel tab ("map"|"details"|"compare").
 function applySharedState() {
   const shared = readHashState(METRICS);
   if (!shared) return "map";
-  for (const id of ALL_TOGGLES) setToggle(id, false);
   for (const [key, p] of Object.entries(shared.prefs)) setPref(key, p.value, p.importance);
   const persona = shared.params.get("p");
   activePersona = PERSONA_PRESETS[persona] ? persona : "custom";
@@ -250,17 +380,18 @@ function applySharedState() {
   if (reg && [...regionFilter.options].some(o => o.value === reg)) regionFilter.value = reg;
   safeOnlyFilter.checked = shared.params.get("safe") === "1";
   coastalFilter.checked = shared.params.get("sea") === "1";
+  const lens = shared.params.get("lens");
+  if (lens && MAP_LENSES.some(l => l.id === lens)) activeLensId = lens;
   const cmp = shared.params.get("cmp");
   if (cmp) {
     const valid = new Set(allCountries.map(c => c.id));
     compareIds = [...new Set(cmp.split(",").filter(id => valid.has(id)))].slice(0, MAX_COMPARE);
   }
   activeId = shared.params.get("sel");
+  syncQuickChipsFromPrefs();
   const view = shared.params.get("v");
   return view === "compare" || view === "details" ? view : "map";
 }
-
-const REPO = "https://github.com/kazulak/country-compatibility";
 
 function reportErrorURL(c) {
   const body = [
@@ -277,6 +408,7 @@ function reportErrorURL(c) {
 function markCustom() {
   activePersona = "custom";
   setActivePersonaButton("custom");
+  syncQuickChipsFromPrefs();
   updateCompatibility();
 }
 
@@ -295,10 +427,11 @@ function updateCompatibility() {
   renderDetails();
   renderCompare();
   updateMap();
+  filterTuneCards();
+  updateLiveTunePreview();
   syncHash();
 }
 
-// Keep the selection while it is listed; otherwise select the top listed country (or none).
 function syncSelection() {
   const filtered = getFilteredRankings();
   if (!filtered.some(r => r.item.id === activeId)) activeId = filtered.length ? filtered[0].item.id : null;
@@ -326,6 +459,7 @@ function onFilterChange() {
   const previous = activeId;
   syncSelection();
   renderRankingsList();
+  updateLiveTunePreview();
   if (activeId !== previous) {
     renderDetails();
     updateMap();
@@ -343,15 +477,32 @@ function onActivate(el, handler) {
   });
 }
 
+function cardMiniStats(c) {
+  const bits = [];
+  const city = formatRawValue(c, "largest_city_scale");
+  const temp = formatRawValue(c, "warm_weather");
+  const cost = formatRawValue(c, "cost_of_living");
+  if (city) bits.push(`🏙️ ${city}`);
+  if (temp) bits.push(`🌡️ ${temp}`);
+  if (cost) bits.push(`💰 ${cost}`);
+  return bits.join(" · ");
+}
+
 function renderRankingsList() {
   resultsList.innerHTML = "";
   const filtered = getFilteredRankings();
-  resultsCount.textContent = `Matches: ${filtered.length} / ${rankings.length}`;
+  resultsCount.textContent = `${filtered.length} / ${rankings.length}`;
+
+  if (filtered.length === 0) {
+    resultsList.innerHTML = `<div class="empty-state"><p>No countries match these filters.</p></div>`;
+    return;
+  }
 
   filtered.slice(0, visibleCount).forEach(({ item: country, score }, index) => {
     const active = country.id === activeId;
     const compared = compareIds.includes(country.id);
     const cls = matchClass(score);
+    const mini = cardMiniStats(country);
     const card = document.createElement("article");
     card.className = `country-card ${active ? "active" : ""}`;
     card.tabIndex = 0;
@@ -366,7 +517,7 @@ function renderRankingsList() {
         </div>
         <span class="card-match-badge ${cls}">${scoreText(score)}</span>
       </div>
-      <p class="card-summary">${escapeHTML(country.summary)}</p>
+      ${mini ? `<div class="card-mini-stats">${escapeHTML(mini)}</div>` : ""}
       <div class="card-footer-row">
         <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score ?? 0}%;"></div></div>
         <button type="button" class="card-compare-btn${compared ? " is-compared" : ""}" data-compare="${escapeHTML(country.id)}" aria-pressed="${compared}">${compared ? "✓ Comparing" : "+ Compare"}</button>
@@ -386,7 +537,7 @@ function renderRankingsList() {
     const more = document.createElement("button");
     more.type = "button";
     more.className = "load-more-card";
-    more.textContent = `Show More Matches (+${filtered.length - visibleCount})`;
+    more.textContent = `Show More (+${filtered.length - visibleCount})`;
     more.addEventListener("click", () => {
       const firstNew = visibleCount;
       visibleCount += PAGE_SIZE;
@@ -402,19 +553,69 @@ function selectCountry(id, openDetails = true) {
   renderRankingsList();
   renderDetails();
   updateMap();
-  syncHash();
   if (openDetails) showTab("details");
+  else syncHash();
   detailsView.scrollTop = 0;
-  // In the single-column layout the details sit below the list; bring them into view.
   if (openDetails && window.matchMedia("(max-width: 1024px)").matches) {
     $("details-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
-// ---------- Map & Tabs ----------
+// ---------- Surprise Me ----------
+function surpriseMe() {
+  const pool = getFilteredRankings().length ? getFilteredRankings() : rankings;
+  if (!pool.length) return;
+  const choices = pool.length > 1 ? pool.filter(r => r.item.id !== activeId) : pool;
+  const pick = choices[Math.floor(Math.random() * choices.length)];
+  const c = pick.item;
+  const facts = [];
+  const city = formatRawValue(c, "largest_city_scale");
+  const dens = formatRawValue(c, "countryside_space");
+  const hap = formatRawValue(c, "happiness_index");
+  const temp = formatRawValue(c, "warm_weather");
+  if (city) facts.push(`largest metro ${city}`);
+  if (dens) facts.push(dens);
+  if (temp) facts.push(`${temp} avg`);
+  if (hap) facts.push(`happiness ${hap}`);
+
+  spotlightBar.innerHTML = `
+    <div class="spotlight-text">
+      <strong>🎲 Spotlight: ${escapeHTML(c.name)}</strong>
+      <span>${escapeHTML(facts.join(" · "))}</span>
+    </div>
+    <div class="spotlight-actions">
+      <button type="button" class="btn secondary btn-sm" id="spotlight-again-btn">🎲 Another</button>
+      <button type="button" class="close-spotlight-btn" id="spotlight-close-btn" aria-label="Dismiss spotlight">&times;</button>
+    </div>`;
+  spotlightBar.hidden = false;
+  $("spotlight-again-btn").addEventListener("click", surpriseMe);
+  $("spotlight-close-btn").addEventListener("click", () => { spotlightBar.hidden = true; });
+  selectCountry(c.id, true);
+}
+
+// ---------- Map, Lenses & Tabs ----------
 let worldMap = null;
 
+function buildMapLensBar() {
+  const bar = $("map-lens-bar");
+  bar.innerHTML = `<span class="lens-label">Color map:</span>` + MAP_LENSES.map(l => `
+    <button type="button" class="lens-btn${l.id === activeLensId ? " active" : ""}" data-lens="${l.id}" aria-pressed="${l.id === activeLensId}">${l.label}</button>`).join("");
+  bar.querySelectorAll(".lens-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeLensId = btn.dataset.lens;
+      bar.querySelectorAll(".lens-btn").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      updateMap();
+      syncHash();
+    });
+  });
+}
+
 function initMap() {
+  buildMapLensBar();
   worldMap = createWorldMap(mapView, { countries: allCountries, onSelect: selectFromMap });
   $("tab-map").addEventListener("click", () => showTab("map"));
   $("tab-details").addEventListener("click", () => showTab("details"));
@@ -423,7 +624,7 @@ function initMap() {
 
 function showTab(name) {
   activeTab = name;
-  mapView.hidden = name !== "map";
+  mapPane.hidden = name !== "map";
   detailsView.hidden = name !== "details";
   compareView.hidden = name !== "compare";
   for (const [id, on] of [
@@ -459,16 +660,23 @@ function toggleCompare(id, openTab = false) {
 }
 
 function updateMap() {
-  worldMap?.update(rankings.map(r => ({ country: r.item, score: r.score })), { activeId });
+  const lens = MAP_LENSES.find(l => l.id === activeLensId) || MAP_LENSES[0];
+  const rows = rankings.map(r => {
+    const c = r.item;
+    const cm = countryMetrics(c);
+    const lensValue = lens.id === "match" ? r.score : cm[lens.id];
+    const lensText = lens.id === "match" ? scoreText(r.score) : (formatRawValue(c, lens.id) || (lensValue != null ? `${lensValue}/10` : null));
+    return { country: c, score: r.score, lensValue, lensText };
+  });
+  worldMap?.update(rows, { activeId, lens });
 }
 
 function selectFromMap(id) {
   const country = allCountries.find(c => c.id === id);
   if (country?.quality === "template" && !includeTemplates.checked) {
     includeTemplates.checked = true;
-    updateCompatibility(); // adds template countries to the ranked pool
+    updateCompatibility();
   }
-  // Clear filters that would hide the pick from the list.
   if (!getFilteredRankings().some(r => r.item.id === id)) {
     searchInput.value = "";
     scoreFilter.value = "0";
@@ -479,13 +687,31 @@ function selectFromMap(id) {
   selectCountry(id);
 }
 
-// ---------- Raw-value formatting & Side-by-Side Compare ----------
+// ---------- Raw-value formatting & City vs. Countryside ----------
+function cityScaleLabel(pop) {
+  if (pop >= 8_000_000) return "Global megacity";
+  if (pop >= 3_000_000) return "Large metropolis";
+  if (pop >= 1_000_000) return "Mid-size metro";
+  if (pop >= 300_000) return "Smaller city";
+  return "Small town / microstate";
+}
+
+function densityLabel(d) {
+  if (d <= 25) return "Vast countryside";
+  if (d <= 80) return "Spacious";
+  if (d <= 200) return "Balanced urban/rural";
+  if (d <= 500) return "Dense";
+  return "Ultra-dense urban";
+}
+
 function formatRawValue(country, key) {
   const src = country.sources?.[key];
   if (!src || src.kind !== "data") return null;
   if (src.raw == null) return src.shortSource === "Native" ? "Native" : (src.note || "—");
   const raw = src.raw;
   switch (key) {
+    case "largest_city_scale": return formatPopShort(raw);
+    case "countryside_space": return `${formatNumber(raw)} / km²`;
     case "warm_weather": return `${formatNumber(raw)} °C`;
     case "seasonal_variety": return `${formatNumber(raw)} °C swing`;
     case "humidity_level": return `${formatNumber(raw)}%`;
@@ -510,6 +736,26 @@ function formatRawValue(country, key) {
       return `${formatNumber(raw)} ${unit}`.trim();
     }
   }
+}
+
+function cityCountrysideBannerHTML(c) {
+  const citySrc = c.sources?.largest_city_scale;
+  const spaceSrc = c.sources?.countryside_space;
+  const urbanFact = c.indicatorFacts?.urbanPct;
+  if (citySrc?.kind !== "data" && spaceSrc?.kind !== "data") return "";
+  const cityBit = citySrc?.kind === "data"
+    ? `<div class="city-pill"><strong>🏙️ Largest Metro${citySrc.cityName ? ` (${escapeHTML(citySrc.cityName)})` : ""}:</strong> ${escapeHTML(formatPopShort(citySrc.raw))} <em>· ${cityScaleLabel(citySrc.raw)}</em></div>`
+    : "";
+  const spaceBit = spaceSrc?.kind === "data"
+    ? `<div class="city-pill"><strong>🌿 Countryside &amp; Density:</strong> ${escapeHTML(formatNumber(spaceSrc.raw))} people/km² <em>· ${densityLabel(spaceSrc.raw)}</em></div>`
+    : "";
+  const urbanBit = urbanFact
+    ? `<div class="city-pill"><strong>🏘️ Urban Share:</strong> ${Math.round(urbanFact.value)}% urban</div>`
+    : "";
+  return `
+    <div class="city-countryside-strip" aria-label="City versus countryside scale">
+      ${cityBit}${spaceBit}${urbanBit}
+    </div>`;
 }
 
 function rawSnapshotHTML(c) {
@@ -541,13 +787,14 @@ function rawSnapshotHTML(c) {
     </section>` : "";
 }
 
+// ---------- Side-by-Side Compare ----------
 function renderCompare() {
   updateCompareTabLabel();
   if (compareIds.length === 0) {
     compareView.innerHTML = `
       <div class="compare-empty">
         <h3>Side-by-side Country Comparison</h3>
-        <p>Click <strong>+ Compare</strong> on up to ${MAX_COMPARE} countries in the rankings list to compare their match scores, real-world numbers, pros/cons, and visa rules side by side.</p>
+        <p>Click <strong>+ Compare</strong> on up to ${MAX_COMPARE} countries to compare their city scale, countryside space, real-world numbers, pros/cons, and visas side by side.</p>
         <button type="button" class="btn primary" id="compare-top3-btn">Compare top 3 matches</button>
       </div>`;
     $("compare-top3-btn")?.addEventListener("click", () => {
@@ -575,7 +822,7 @@ function renderCompare() {
   const activeKeys = Object.keys(METRICS).filter(k => (prefs[k]?.importance || 0) > 0);
   const displayKeys = activeKeys.length
     ? activeKeys
-    : ["warm_weather", "cost_of_living", "safety", "healthcare_quality", "english_barrier", "work_culture", "happiness_index", "local_job_market"];
+    : ["largest_city_scale", "countryside_space", "warm_weather", "cost_of_living", "safety", "healthcare_quality", "english_barrier", "happiness_index"];
 
   const colHeads = entries.map(({ c, score }) => `
     <th>
@@ -624,7 +871,7 @@ function renderCompare() {
   compareView.innerHTML = `
     <div class="compare-bar">
       <div class="compare-chips">${chips}</div>
-      <button type="button" class="btn secondary" id="compare-clear-btn">Clear all</button>
+      <button type="button" class="btn secondary btn-sm" id="compare-clear-btn">Clear all</button>
     </div>
     ${entries.length === 1 ? `<p class="card-summary">Add 1 or 2 more countries from the rankings list to compare side by side.</p>` : ""}
 
@@ -633,8 +880,15 @@ function renderCompare() {
         <thead><tr><th>Factor</th>${colHeads}</tr></thead>
         <tbody>
           ${factRow("Region", ({ c }) => escapeHTML(c.region || "—"))}
+          ${factRow("Largest Metro", ({ c }) => {
+            const s = c.sources?.largest_city_scale;
+            return s?.kind === "data" ? `${escapeHTML(formatPopShort(s.raw))} <span class="cmp-raw">(${cityScaleLabel(s.raw)})</span>` : "—";
+          })}
+          ${factRow("Density / Space", ({ c }) => {
+            const s = c.sources?.countryside_space;
+            return s?.kind === "data" ? `${escapeHTML(formatNumber(s.raw))}/km² <span class="cmp-raw">(${densityLabel(s.raw)})</span>` : "—";
+          })}
           ${factRow("Advisory", ({ c }) => c.advisory ? `<span class="cmp-adv">${escapeHTML(c.advisory.level)}</span>` : `<span class="cmp-ok">Standard</span>`)}
-          ${factRow("Capital", ({ c }) => escapeHTML(c.facts?.capital || "—"))}
           ${factRow("Population", ({ c }) => c.indicatorFacts?.population ? escapeHTML(formatNumber(c.indicatorFacts.population.value)) : "—")}
           ${factRow("GDP / cap (PPP)", ({ c }) => c.indicatorFacts?.gdpPerCapitaPPP ? `$${escapeHTML(formatNumber(c.indicatorFacts.gdpPerCapitaPPP.value))}` : "—")}
           <tr class="cmp-section-row"><th colspan="${entries.length + 1}">${activeKeys.length ? "Active Metrics (match % & real value)" : "Key Indicators (0–10 score & real value)"}</th></tr>
@@ -673,12 +927,11 @@ function dataNoteHTML(c) {
     ? `<div class="advisory-banner" role="alert"><strong>Travel &amp; Safety Advisory (${escapeHTML(c.advisory.level)}):</strong> ${escapeHTML(c.advisory.note)} <a href="${escapeHTML(c.advisory.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.advisory.source)}</a></div>`
     : "";
   if (c.quality === "template") {
-    return `${advisory}<div class="data-note"><strong>Template profile.</strong> The text on this page and the remaining ${total - n} subjective scores come from the generic
-      "${escapeHTML(c.templateLabel)}" template and were not written individually for ${escapeHTML(c.name)}.
-      ${n} of ${total} scores come from public datasets (source and year shown on each).</div>`;
+    return `${advisory}<div class="data-note"><strong>Template profile.</strong> The text and remaining ${total - n} subjective scores come from the generic
+      "${escapeHTML(c.templateLabel)}" template. ${n} of ${total} scores come from public datasets (source &amp; year shown on each).</div>`;
   }
-  return `${advisory}<div class="data-note">${n} of ${total} scores come from public datasets (source and year shown on each). The remaining ${total - n} are subjective
-    hand-made estimates (~2026); visa rules change frequently — check official government portals.</div>`;
+  return `${advisory}<div class="data-note">${n} of ${total} scores come from public datasets (source &amp; year shown on each). The remaining ${total - n} are subjective
+    hand-made estimates (~2026); check official government portals for current visa rules.</div>`;
 }
 
 function renderDetails() {
@@ -735,7 +988,6 @@ function renderDetails() {
     ? `<p class="overview-text"><strong>Major cities:</strong> ${c.cities.map(escapeHTML).join(", ")}</p>` : "";
 
   const icon = (d) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-
   const compared = compareIds.includes(c.id);
   const officialLinks = [
     c.officialPortal ? `<a href="${escapeHTML(c.officialPortal.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.officialPortal.label)}</a>` : "",
@@ -758,6 +1010,7 @@ function renderDetails() {
     </header>
 
     ${dataNoteHTML(c)}
+    ${cityCountrysideBannerHTML(c)}
     ${rawSnapshotHTML(c)}
 
     <section class="detail-section" aria-labelledby="detail-title-overview">
@@ -793,7 +1046,7 @@ function renderDetails() {
 
     <section class="detail-section" aria-labelledby="detail-title-breakdown">
       <h3 class="detail-section-title" id="detail-title-breakdown">Metric-by-Metric Compatibility</h3>
-      ${breakdownHTML ? `<div class="breakdown-grid">${breakdownHTML}</div>` : `<p class="card-summary">All metrics are currently turned off. Enable at least one metric to see a breakdown.</p>`}
+      ${breakdownHTML ? `<div class="breakdown-grid">${breakdownHTML}</div>` : `<p class="card-summary">All metrics are currently turned off. Pick a vibe or open Fine-tune to set priorities.</p>`}
     </section>
 
     <p class="detail-links">
@@ -804,6 +1057,39 @@ function renderDetails() {
     </p>
   `;
   $("details-compare-btn")?.addEventListener("click", () => toggleCompare(c.id));
+}
+
+// ---------- Fine-Tune Modal ----------
+function openTuneModal() {
+  filterTuneCards();
+  updateLiveTunePreview();
+  tuneModal.hidden = false;
+  $("close-tune-btn").focus();
+}
+
+function closeTuneModal() {
+  if (tuneModal.hidden) return;
+  tuneModal.hidden = true;
+  $("open-tune-btn").focus();
+}
+
+function trapModalFocus(modal, e) {
+  if (e.key !== "Tab" || modal.hidden) return;
+  const focusable = [...modal.querySelectorAll("button, input, [tabindex]")]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!focusable.includes(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
 }
 
 // ---------- Quiz ----------
@@ -831,7 +1117,6 @@ const PRIORITY_METRICS = {
   culture_lifestyle: ["pace_of_life", "english_barrier", "social_tolerance", "bureaucracy_difficulty", "foreigner_friendliness"],
 };
 
-// option = [value, icon, title, description]
 function optionCards(name, options, { compact = false, checkFirst = true } = {}) {
   return options.map(([value, icon, title, desc], i) => `
     <label class="quiz-option-card${compact ? " quiz-option-compact" : ""}">
@@ -846,60 +1131,68 @@ function optionCards(name, options, { compact = false, checkFirst = true } = {})
 const quizQuestion = (text, style = "") => `<h3 class="quiz-question"${style ? ` style="${style}"` : ""}>${escapeHTML(text)}</h3>`;
 
 const QUIZ_GOALS = [
-  ["nomad", "💻", "Digital Nomad / Remote Worker", "I want affordable living, good internet, warm sun, and simple digital nomad visas."],
-  ["family", "🏡", "Family Relocation", "I prioritize safety, healthcare, good schools, and stable long-term residency."],
-  ["entrepreneur", "💼", "Entrepreneur / Business Owner", "I focus on startup ecosystems, ease of doing business, and tax burdens."],
-  ["phd", "🎓", "PhD Scholar / Researcher", "I'm looking for academic stipends, research freedom, and university connections."],
+  ["nomad", "💻", "Digital Nomad / Remote Worker", "Affordable living, good internet, warm sun, and simple remote visas."],
+  ["family", "🏡", "Family Relocation", "Safety, healthcare, schooling, air quality, and long-term stability."],
+  ["entrepreneur", "💼", "Entrepreneur / Business Owner", "Regulatory clarity, low bureaucracy, and favorable taxes."],
+  ["phd", "🎓", "PhD Scholar / Researcher", "Academic stipends, research satisfaction, and livable costs."],
+];
+const QUIZ_SETTING = [
+  ["setting_megacity", "🏙️", "Global Megacity (5M+)", "I want massive urban energy, global airports, and endless culture (Tokyo, London, NYC, Seoul)."],
+  ["setting_midsize", "🌆", "Mid-size City (1–5M)", "A livable metro with urban amenities without mega-sprawl (Lisbon, Vienna, Zurich, Helsinki)."],
+  ["setting_countryside", "🌲", "Small Cities & Countryside", "Low density, wide open nature, and quieter towns (Iceland, Norway, New Zealand, Slovenia)."],
+  ["setting_any", "🌍", "No Strong Preference", "I'm open to either megacities or smaller towns."],
 ];
 const QUIZ_LANG = [
-  ["english_barrier", "🇬🇧", "English-Friendly Only", "I want to live where English is extremely widely spoken; language barriers should be minimal."],
-  ["willing_basic", "🗣️", "Willing to Learn the Basics", "I can study the local language for daily transactions and polite interaction."],
-  ["immersion", "📚", "Full Integration", "I want to learn the local language fluently and fully immerse myself in the local culture."],
+  ["english_barrier", "🇬🇧", "English-Friendly Only", "Minimal language barrier in daily life."],
+  ["willing_basic", "🗣️", "Willing to Learn the Basics", "Okay studying basics for everyday life."],
+  ["immersion", "📚", "Full Integration", "Happy to learn the local language fluently."],
 ];
 const QUIZ_VISA = [
-  ["nomad", "✈️", "Simple Digital Nomad Visas", "Fast online visa entry paths for remote workers without local corporate entities."],
-  ["corporate", "💼", "Employment Sponsorship", "Residency tied to a local company employment visa."],
-  ["entrepreneur", "💻", "Business Setup / Investment", "Residency earned by opening a local corporate company or investment."],
-  ["family", "🏠", "Long-term Family Resettlement", "Stable pathways leading to permanent residency and future citizenship."],
+  ["nomad", "✈️", "Simple Digital Nomad Visas", "Fast remote-worker entry paths."],
+  ["corporate", "💼", "Employment Sponsorship", "Residency via a local employer."],
+  ["entrepreneur", "💻", "Business Setup / Investment", "Residency through company creation or investment."],
+  ["family", "🏠", "Long-term Family Resettlement", "Stable path toward permanent residency."],
 ];
 const QUIZ_COST_HIGH = [
-  ["reduce_cost", "📉", "Drastically Reduce Costs", "I want a much lower cost of living to boost my savings and purchasing power."],
-  ["infra_priority", "🏥", "Quality Over Savings", "I'm willing to pay for top-tier infrastructure, safety, and public services regardless of cost."],
-  ["tax_opt", "📊", "Minimize Taxes Above All", "My priority is a low tax burden and business-friendly regulations."],
+  ["reduce_cost", "📉", "Drastically Reduce Costs", "Much lower living costs to boost savings."],
+  ["infra_priority", "🏥", "Quality Over Savings", "Top-tier safety, health, and infrastructure regardless of price."],
+  ["tax_opt", "📊", "Minimize Taxes Above All", "Low tax revenue and business-friendly rules."],
 ];
 const QUIZ_COST_LOW = [
-  ["keep_ultra_low", "🪙", "Keep Costs Ultra-Low", "I want to live in the most budget-friendly countries possible."],
-  ["job_potential", "📈", "Earning & Career Potential", "I'm moving to access high-wage job markets and better corporate environments."],
-  ["balanced_life", "⚖️", "Balanced Infrastructure", "A moderate cost of living but with strong public healthcare, transit, and services."],
+  ["keep_ultra_low", "🪙", "Keep Costs Ultra-Low", "Most budget-friendly countries possible."],
+  ["job_potential", "📈", "Earning & Career Potential", "High-income economies and strong career markets."],
+  ["balanced_life", "⚖️", "Balanced Infrastructure", "Moderate costs with strong healthcare and public services."],
 ];
 const QUIZ_CLIMATE_WARM = [
-  ["keep_warm", "☀️", "Keep it Warm / Sunny", "I love warm climates and want to remain in a sunny, tropical or coastal setting."],
-  ["escape_heat", "❄️", "Escape the Heat / Seasonal variety", "I prefer distinct seasonal changes, cooler weather, or mountain snow."],
+  ["keep_warm", "☀️", "Keep it Warm / Sunny", "Warm, sunny, coastal or tropical setting."],
+  ["escape_heat", "❄️", "Escape the Heat / Four Seasons", "Distinct seasonal changes or cooler weather."],
 ];
 const QUIZ_CLIMATE_COOL = [
-  ["escape_cold", "☀️", "Escape the Cold / Year-round Warmth", "I want to move to a hot, sunny country with high sunshine hours and beaches."],
-  ["keep_cool", "⛰️", "Enjoy Four Seasons / Mountain topographies", "I enjoy mild weather, seasonal changes, or colder mountain/forest climates."],
+  ["escape_cold", "☀️", "Escape the Cold / Year-round Warmth", "Warm, sunny destination with beaches."],
+  ["keep_cool", "⛰️", "Enjoy Four Seasons / Mountains", "Mild or cooler four-season climates."],
 ];
 
 function buildQuizSlides() {
   const names = [...new Set(allCountries.map(c => c.name))].sort();
   const slide = (n, inner) => `<div class="quiz-slide" id="quiz-slide-${n}"${n > 1 ? " hidden" : ""}>${inner}</div>`;
   $("quiz-slide-container").innerHTML = [
-    slide(1, `${quizQuestion("What is your primary objective or persona for moving abroad?")}
+    slide(1, `${quizQuestion("What is your primary goal for exploring countries?")}
       <div class="quiz-options">${optionCards("q-goal", QUIZ_GOALS)}</div>`),
-    slide(2, `${quizQuestion("Where do you live currently?")}
+    slide(2, `${quizQuestion("City vs. Countryside: what scale of place do you want to live in?")}
+      <div class="quiz-options">${optionCards("q-setting", QUIZ_SETTING)}</div>`),
+    slide(3, `${quizQuestion("Where do you live currently? (optional)")}
       <div class="quiz-disc-search-wrap">
         <input type="text" id="quiz-country-search" class="quiz-disc-search" placeholder="Search current country..." aria-label="Search countries">
       </div>
       <div class="quiz-options quiz-options-scrollable" id="quiz-country-options">
         ${optionCards("q-current-country", names.map(n => [n, "📍", n]), { compact: true, checkFirst: false })}
       </div>`),
-    slide(3, `${quizQuestion("Rank the five pillars in order of importance to you (use ▲/▼ to sort):")}
+    slide(4, ""),
+    slide(5, `${quizQuestion("Rank the five pillars in order of importance (use ▲/▼):")}
       <div class="quiz-options" id="quiz-priorities-list" style="gap: 6px;"></div>`),
-    slide(4, ""), // filled on entry by populateAdaptiveSlide4()
-    slide(5, `${quizQuestion("What are your local language expectations?")}
-      <div class="quiz-options">${optionCards("q-lang-pref", QUIZ_LANG)}</div>`),
-    slide(6, `${quizQuestion("How do you prefer to handle visas and paperwork?")}
+    slide(6, `${quizQuestion("Local language & visa expectations:")}
+      <div class="quiz-options">${optionCards("q-lang-pref", QUIZ_LANG)}</div>
+      ${quizQuestion("Preferred visa path:", "margin-top: 16px;")}
       <div class="quiz-options">${optionCards("q-visa-pref", QUIZ_VISA)}</div>`),
   ].join("");
 
@@ -950,20 +1243,18 @@ function populateAdaptiveSlide4() {
   const country = checked ? allCountries.find(c => c.name === checked.value) : null;
   const key = country?.id || "__none__";
   const slide4 = $("quiz-slide-4");
-  // Preserve user answers when returning to Slide 4 without changing the home country.
   if (lastSlide4CountryKey === key && slide4.childElementCount > 0) return;
   lastSlide4CountryKey = key;
 
   const name = country?.name;
   const cost = country?.metrics?.cost_of_living ?? 5;
   const warm = country?.metrics?.warm_weather ?? 5;
-  // Without a home country, ask neutral questions instead of assuming one.
   const costQuestion = !country ? "What is your primary objective regarding finances?"
-    : cost >= 7 ? `You currently live in ${name}, which is rated as relatively expensive here. What is your priority for your next destination?`
-    : `You live in ${name}, which is rated as relatively affordable here. What is your primary objective regarding finances?`;
-  const climateQuestion = !country ? "What weather profile do you prefer next?"
-    : warm >= 7 ? `${name} is rated as a warm climate. What weather profile are you looking for next?`
-    : `${name} is rated as a cool or seasonal climate. What weather profile do you prefer next?`;
+    : cost >= 7 ? `You currently live in ${name} (relatively expensive). What is your financial goal?`
+    : `You live in ${name} (relatively affordable). What is your financial goal?`;
+  const climateQuestion = !country ? "What weather profile do you prefer?"
+    : warm >= 7 ? `${name} has a warm climate. What weather do you want next?`
+    : `${name} has a cool or seasonal climate. What weather do you want next?`;
 
   slide4.innerHTML = `
     ${quizQuestion(costQuestion)}
@@ -973,16 +1264,19 @@ function populateAdaptiveSlide4() {
 }
 
 function showQuizSlide(n) {
-  if (n === 3) renderPrioritiesList();
   if (n === 4) populateAdaptiveSlide4();
+  if (n === 5) renderPrioritiesList();
   document.querySelectorAll(".quiz-slide").forEach(s => { s.hidden = s.id !== `quiz-slide-${n}`; });
   quizProgress.style.width = `${(n / TOTAL_QUIZ_SLIDES) * 100}%`;
   quizPrevBtn.disabled = n === 1;
   quizNextBtn.textContent = n === TOTAL_QUIZ_SLIDES ? "Finish" : "Next";
 }
 
-// Each answer nudges [metric, sliderValue|null, importance|null] entries on top of the base persona preset.
 const QUIZ_ADJUSTMENTS = {
+  setting_megacity: [["largest_city_scale", 10, 10], ["countryside_space", 2, 0]],
+  setting_midsize: [["largest_city_scale", 6, 10], ["countryside_space", 5, 6]],
+  setting_countryside: [["largest_city_scale", 2, 6], ["countryside_space", 9, 10]],
+  setting_any: [["largest_city_scale", 5, 0], ["countryside_space", 5, 0]],
   reduce_cost: [["cost_of_living", 2, 10], ["housing_affordability", null, 10]],
   infra_priority: [["cost_of_living", null, 0], ["healthcare_quality", null, 10]],
   tax_opt: [["tax_burden", 2, 10]],
@@ -1006,22 +1300,21 @@ function finishQuiz() {
   const answers = new FormData(quizForm);
   applyPreset(answers.get("q-goal") || "nomad");
 
-  // Priority order: rank 1-2 high, 3 medium, 4 low, 5 off.
-  const rankImportance = [10, 10, 6, 3, 0];
+  const rankImportance = [10, 6, 3, 0, 0];
   priorities.forEach((p, i) => {
     for (const key of PRIORITY_METRICS[p.key]) setPref(key, null, rankImportance[i]);
   });
 
-  for (const name of ["q-adaptive-financial", "q-adaptive-climate", "q-lang-pref", "q-visa-pref"]) {
+  for (const name of ["q-setting", "q-adaptive-financial", "q-adaptive-climate", "q-lang-pref", "q-visa-pref"]) {
     for (const [key, value, importance] of QUIZ_ADJUSTMENTS[answers.get(name)] || []) setPref(key, value, importance);
   }
 
   setActivePersonaButton(activePersona);
+  syncQuickChipsFromPrefs();
   updateCompatibility();
   closeQuiz();
 }
 
-// The quiz is a modal dialog: focus moves in, Tab stays inside, focus returns on close.
 function openQuiz() {
   lastSlide4CountryKey = null;
   buildQuizSlides();
@@ -1037,28 +1330,9 @@ function closeQuiz() {
   $("open-quiz-btn").focus();
 }
 
-function trapQuizFocus(e) {
-  if (e.key !== "Tab" || quizModal.hidden) return;
-  const focusable = [...quizModal.querySelectorAll("button, input, [tabindex]")]
-    .filter(el => !el.disabled && el.offsetParent !== null);
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (!focusable.includes(document.activeElement)) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
-  } else if (e.shiftKey && document.activeElement === first) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault();
-    first.focus();
-  }
-}
-
 // ---------- Event wiring ----------
 function setupEventListeners() {
-  const onPrefChange = debounce(markCustom, 180);
+  const onPrefChange = debounce(markCustom, 140);
 
   form.querySelectorAll("input[type='range']").forEach(slider => {
     const display = $(`val-${slider.id.replace("pref-", "")}`);
@@ -1068,16 +1342,8 @@ function setupEventListeners() {
     });
   });
   form.querySelectorAll("input[type='radio']").forEach(r => r.addEventListener("change", onPrefChange));
-  form.querySelectorAll(".advanced-toggle").forEach(toggle => {
-    toggle.addEventListener("change", () => {
-      $(toggle.id.replace("toggle-", "adv-")).hidden = !toggle.checked;
-      onPrefChange();
-    });
-  });
   form.querySelectorAll(".info-btn").forEach(btn => {
     const box = $(`info-${btn.dataset.info}`);
-    btn.setAttribute("aria-label", `About ${METRICS[btn.dataset.info]?.label ?? "this metric"}`);
-    btn.setAttribute("aria-expanded", "false");
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       box.hidden = !box.hidden;
@@ -1086,13 +1352,7 @@ function setupEventListeners() {
     });
   });
 
-  searchInput.addEventListener("input", onFilterChange);
-  scoreFilter.addEventListener("change", onFilterChange);
-  regionFilter.addEventListener("change", onFilterChange);
-  safeOnlyFilter.addEventListener("change", onFilterChange);
-  coastalFilter.addEventListener("change", onFilterChange);
-  includeTemplates.addEventListener("change", updateCompatibility);
-
+  // One-click Vibe presets
   document.querySelectorAll(".persona-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       setActivePersonaButton(btn.dataset.persona);
@@ -1101,17 +1361,72 @@ function setupEventListeners() {
     });
   });
 
+  // Living Setting chips (City vs. Countryside)
+  document.querySelectorAll(".setting-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const profile = SETTING_PROFILES[btn.dataset.setting];
+      if (!profile) return;
+      for (const [key, cfg] of Object.entries(profile)) setPref(key, cfg.value, cfg.importance);
+      markCustom();
+    });
+  });
+
+  // Quick Priority chips
+  document.querySelectorAll(".quick-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = QUICK_CHIPS[btn.dataset.quick];
+      if (!q) return;
+      const turningOn = !btn.classList.contains("active");
+      if (turningOn) {
+        setPref(q.key, q.on.value ?? null, q.on.importance);
+        for (const [ek, ev, ei] of q.extra || []) setPref(ek, ev, ei);
+      } else {
+        setPref(q.key, null, 0);
+        for (const [ek] of q.extra || []) setPref(ek, null, 0);
+      }
+      markCustom();
+    });
+  });
+
+  // Filters
+  searchInput.addEventListener("input", onFilterChange);
+  scoreFilter.addEventListener("change", onFilterChange);
+  regionFilter.addEventListener("change", onFilterChange);
+  safeOnlyFilter.addEventListener("change", onFilterChange);
+  coastalFilter.addEventListener("change", onFilterChange);
+  includeTemplates.addEventListener("change", updateCompatibility);
+
+  // Surprise Me
+  $("surprise-btn").addEventListener("click", surpriseMe);
+
+  // Fine-Tune Modal
+  $("open-tune-btn").addEventListener("click", openTuneModal);
+  $("close-tune-btn").addEventListener("click", closeTuneModal);
+  $("done-tune-btn").addEventListener("click", closeTuneModal);
+  tuneModal.addEventListener("click", (e) => { if (e.target === tuneModal) closeTuneModal(); });
+  tuneModal.addEventListener("keydown", (e) => trapModalFocus(tuneModal, e));
+  tuneSearch.addEventListener("input", filterTuneCards);
+  tuneActiveOnly.addEventListener("change", filterTuneCards);
+  $("tune-reset-btn").addEventListener("click", resetToDefaults);
+
+  // Quiz Modal
   $("open-quiz-btn").addEventListener("click", openQuiz);
   $("close-quiz-btn").addEventListener("click", closeQuiz);
   quizModal.addEventListener("click", (e) => { if (e.target === quizModal) closeQuiz(); });
-  quizModal.addEventListener("keydown", trapQuizFocus);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeQuiz(); });
+  quizModal.addEventListener("keydown", (e) => trapModalFocus(quizModal, e));
   quizPrevBtn.addEventListener("click", () => {
     if (currentQuizSlide > 1) showQuizSlide(--currentQuizSlide);
   });
   quizNextBtn.addEventListener("click", () => {
     if (currentQuizSlide < TOTAL_QUIZ_SLIDES) showQuizSlide(++currentQuizSlide);
     else finishQuiz();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeQuiz();
+      closeTuneModal();
+    }
   });
 }
 
@@ -1125,6 +1440,7 @@ loadCountryData()
     indicators = data.indicators;
     allCountries = data.countries;
     const startTab = applySharedState();
+    syncQuickChipsFromPrefs();
     initMap();
     updateCompatibility();
     if (startTab !== "map") showTab(startTab);

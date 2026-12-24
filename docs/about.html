@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How It Works</title>
-  <meta name="description" content="How Country Compass scores countries, where the 26 open-data indicators come from, how old they are, and what the site still gets wrong.">
+  <meta name="description" content="How Country Compass scores countries, where the 28 open-data indicators come from, how old they are, and what the site still gets wrong.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:title" content="How It Works">
-  <meta property="og:description" content="How Country Compass scores countries, where the 26 open-data indicators come from, how old they are, and what the site still gets wrong.">
+  <meta property="og:description" content="How Country Compass scores countries, where the 28 open-data indicators come from, how old they are, and what the site still gets wrong.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/about.html">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body class="page">
@@ -25,11 +25,11 @@
     <p class="muted">Everything this site does, where every number comes from, and what it gets wrong.</p>
 
     <h2 id="what">1. What this is</h2>
-    <p>Country Compass is a just-for-fun side project. You say what matters to you, and it ranks 121 countries and territories by how well they match — with side-by-side comparisons, raw real-world snapshots, persona presets (including an academic/PhD perspective), and direct links to official portals. It is <strong>not a research tool</strong>. 26 of the 32 country metrics come from public datasets (with real proxy limits); the remaining 6 are hand-written subjective estimates.</p>
+    <p>Country Compass is a just-for-fun side project. Pick a quick vibe, choose big city vs. countryside, or fine-tune 34 metrics to explore 121 countries and territories on an interactive world map — with side-by-side comparisons, real-world snapshots, and direct links to official portals. It is <strong>not a research tool</strong>. 28 of the 34 country metrics come from public datasets (with real proxy limits); the remaining 6 are hand-written subjective estimates.</p>
     <div class="disclaimer-banner"><strong>Please don't use this for real decisions.</strong> For visas, safety and money, use official government portals, travel advisories and the institutions themselves.</div>
 
     <h2 id="score">2. How the score works</h2>
-    <p>Each country has a 0&ndash;10 number for each of 32 metrics. A value comes from one of two sources: public indicator data converted to 0&ndash;10 with fixed anchor points (26 metrics, see <a href="#open-data">section 4</a>), or a hand-made/template estimate (the other 6 metrics, plus any dataset gap). For every metric you set an importance, which becomes a weight:</p>
+    <p>Each country has a 0&ndash;10 number for each of 34 metrics. A value comes from one of two sources: public indicator data converted to 0&ndash;10 with fixed anchor points (28 metrics, see <a href="#open-data">section 4</a>), or a hand-made/template estimate (the other 6 metrics, plus any dataset gap). For every metric you set an importance, which becomes a weight:</p>
     <ul>
       <li><strong>Off</strong> = 0 (ignored)</li>
       <li><strong>Low</strong> = 3</li>
@@ -65,7 +65,7 @@
     <p class="muted">Three metrics are stored in the data as <em>difficulty</em> (higher is worse) and shown inverted as <em>ease</em> (10 minus the stored value).</p>
 
     <h2 id="open-data">4. Real data from public datasets</h2>
-    <p>26 of the 32 country metrics use real numbers compiled in <code>docs/data/indicators.json</code>. Each value is converted to 0&ndash;10 with fixed anchor points so one country's score does not shift when another country changes. The remaining 6 metrics (<code>visa_difficulty</code>, <code>pace_of_life</code>, <code>foreigner_friendliness</code>, <code>walkability_transit</code>, <code>phd_stipend_ppp</code>, <code>academic_satisfaction</code>) have no single honest global open dataset and remain clearly labelled estimates.</p>
+    <p>28 of the 34 country metrics use real numbers compiled in <code>docs/data/indicators.json</code>. Each value is converted to 0&ndash;10 with fixed anchor points so one country's score does not shift when another country changes. The remaining 6 metrics (<code>visa_difficulty</code>, <code>pace_of_life</code>, <code>foreigner_friendliness</code>, <code>walkability_transit</code>, <code>phd_stipend_ppp</code>, <code>academic_satisfaction</code>) have no single honest global open dataset and remain clearly labelled estimates.</p>
     <div class="table-scroll">
       <table>
         <thead><tr><th>Site metric</th><th>Source</th><th>What is measured</th><th>Conversion to 0&ndash;10</th><th>Coverage</th></tr></thead>
@@ -81,9 +81,9 @@
       <table>
         <thead><tr><th>Data</th><th>Source</th><th>Age / status</th></tr></thead>
         <tbody>
-          <tr><td>Public indicators (26 metrics, plus population and GDP per capita)</td><td>World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA World Factbook, World Happiness Report, V-Dem, UNU-WIDER GRD, ILOSTAT, EF EPI, ROC Taiwan / IMF</td><td>Mostly 2021&ndash;2026 (oldest accepted: 2015). See exact source and year on the <a href="table.html">data table</a>.</td></tr>
+          <tr><td>Public indicators (28 metrics, plus population, GDP/cap, urban share)</td><td>World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA World Factbook, World Happiness Report, V-Dem, UNU-WIDER GRD, ILOSTAT, EF EPI, ROC Taiwan / IMF</td><td>Mostly 2021&ndash;2026 (oldest accepted: 2015). See exact source and year on the <a href="table.html">data table</a>.</td></tr>
           <tr><td>Curated country profiles (70 countries &amp; territories) &amp; 6 subjective metrics</td><td>Researched individually, visa notes &amp; official immigration portals checked in 2026</td><td>Updated 2026. Subjective scores remain opinionated.</td></tr>
-          <tr><td>Template countries (51 countries)</td><td>14 regional templates for profile text, the 6 subjective metrics, and any indicator gaps</td><td>Generic regional text; the 26 public indicators are still country-specific.</td></tr>
+          <tr><td>Template countries (51 countries)</td><td>14 regional templates for profile text, the 6 subjective metrics, and any indicator gaps</td><td>Generic regional text; the 28 public indicators are still country-specific.</td></tr>
           <tr><td>Travel &amp; conflict advisories (15 countries)</td><td>U.S. Department of State Travel Advisories</td><td>Checked 2026. Always check your own government's live advisories.</td></tr>
           <tr><td>Capitals, currencies, languages</td><td>Reference facts</td><td>Verified 2026</td></tr>
           <tr><td>Map shapes</td><td>Natural Earth via world-atlas (50m)</td><td>Boundaries are simplified and not a political statement</td></tr>
@@ -104,6 +104,7 @@
 
     <h2 id="changelog">7. Changelog</h2>
     <ul>
+      <li><strong>2026-12:</strong> map-first UI/UX redesign with one-click Explore Vibes, Living Setting chips (Big city / Mid-size / Countryside), 9 interactive Map Lenses, Surprise Me spotlight, and a spacious 2-column Fine-Tune modal for all 34 metrics; added 2 real-data City vs. Countryside indicators (World Bank 2025 largest metro population + population density, 121/121 coverage) and urban share.</li>
       <li><strong>2026-12:</strong> removed the separate University Compass page to keep the project focused on country exploration; kept the PhD Academic persona preset, Academia &amp; Research country metrics, and Hong Kong country profile.</li>
       <li><strong>2026-12:</strong> generated sidebar controls from <code>js/metrics.js</code>, added live ICP/ILOSTAT fetchers, <code>tools/supplements.json</code>, Node ESM unit tests and GitHub Actions CI; added shareable 3-country side-by-side Compare tab, real-world raw-number snapshot strip, Region/Advisory/Coastal filters, and official government portal links; added Hong Kong and expanded curated profiles to 70 countries.</li>
       <li><strong>2026-12:</strong> expanded public datasets from 7 to 26 of 32 metrics (adding Open-Meteo ERA5 climate, CIA Factbook coastline/elevation, World Bank WGI/ICP/LPI/HCI/freshwater/education, World Happiness Report 2026, V-Dem civil liberties, UNU-WIDER tax revenue, ILOSTAT work hours, EF EPI 2026, and official ROC Taiwan / IMF figures); expanded curated countries from 20 to 47; fixed misassigned regional templates; added travel/conflict advisory banners; fixed undefined CSS variables, Family preset air-quality toggle, quiz seasonal-variety target, keyboard-accessible advanced toggles, and mobile map sizing.</li>
