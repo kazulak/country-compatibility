@@ -10,13 +10,12 @@
   <meta property="og:title" content="How It Works">
   <meta property="og:description" content="How Country Compass scores countries, where the 26 open-data indicators come from, how old they are, and what the site still gets wrong.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/about.html">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
   <link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body class="page">
   <nav class="page-nav" aria-label="Site">
     <a href="index.html">&larr; Country Compass</a>
-    <a href="academic.html">University Compass</a>
     <a href="table.html">Data table</a>
     <a href="about.html" aria-current="page">How it works</a>
   </nav>
@@ -26,7 +25,7 @@
     <p class="muted">Everything this site does, where every number comes from, and what it gets wrong.</p>
 
     <h2 id="what">1. What this is</h2>
-    <p>Country Compass is a just-for-fun side project. You say what matters to you, and it ranks 121 countries and territories (plus 94 well-known universities) by how well they match — with side-by-side comparisons, raw real-world snapshots, and direct links to official portals. It is <strong>not a research tool</strong>. 26 of the 32 country metrics come from public datasets (with real proxy limits); the remaining 6 are hand-written subjective estimates.</p>
+    <p>Country Compass is a just-for-fun side project. You say what matters to you, and it ranks 121 countries and territories by how well they match — with side-by-side comparisons, raw real-world snapshots, persona presets (including an academic/PhD perspective), and direct links to official portals. It is <strong>not a research tool</strong>. 26 of the 32 country metrics come from public datasets (with real proxy limits); the remaining 6 are hand-written subjective estimates.</p>
     <div class="disclaimer-banner"><strong>Please don't use this for real decisions.</strong> For visas, safety and money, use official government portals, travel advisories and the institutions themselves.</div>
 
     <h2 id="score">2. How the score works</h2>
@@ -87,8 +86,6 @@
           <tr><td>Template countries (51 countries)</td><td>14 regional templates for profile text, the 6 subjective metrics, and any indicator gaps</td><td>Generic regional text; the 26 public indicators are still country-specific.</td></tr>
           <tr><td>Travel &amp; conflict advisories (15 countries)</td><td>U.S. Department of State Travel Advisories</td><td>Checked 2026. Always check your own government's live advisories.</td></tr>
           <tr><td>Capitals, currencies, languages</td><td>Reference facts</td><td>Verified 2026</td></tr>
-          <tr><td>ARWU university ranks &amp; websites</td><td>Shanghai Ranking (approximate ~2023) + verified official institutional URLs</td><td>Ranks are approximate and not re-verified; beyond 100 shown as bands. Official URLs checked 2026.</td></tr>
-          <tr><td>University metrics other than rank</td><td>Copied from the host country (safety, price level, work hours and English from public datasets; stipend and visa ease from estimates)</td><td>Nothing describes the university itself. All 94 universities (including Hong Kong) link to a host entry.</td></tr>
           <tr><td>Map shapes</td><td>Natural Earth via world-atlas (50m)</td><td>Boundaries are simplified and not a political statement</td></tr>
         </tbody>
       </table>
@@ -102,13 +99,13 @@
       <li><strong>Every indicator is a proxy with limits:</strong> PM2.5 is a modelled national average; internet measures access rather than speed; GDP per capita is distorted in corporate-profit hubs (Ireland, Luxembourg); economy-wide price levels miss expat rents in cities like Singapore; ICP housing/dining indices reflect USD prices rather than local affordability; ILO weekly hours include part-time workers (lowering Japan and Netherlands); World Bank education spending (% GDP) measures public budgets rather than private daycare or university tuition; CIA coastline counts sea access rather than warm swimming beaches; internal freshwater omits transboundary rivers like the Nile and Rhine; V-Dem measures institutional civil liberties rather than everyday cultural warmth; EF EPI relies on self-selected online test-takers.</li>
       <li><strong>Template profiles still use generic regional text</strong> for 51 countries and identical fallback scores on the 6 subjective metrics (visa ease, pace of life, foreigner friendliness, walkability/transit, PhD stipend, academic satisfaction).</li>
       <li><strong>Visa rules change often.</strong> Curated visa notes were checked in 2026, but thresholds and programs change frequently.</li>
-      <li><strong>University scores describe the host country, not the university.</strong> ARWU ranks are approximate (~2023).</li>
       <li><strong>The 0&ndash;10 conversions use fixed anchor points chosen by hand</strong>, and the quiz presets are convenient starting points rather than validated recommendations.</li>
     </ul>
 
     <h2 id="changelog">7. Changelog</h2>
     <ul>
-      <li><strong>2026-12:</strong> generated sidebar controls from <code>js/metrics.js</code>, added live ICP/ILOSTAT fetchers, <code>tools/supplements.json</code>, Node ESM unit tests and GitHub Actions CI; added shareable 3-country side-by-side Compare tab, real-world raw-number snapshot strip, Region/Advisory/Coastal filters, and official government portal links; added Hong Kong (linking HKU, HKUST, CUHK), expanded curated profiles to 70 countries, and added verified official homepages for all 94 universities.</li>
+      <li><strong>2026-12:</strong> removed the separate University Compass page to keep the project focused on country exploration; kept the PhD Academic persona preset, Academia &amp; Research country metrics, and Hong Kong country profile.</li>
+      <li><strong>2026-12:</strong> generated sidebar controls from <code>js/metrics.js</code>, added live ICP/ILOSTAT fetchers, <code>tools/supplements.json</code>, Node ESM unit tests and GitHub Actions CI; added shareable 3-country side-by-side Compare tab, real-world raw-number snapshot strip, Region/Advisory/Coastal filters, and official government portal links; added Hong Kong and expanded curated profiles to 70 countries.</li>
       <li><strong>2026-12:</strong> expanded public datasets from 7 to 26 of 32 metrics (adding Open-Meteo ERA5 climate, CIA Factbook coastline/elevation, World Bank WGI/ICP/LPI/HCI/freshwater/education, World Happiness Report 2026, V-Dem civil liberties, UNU-WIDER tax revenue, ILOSTAT work hours, EF EPI 2026, and official ROC Taiwan / IMF figures); expanded curated countries from 20 to 47; fixed misassigned regional templates; added travel/conflict advisory banners; fixed undefined CSS variables, Family preset air-quality toggle, quiz seasonal-variety target, keyboard-accessible advanced toggles, and mobile map sizing.</li>
       <li><strong>2026-09:</strong> audit fixes: universities with no data for your chosen factors show "n/a" instead of 100%; the CSV now labels visa, English and bureaucracy columns as ease; keyboard and screen-reader improvements; the quiz no longer assumes a home country.</li>
       <li><strong>2026-09:</strong> 7 metrics now use World Bank data (safety, air quality, internet access, income level, life expectancy, price level, forest cover) with per-value source and year.</li>
@@ -116,7 +113,7 @@
     </ul>
 
     <h2 id="mistake">8. Found a mistake?</h2>
-    <p>Please <a href="https://github.com/kazulak/country-compatibility/issues/new">open an issue</a> (the <a href="https://github.com/kazulak/country-compatibility">repo is here</a>). A correction with a source is the most helpful kind: tell me which country or university, which number, what it should be, and where you found it.</p>
+    <p>Please <a href="https://github.com/kazulak/country-compatibility/issues/new">open an issue</a> (the <a href="https://github.com/kazulak/country-compatibility">repo is here</a>). A correction with a source is the most helpful kind: tell me which country, which number, what it should be, and where you found it.</p>
   </main>
 
   <script type="module">

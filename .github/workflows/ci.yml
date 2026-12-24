@@ -36,10 +36,10 @@ jobs:
           python -c "
           import urllib.request
           urls = [
-              '/', '/index.html', '/academic.html', '/about.html', '/table.html',
+              '/', '/index.html', '/about.html', '/table.html',
               '/style.css', '/pages.css',
-              '/js/engine.js', '/js/metrics.js', '/js/life.js', '/js/map.js', '/js/academic.js', '/js/table.js',
-              '/data/countries.json', '/data/indicators.json', '/data/universities.json',
+              '/js/engine.js', '/js/metrics.js', '/js/life.js', '/js/map.js', '/js/table.js',
+              '/data/countries.json', '/data/indicators.json',
           ]
           for u in urls:
               with urllib.request.urlopen('http://127.0.0.1:8765' + u, timeout=5) as r:
