@@ -4,11 +4,11 @@ A small, just-for-fun static website: move a few sliders, filter by region or de
 
 **Live site:** https://kazulak.github.io/country-compatibility/
 
-> **This is a toy, not a research tool.** 26 of the 32 country metrics come from public datasets (with real proxy limits); the remaining 6 are subjective estimates written by hand. Please read the [Limitations](#limitations) before taking anything here seriously.
+> **This is a toy, not a research tool.** 28 of the 34 country metrics come from public datasets (with real proxy limits); the remaining 6 are subjective estimates written by hand. Please read the [Limitations](#limitations) before taking anything here seriously.
 
 ## Pages
 
-- **Country Compass** (`docs/index.html`): ranks 121 countries & territories on 32 lifestyle metrics (climate, cost, safety, governance, visas, work hours, academia & research…), with persona presets (including **PhD Academic**), a short quiz, Region / Advisory / Coastal filters, a real-world raw-value snapshot strip, shareable 3-country side-by-side **Compare** tab, travel advisory banners, official immigration portal links, and an interactive world map.
+- **Country Compass** (`docs/index.html`): map-first explorer for 121 countries & territories across 34 metrics — featuring one-click **Explore Vibes**, **City vs. Countryside** living setting chips, 9 interactive **Map Lenses** (Match %, Largest Metro, Open Space, Temp, Cost, Safety, Happiness, Sunshine, English), **🎲 Surprise Me** spotlight, a spacious 2-column **Fine-Tune All 34 Metrics** modal, persona quiz, Region / Advisory / Coastal filters, real-world raw-value snapshots, shareable 3-country side-by-side **Compare** tab, travel advisory banners, and official immigration portal links.
 - **How it works** (`docs/about.html`): the scoring formula, every metric and public dataset source/conversion, data age, and known limitations.
 - **All data** (`docs/table.html`): every number the site uses, sortable, with CSV download including per-value sources.
 
@@ -17,8 +17,8 @@ Settings and comparisons are kept in the page URL, so **Copy link** shares your 
 ## Limitations
 
 **Country data**
-- **26 of 32 metrics use public datasets** compiled in `docs/data/indicators.json` (~95.5% coverage across 121 countries & territories), each showing its source, raw value, and year:
-  - **World Bank WDI (11 metrics + population & GDP/cap):** safety (homicide rate), air quality (PM2.5), internet access (% online), income level (GDP per capita, PPP), health (life expectancy), cost of living (PPP/FX price level on latest common year), forest cover, internal freshwater per capita, LPI transport infrastructure, Human Capital Index, and public education spending (% GDP). Taiwan is absent from WDI and uses official ROC Taiwan / IMF WEO figures with identical formulas.
+- **28 of 34 metrics use public datasets** compiled in `docs/data/indicators.json` (95.8% coverage across 121 countries & territories), each showing its source, raw value, and year:
+  - **World Bank WDI (13 metrics + population, GDP/cap, urban %):** largest urban agglomeration population (`EN.URB.LCTY`, with CIA Factbook / Taiwan MOI fallbacks for 121/121 coverage), population density (`EN.POP.DNST`, 121/121), safety (homicide rate), air quality (PM2.5), internet access (% online), income level (GDP per capita, PPP), health (life expectancy), cost of living (PPP/FX price level on latest common year), forest cover, internal freshwater per capita, LPI transport infrastructure, Human Capital Index, and public education spending (% GDP). Taiwan is absent from WDI and uses official ROC Taiwan / IMF WEO figures with identical formulas.
   - **World Bank WGI (2 metrics):** Government Effectiveness (bureaucracy ease) and Regulatory Quality.
   - **World Bank ICP 2021 (2 metrics):** Restaurants & Hotels price level and Housing & Utilities price level (market USD).
   - **Open-Meteo ERA5 Reanalysis 2019–2023 (4 metrics):** capital-city mean temperature, seasonal temperature swing, relative humidity, and sunshine hours.
@@ -83,8 +83,8 @@ node --test tests/test_engine.mjs
 ## Editing data
 
 - **Refresh live indicators:** `python tools/fetch_indicators.py` (needs internet, standard library only), then run the tests.
-- **Improve a template country:** in `countries.json`, change its `"quality"` to `"curated"`, remove `"template"`, and add its own `summary`, `overview`, `visaInfo`, `officialPortal`, `pros`, `cons` and all 32 `metrics`. The tests check that nothing is missing.
-- **Metric direction:** most metrics are "higher is better". `visa_difficulty`, `english_barrier` and `bureaucracy_difficulty` store *difficulty* (higher is worse). The page inverts them for display. `cost_of_living`, `tax_burden`, `work_culture`, `pace_of_life`, `warm_weather`, `seasonal_variety` and `humidity_level` are compared against your slider target rather than maximised.
+- **Improve a template country:** in `countries.json`, change its `"quality"` to `"curated"`, remove `"template"`, and add its own `summary`, `overview`, `visaInfo`, `officialPortal`, `pros`, `cons` and all 34 `metrics`. The tests check that nothing is missing.
+- **Metric direction:** most metrics are "higher is better". `visa_difficulty`, `english_barrier` and `bureaucracy_difficulty` store *difficulty* (higher is worse). The page inverts them for display. `largest_city_scale`, `countryside_space`, `cost_of_living`, `tax_burden`, `work_culture`, `pace_of_life`, `warm_weather`, `seasonal_variety` and `humidity_level` are compared against your slider target rather than maximised.
 
 ## License
 

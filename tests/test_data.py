@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import fetch_indicators  # noqa: E402
 
 METRIC_KEYS = {
+    "largest_city_scale", "countryside_space",
     "warm_weather", "seasonal_variety", "nature_mountains", "nature_lakes_rivers", "nature_sea_beaches",
     "nature_forests_greenery", "cost_of_living", "housing_affordability", "tax_burden", "visa_difficulty",
     "pace_of_life", "social_tolerance", "safety", "healthcare_quality", "english_barrier",
@@ -142,7 +143,12 @@ class IndicatorsTest(unittest.TestCase):
         values = sum(len(e["metrics"]) for e in self.doc["countries"].values())
         possible = len(self.country_ids) * len(self.meta["metrics"])
         self.assertGreater(values / possible, 0.90)
-        self.assertGreaterEqual(len(self.doc["countries"]["taiwan"]["metrics"]), 18)
+        self.assertGreaterEqual(len(self.doc["countries"]["taiwan"]["metrics"]), 20)
+        # City scale & countryside space cover every country
+        for cid in self.country_ids:
+            m = self.doc["countries"][cid]["metrics"]
+            self.assertIn("largest_city_scale", m, cid)
+            self.assertIn("countryside_space", m, cid)
 
     def test_metadata_has_retrieved_date(self):
         self.assertTrue(self.meta.get("retrieved"))

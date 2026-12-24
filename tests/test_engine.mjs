@@ -9,7 +9,7 @@ import {
 } from "../docs/js/engine.js";
 import {
   METRICS, METRIC_SECTIONS, ADVANCED_METRIC_SECTIONS, INVERTED,
-  countryMetrics, withIndicators, describeSource, formatNumber,
+  countryMetrics, withIndicators, describeSource, formatNumber, formatPopShort,
 } from "../docs/js/metrics.js";
 
 test("scoreMetrics computes maximize and preference weighted averages accurately", () => {
@@ -137,4 +137,7 @@ test("metrics.js: inversion, withIndicators overlay, describeSource, section con
   assert.equal(describeSource(enriched, "pace_of_life", ind.meta), "Hand-made estimate (~2026)");
   assert.equal(formatNumber(123456), "123,456");
   assert.equal(formatNumber(0.724), "0.72");
+  assert.equal(formatPopShort(37036204), "37.0M");
+  assert.equal(formatPopShort(1354892), "1.35M");
+  assert.equal(formatPopShort(216000), "216k");
 });
