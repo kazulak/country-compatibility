@@ -11,10 +11,10 @@ const METRICS = {
   ranking:       { label: "Overall research ranking", type: "maximize", info: "Derived from the approximate ARWU rank: rank 1 scores 10, rank 500 scores about 4." },
   stipend:       { label: "PhD stipend (PPP)",        type: "maximize", info: "Rough estimate of doctoral stipends relative to local purchasing power, for the country." },
   visa_ease:     { label: "Visa ease",                type: "maximize", info: "10 minus the country's estimated visa difficulty." },
-  work_life:     { label: "Work-life balance",        type: "maximize", info: "10 minus the country's estimated work-culture intensity." },
+  work_life:     { label: "Work-life balance",        type: "maximize", info: "10 minus the country's work-hours score (ILOSTAT weekly hours where available; otherwise an estimate)." },
   affordability: { label: "Affordability",            type: "maximize", info: "10 minus the country's price level (World Bank, where available; otherwise an estimate)." },
-  english:       { label: "English-friendliness",     type: "maximize", info: "10 minus the country's estimated language barrier without the local language." },
-  safety:        { label: "Safety",                   type: "maximize", info: "Based on the country homicide rate (World Bank, where available; otherwise a rough estimate)." },
+  english:       { label: "English-friendliness",     type: "maximize", info: "10 minus the country's English barrier (EF EPI 2026 / native English where available; otherwise an estimate)." },
+  safety:        { label: "Safety",                   type: "maximize", info: "Based on the country homicide rate (World Bank / official stats where available; otherwise an estimate)." },
 };
 const METRIC_KEYS = Object.keys(METRICS);
 
@@ -28,8 +28,13 @@ const COUNTRY_METRICS = {
   safety:        ["safety", false],
 };
 
-// what the World Bank value measures, shown after the year
-const WB_WHAT = { safety: "homicides, country-wide", cost_of_living: "price level, country-wide" };
+// short context shown after the source year for country-level real data
+const DATA_WHAT = {
+  safety: "homicides, country-wide",
+  cost_of_living: "price level, country-wide",
+  work_culture: "weekly hours, country-wide",
+  english_barrier: "country-wide",
+};
 
 const PERSONA_PRESETS = {
   undergrad:  { ranking: 6, stipend: 0, visa_ease: 3, work_life: 6, affordability: 10, english: 6, safety: 10 },
@@ -74,9 +79,9 @@ function universityProfile(uni) {
     if (v == null) continue;
     metrics[key] = invert ? 10 - v : v;
     const src = country.sources?.[cKey];
-    if (src?.kind === "worldbank") {
-      const what = WB_WHAT[cKey];
-      sources[key] = `World Bank ${src.year}${what ? ` (${what})` : ""}`;
+    if (src?.kind === "data") {
+      const what = DATA_WHAT[cKey];
+      sources[key] = `${src.source} ${src.year}${what ? ` (${what})` : ""}`;
     } else {
       sources[key] = estimateText;
     }
@@ -158,8 +163,9 @@ function applySharedState() {
 
 function applyPreset(persona) {
   const preset = PERSONA_PRESETS[persona];
+  if (!preset) return; // clicking "Custom" keeps the user's current weights
   for (const key of METRIC_KEYS) {
-    const radio = $(`imp-${key}-${preset ? preset[key] : 6}`);
+    const radio = $(`imp-${key}-${preset[key]}`);
     if (radio) radio.checked = true;
   }
 }
@@ -251,6 +257,9 @@ function selectUniversity(id) {
   renderList();
   renderDetails(id);
   syncHash();
+  if (window.matchMedia("(max-width: 1024px)").matches) {
+    detailsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 function renderDetails(id) {
@@ -298,12 +307,12 @@ function renderDetails(id) {
       </div>
     </header>
 
-    <div class="data-note">This score is a weighted average of the factors you rated as important. Only the ranking factor is specific to this university, and it comes from an approximate rank. The other factors are country-level values (safety and price level from World Bank data, the rest hand-made estimates) shared by every university in the same country. It says nothing about any department, supervisor or research group.</div>
+    <div class="data-note">This score is a weighted average of the factors you rated as important. Only the ranking factor is specific to this university, and it comes from an approximate rank. The other factors are country-level values (safety, price level, work hours and English proficiency from public datasets; stipend and visa ease from hand-made estimates) shared by every university in the same country. It says nothing about any department, supervisor or research group.</div>
     ${skippedNote}
 
     <section class="detail-section" aria-labelledby="detail-title-breakdown">
       <h3 class="detail-section-title" id="detail-title-breakdown">Score breakdown</h3>
-      <div class="breakdown-grid">${cards}</div>
+      ${cards ? `<div class="breakdown-grid">${cards}</div>` : `<p class="card-summary">No active factors have data for this university. Enable at least one factor with data to see a breakdown.</p>`}
     </section>
 
     <p class="detail-links"><a href="https://www.google.com/search?q=${encodeURIComponent(item.name)}" target="_blank" rel="noopener noreferrer">Search official site</a></p>`;

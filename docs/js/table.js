@@ -74,7 +74,7 @@ function csvCell(value) {
 }
 
 function download(filename, text) {
-  const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -101,12 +101,13 @@ function metricCell(value, tip, isReal) {
 function sourceLabel(country, key) {
   const src = country.sources?.[key];
   if (!src) return "";
-  return src.kind === "worldbank" ? `World Bank ${src.year}` : src.kind;
+  return src.kind === "data" ? `${src.source} ${src.year}` : src.kind;
 }
 
 function factCell(fact) {
   if (!fact) return '<td class="num na" title="No data">&mdash;</td>';
-  return `<td class="num" title="World Bank ${escapeHTML(fact.year)}">${escapeHTML(formatNumber(fact.value))}</td>`;
+  const tip = `${fact.source || "World Bank"} ${fact.year}`;
+  return `<td class="num" title="${escapeHTML(tip)}">${escapeHTML(formatNumber(fact.value))}</td>`;
 }
 
 function badgeCell(row) {
@@ -115,15 +116,15 @@ function badgeCell(row) {
 }
 
 function setupCountries(data) {
-  const wbMeta = data.worldBank;
+  const indMeta = data.indicators;
   const rows = data.countries.map(c => ({
     country: c,
     name: c.name,
     quality: c.quality,
     templateLabel: c.quality === "template" ? (c.templateLabel || c.template) : "",
     metrics: countryMetrics(c),
-    population: c.worldBankFacts?.population,
-    gdp: c.worldBankFacts?.gdpPerCapitaPPP,
+    population: c.indicatorFacts?.population,
+    gdp: c.indicatorFacts?.gdpPerCapitaPPP,
   }));
 
   const factCol = (id, label, csvLabel, key) => ({
@@ -144,12 +145,12 @@ function setupCountries(data) {
       get: r => r.metrics[key],
       cell: r => {
         const src = r.country.sources?.[key];
-        let tip = describeSource(r.country, key, wbMeta);
-        if (src?.kind === "worldbank" && src.estimate != null) {
+        let tip = describeSource(r.country, key, indMeta);
+        if (src?.kind === "data" && src.estimate != null) {
           const est = INVERTED.includes(key) ? 10 - src.estimate : src.estimate;
-          tip += ` (old estimate: ${est})`;
+          tip += ` (fallback estimate: ${est})`;
         }
-        return metricCell(r.metrics[key], tip, src?.kind === "worldbank");
+        return metricCell(r.metrics[key], tip, src?.kind === "data");
       },
     },
     {

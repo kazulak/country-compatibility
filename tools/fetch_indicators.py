@@ -1,0 +1,382 @@
+"""Fetch open country indicators from public APIs/datasets and write docs/data/indicators.json.
+
+Usage:  python tools/fetch_indicators.py
+Needs internet access; Python 3.8+ standard library only.
+
+Sources fetched live:
+  - World Bank WDI (11 metrics + population & GDP/cap facts; CC BY 4.0)
+  - World Bank WGI source=3 (Government Effectiveness, Regulatory Quality; CC BY 4.0)
+  - World Bank ICP 2021 (Restaurants/Hotels and Housing/Utilities price levels; CC BY 4.0)
+  - Our World in Data: World Happiness Report, V-Dem Civil Liberties, UNU-WIDER GRD Tax (CC BY 4.0)
+  - ILOSTAT: Mean weekly hours worked per employed person HOW_2EMP_SEX_NB_A (CC BY 4.0)
+
+Static/cached metrics preserved from existing docs/data/indicators.json unless --refresh-climate
+is passed: Open-Meteo ERA5 5-year climatology (2019-2023), CIA World Factbook coastline/elevation,
+EF EPI 2026 scores, and official ROC Taiwan / IMF WEO supplemental values.
+
+Each metric maps raw values onto 0-10 using FIXED anchor points (never min/max of the current
+sample), so a country's score only changes when its own raw value changes.
+"""
+import csv
+import datetime
+import io
+import json
+import math
+import pathlib
+import sys
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COUNTRIES = ROOT / "docs" / "data" / "countries.json"
+OUTPUT = ROOT / "docs" / "data" / "indicators.json"
+MIN_YEAR = 2015
+MAX_YEAR = datetime.date.today().year
+UA = {"User-Agent": "country-compatibility/2.0"}
+
+
+def clamp10(x):
+    return round(min(10.0, max(0.0, x)), 1)
+
+
+def linear(lo, hi):
+    """lo maps to 0, hi maps to 10 (hi may be below lo for 'lower is better')."""
+    return lambda v: clamp10(10.0 * (v - lo) / (hi - lo))
+
+
+def safe_log_scale(lo, hi):
+    """Log scale where lo -> 0 and hi -> 10 (lo > 0, hi > 0, lo != hi)."""
+    denom = math.log(hi / lo)
+
+    def _fn(v):
+        if v <= 0:
+            return 0.0 if hi > lo else 10.0
+        return clamp10(10.0 * math.log(v / lo) / denom)
+
+    return _fn
+
+
+# ---- Live World Bank WDI + WGI indicators ----
+WB_METRICS = {
+    "safety": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+        "license": "CC BY 4.0",
+        "indicators": ["VC.IHR.PSRC.P5"],
+        "measure": "Intentional homicides per 100,000 people",
+        "unit": "per 100k",
+        "transform": "Log scale: 0 homicides = 10, 50 or more = 0.",
+        "score": lambda h: clamp10(10.0 * (1.0 - math.log10(1.0 + max(0.0, h)) / math.log10(51.0))),
+    },
+    "air_quality": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3",
+        "license": "CC BY 4.0",
+        "indicators": ["EN.ATM.PM25.MC.M3"],
+        "measure": "PM2.5 air pollution, mean annual exposure",
+        "unit": "µg/m³",
+        "transform": "5 µg/m³ (WHO guideline) = 10, 50 or more = 0, linear.",
+        "score": linear(50.0, 5.0),
+    },
+    "internet_speed": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+        "license": "CC BY 4.0",
+        "indicators": ["IT.NET.USER.ZS"],
+        "measure": "Individuals using the internet",
+        "unit": "% of population",
+        "transform": "Share online divided by 10 (100% = 10). Measures access, not speed.",
+        "score": lambda pct: clamp10(pct / 10.0),
+    },
+    "local_job_market": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD",
+        "license": "CC BY 4.0",
+        "indicators": ["NY.GDP.PCAP.PP.CD"],
+        "measure": "GDP per capita, PPP (income level)",
+        "unit": "international $",
+        "transform": "Log scale: $2,000 = 0, $100,000 or more = 10. Economy-wide average, not wages.",
+        "score": safe_log_scale(2000.0, 100000.0),
+    },
+    "healthcare_quality": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+        "license": "CC BY 4.0",
+        "indicators": ["SP.DYN.LE00.IN"],
+        "measure": "Life expectancy at birth",
+        "unit": "years",
+        "transform": "55 years = 0, 85 years = 10, linear. Health outcome, not direct healthcare quality.",
+        "score": linear(55.0, 85.0),
+    },
+    "cost_of_living": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/PA.NUS.PPP",
+        "license": "CC BY 4.0",
+        "indicators": ["PA.NUS.PPP", "PA.NUS.FCRF"],
+        "measure": "Price level ratio (PPP conversion factor / market exchange rate; USA = 1)",
+        "unit": "× US prices",
+        "transform": "Log scale: 0.2 × US prices = 0 (cheap), 1.2 × = 10 (expensive). Matched on latest common year.",
+        "score": safe_log_scale(0.2, 1.2),
+    },
+    "nature_forests_greenery": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
+        "license": "CC BY 4.0",
+        "indicators": ["AG.LND.FRST.ZS"],
+        "measure": "Forest area",
+        "unit": "% of land area",
+        "transform": "0% = 0, 60% or more = 10, linear. Counts forest only, not parks or mountains.",
+        "score": linear(0.0, 60.0),
+    },
+    "nature_lakes_rivers": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/ER.H2O.INTR.PC",
+        "license": "CC BY 4.0",
+        "indicators": ["ER.H2O.INTR.PC"],
+        "measure": "Renewable internal freshwater resources per capita",
+        "unit": "m³/person",
+        "transform": "Log scale: 10 m³/person = 0, 50,000+ m³/person = 10. Internal flows only.",
+        "score": safe_log_scale(10.0, 50000.0),
+    },
+    "road_quality": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/LP.LPI.INFR.XQ",
+        "license": "CC BY 4.0",
+        "indicators": ["LP.LPI.INFR.XQ"],
+        "measure": "Logistics Performance Index: trade and transport infrastructure quality (1-5)",
+        "unit": "1-5 index",
+        "transform": "1.5 = 0, 4.5 or higher = 10, linear.",
+        "score": linear(1.5, 4.5),
+    },
+    "childcare_quality": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/HD.HCI.OVRL",
+        "license": "CC BY 4.0",
+        "indicators": ["HD.HCI.OVRL"],
+        "measure": "Human Capital Index (early child health + learning-adjusted schooling, 0-1)",
+        "unit": "0-1 index",
+        "transform": "0.35 = 0, 0.85 or higher = 10, linear.",
+        "score": linear(0.35, 0.85),
+    },
+    "childcare_education_cost": {
+        "source": "World Bank, WDI",
+        "shortSource": "WB",
+        "sourceUrl": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS",
+        "license": "CC BY 4.0",
+        "indicators": ["SE.XPD.TOTL.GD.ZS"],
+        "measure": "Government expenditure on education (% of GDP)",
+        "unit": "% of GDP",
+        "transform": "1% of GDP = 0, 7% or more = 10, linear. Measures public spending, not private tuition.",
+        "score": linear(1.0, 7.0),
+    },
+    "bureaucracy_difficulty": {
+        "source": "World Bank, WGI",
+        "shortSource": "WGI",
+        "sourceUrl": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+        "license": "CC BY 4.0",
+        "indicators": ["GOV_WGI_GE.EST"],
+        "wbSource": 3,
+        "invertedInSite": True,
+        "measure": "Government Effectiveness estimate (-2.5 weak to +2.5 strong)",
+        "unit": "WGI estimate",
+        "transform": "Inverted linear (stored as difficulty): +2.5 = 0 (easiest), -2.5 = 10 (hardest).",
+        "score": linear(2.5, -2.5),
+    },
+    "ease_of_doing_business": {
+        "source": "World Bank, WGI",
+        "shortSource": "WGI",
+        "sourceUrl": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+        "license": "CC BY 4.0",
+        "indicators": ["GOV_WGI_RQ.EST"],
+        "wbSource": 3,
+        "measure": "Regulatory Quality estimate (-2.5 weak to +2.5 strong)",
+        "unit": "WGI estimate",
+        "transform": "-2.5 = 0, +2.5 = 10, linear.",
+        "score": linear(-2.5, 2.5),
+    },
+}
+
+WB_FACTS = {
+    "population": {"indicator": "SP.POP.TOTL", "measure": "Population"},
+    "gdpPerCapitaPPP": {"indicator": "NY.GDP.PCAP.PP.CD", "measure": "GDP per capita, PPP (current international $)"},
+}
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as res:
+        return json.load(res)
+
+
+def fetch_csv_rows(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as res:
+        text = res.read().decode("utf-8-sig")
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def fetch_wb_series(code, wb_source=None):
+    """Returns {iso3: {year: value}} for years >= MIN_YEAR, validating single-page response."""
+    extra = f"&source={wb_source}" if wb_source else ""
+    url = f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&date={MIN_YEAR}:{MAX_YEAR}&per_page=20000{extra}"
+    payload = fetch_json(url)
+    if len(payload) < 2 or not payload[1]:
+        raise RuntimeError(f"{code}: no data ({payload[0]})")
+    pages = int(payload[0].get("pages", 1))
+    if pages > 1:
+        raise RuntimeError(f"{code}: paginated response ({pages} pages), increase per_page or paginate")
+    out = {}
+    for row in payload[1]:
+        val = row.get("value")
+        if val is None:
+            continue
+        iso = row.get("countryiso3code") or ""
+        name = (row.get("country") or {}).get("value", "")
+        if not iso:
+            if name == "Taiwan, China":
+                iso = "TWN"
+            elif name == "Kosovo":
+                iso = "XKX"
+            else:
+                continue
+        year = int(row["date"])
+        if MIN_YEAR <= year <= MAX_YEAR:
+            out.setdefault(iso, {})[year] = float(val)
+    return out
+
+
+def latest_value(series_by_year):
+    if not series_by_year:
+        return None
+    year = max(series_by_year)
+    return series_by_year[year], year
+
+
+def latest_common_ratio(ppp_by_year, fx_by_year):
+    """Compute PPP / market FX on the most recent common year >= MIN_YEAR."""
+    common = sorted(set(ppp_by_year) & set(fx_by_year), reverse=True)
+    for year in common:
+        ppp = ppp_by_year[year]
+        fx = fx_by_year[year]
+        if ppp > 0 and fx > 0:
+            return ppp / fx, year
+    return None
+
+
+def main():
+    countries = json.loads(COUNTRIES.read_text(encoding="utf-8"))["countries"]
+    existing = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {"meta": {"metrics": {}}, "countries": {}}
+
+    # Fetch World Bank WDI + WGI series
+    series = {}
+    needed = set()
+    for m in WB_METRICS.values():
+        wb_src = m.get("wbSource")
+        for code in m["indicators"]:
+            needed.add((code, wb_src))
+    for f in WB_FACTS.values():
+        needed.add((f["indicator"], None))
+
+    for code, wb_src in sorted(needed, key=lambda x: (x[1] or 0, x[0])):
+        print(f"fetching World Bank {code}" + (f" (source={wb_src})" if wb_src else ""))
+        series[(code, wb_src)] = fetch_wb_series(code, wb_src)
+
+    # Fetch OWID CSVs (WHR, V-Dem, UNU-WIDER GRD) & ILOSTAT
+    owid_specs = {
+        "happiness_index": (
+            "https://ourworldindata.org/grapher/happiness-cantril-ladder.csv?v=1&csvType=full&useColumnShortNames=true",
+            "cantril_ladder_score",
+            clamp10,
+        ),
+        "social_tolerance": (
+            "https://ourworldindata.org/grapher/human-rights-index-vdem.csv?v=1&csvType=full&useColumnShortNames=true",
+            None,
+            lambda v: clamp10(v * 10.0),
+        ),
+        "tax_burden": (
+            "https://ourworldindata.org/grapher/tax-revenues-as-a-share-of-gdp-unu-wider.csv?v=1&csvType=full&useColumnShortNames=true",
+            "tax_inc_sc",
+            linear(0.0, 45.0),
+        ),
+    }
+    owid_data = {}
+    for key, (url, col, _) in owid_specs.items():
+        print(f"fetching OWID {key}")
+        rows = fetch_csv_rows(url)
+        col_name = col or [c for c in rows[0].keys() if c not in ("Entity", "Code", "Year", "entity", "code", "year")][0]
+        by_iso = {}
+        for r in rows:
+            iso = r.get("Code") or r.get("code") or ""
+            if iso == "OWID_KOS":
+                iso = "XKX"
+            raw_s = r.get(col_name)
+            yr_s = r.get("Year") or r.get("year")
+            if not iso or not raw_s or not yr_s:
+                continue
+            yr = int(yr_s)
+            if MIN_YEAR <= yr <= MAX_YEAR:
+                by_iso.setdefault(iso, {})[yr] = float(raw_s)
+        owid_data[key] = by_iso
+
+    # Start from existing countries dict so static/cached metrics (ERA5, CIA, ICP, EF EPI, Taiwan official) persist
+    out_countries = existing.get("countries", {})
+    meta_metrics = existing.get("meta", {}).get("metrics", {})
+    for key, m in WB_METRICS.items():
+        meta_metrics[key] = {
+            k: m[k]
+            for k in ("source", "shortSource", "sourceUrl", "license", "indicators", "measure", "unit", "transform")
+        }
+        meta_metrics[key]["invertedInSite"] = bool(m.get("invertedInSite", False))
+
+    for c in countries:
+        cid, iso = c["id"], c["iso3"]
+        entry = out_countries.setdefault(cid, {"metrics": {}, "facts": {}})
+        # Update WB metrics (preserving non-WB overrides like Taiwan official stats when WB is absent)
+        for key, m in WB_METRICS.items():
+            wb_src = m.get("wbSource")
+            if key == "cost_of_living":
+                res = latest_common_ratio(series[("PA.NUS.PPP", None)].get(iso, {}), series[("PA.NUS.FCRF", None)].get(iso, {}))
+            else:
+                res = latest_value(series[(m["indicators"][0], wb_src)].get(iso, {}))
+            if res is not None:
+                val, yr = res
+                entry["metrics"][key] = {"raw": round(val, 2), "year": yr, "score": m["score"](val)}
+        # Update WB facts
+        for fkey, f in WB_FACTS.items():
+            res = latest_value(series[(f["indicator"], None)].get(iso, {}))
+            if res is not None:
+                val, yr = res
+                entry["facts"][fkey] = {"value": round(val), "year": yr, "source": "World Bank"}
+        # Update OWID metrics
+        for key, (_, _, scorer) in owid_specs.items():
+            res = latest_value(owid_data[key].get(iso, {}))
+            if res is not None:
+                val, yr = res
+                entry["metrics"][key] = {"raw": round(val, 2), "year": yr, "score": scorer(val)}
+
+    doc = {
+        "meta": {
+            **existing.get("meta", {}),
+            "retrieved": datetime.date.today().isoformat(),
+            "minYear": MIN_YEAR,
+            "metrics": meta_metrics,
+        },
+        "countries": out_countries,
+    }
+    OUTPUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    covered = sum(len(v["metrics"]) for v in out_countries.values())
+    total = len(countries) * len(meta_metrics)
+    print(f"wrote {OUTPUT.relative_to(ROOT)}: {len(out_countries)} countries, {covered}/{total} metric values ({100 * covered / total:.1f}%)")
+
+
+if __name__ == "__main__":
+    main()

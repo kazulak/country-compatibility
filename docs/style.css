@@ -8,6 +8,8 @@
 :root {
   --bg: #09090b;
   --panel-bg: #18181b;
+  --card-bg: #18181b;
+  --primary: #6366f1;
   --border: #27272a;
   --border-focus: #52525b;
   
@@ -264,6 +266,7 @@ body {
 
 /* Custom Select Pill Grid */
 .importance-select {
+  position: relative;
   display: flex;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -557,6 +560,11 @@ input[type=range]:disabled::-webkit-slider-thumb {
   color: var(--accent-danger);
 }
 
+.match-none {
+  background-color: rgba(161, 161, 170, 0.12);
+  color: var(--text-muted);
+}
+
 .card-summary {
   font-size: 12px;
   color: var(--text-muted);
@@ -812,40 +820,7 @@ input[type=range]:disabled::-webkit-slider-thumb {
   background: var(--border-focus);
 }
 
-/* Mobile responsive warning or simple scaling */
-@media (max-width: 1024px) {
-  body {
-    overflow-y: auto;
-    height: auto;
-  }
-  .app-container {
-    flex-direction: column;
-    height: auto;
-  }
-  .preferences-panel {
-    width: 100%;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-  .main-display {
-    flex-direction: column;
-    height: auto;
-  }
-  .results-panel {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    height: 500px;
-  }
-  .details-panel {
-    padding: 24px;
-    height: auto;
-  }
-  .pros-cons-grid {
-    grid-template-columns: 1fr;
-  }
-}
+/* Responsive layout consolidated at end of stylesheet */
 
 /* Info Icon and Description Callouts */
 .info-btn {
@@ -908,6 +883,7 @@ input[type=range]:disabled::-webkit-slider-thumb {
 }
 
 .toggle-switch {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -916,7 +892,16 @@ input[type=range]:disabled::-webkit-slider-thumb {
 }
 
 .toggle-switch input {
-  display: none;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
 }
 
 .toggle-slider {
@@ -1197,6 +1182,11 @@ input[type=range]:disabled::-webkit-slider-thumb {
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
 }
 
+.quiz-option-card input[type="radio"]:focus-visible + .option-content {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
 .quiz-option-card:hover .option-content {
   border-color: var(--border-focus);
   background-color: rgba(255, 255, 255, 0.02);
@@ -1412,6 +1402,26 @@ input[type=range]:disabled::-webkit-slider-thumb {
   margin: 8px 0;
 }
 
+.advisory-banner {
+  border: 1px solid var(--accent-danger);
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 4px 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.advisory-banner strong {
+  color: var(--accent-danger);
+}
+
+.advisory-banner a {
+  color: #fca5a5;
+  text-underline-offset: 2px;
+}
+
 .template-toggle {
   display: flex;
   align-items: flex-start;
@@ -1604,28 +1614,59 @@ input[type=range]:disabled::-webkit-slider-thumb {
 
 /* Small screens: single column, no fixed widths, the page scrolls as a whole */
 @media (max-width: 1024px) {
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
+
   body,
   .app-container {
     width: auto;
     overflow-x: hidden;
   }
 
-  .preferences-panel,
-  .results-panel {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .preferences-panel {
+    width: 100%;
     min-width: 0;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
 
   .preferences-form {
     max-height: 60vh;
   }
 
+  .main-display {
+    flex-direction: column;
+    height: auto;
+  }
+
   .results-panel {
+    width: 100%;
+    min-width: 0;
     height: 70vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .details-panel {
+    padding: 24px;
+    height: auto;
   }
 
   .details-panel,
   .details-panel.panel-with-tabs {
     overflow: visible;
+  }
+
+  .pros-cons-grid {
+    grid-template-columns: 1fr;
   }
 
   /* The panel has no fixed height here, so give the map one (flex: 1 would collapse it). */

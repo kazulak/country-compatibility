@@ -116,7 +116,7 @@ export function readHashState(metricDefs) {
     if (!metricDefs[key] || !IMPORTANCES.includes(importance)) continue;
     prefs[key] = { importance };
     const value = Number(target);
-    if (target != null && Number.isInteger(value) && value >= 0 && value <= 10) prefs[key].value = value;
+    if (target != null && target !== "" && Number.isInteger(value) && value >= 0 && value <= 10) prefs[key].value = value;
   }
   return { prefs, params };
 }
