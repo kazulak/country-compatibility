@@ -206,11 +206,6 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
       dotSel.classed("is-active", d => d.c.id === activeId);
     }
 
-    const resizeObserver = new ResizeObserver(() => layout());
-    resizeObserver.observe(svgNode);
-    resizeObserver.observe(container);
-    layout();
-
     const reset = document.createElement("button");
     reset.type = "button";
     reset.className = "map-reset-btn";
@@ -238,6 +233,11 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
       const ticks = lens.ticks || [String(lens.min), "", String(lens.max)];
       tickEls.forEach((el, i) => { el.textContent = ticks[i] ?? ""; });
     }
+
+    const resizeObserver = new ResizeObserver(() => layout());
+    resizeObserver.observe(svgNode);
+    resizeObserver.observe(container);
+    layout();
 
     function resetView() {
       svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
