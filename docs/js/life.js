@@ -14,7 +14,7 @@ import {
   METRIC_SECTIONS, METRICS,
   countryMetrics, loadCountryData, describeSource, formatNumber, formatPopShort,
 } from "./metrics.js";
-import { createWorldMap } from "./map.js";
+import { createWorldMap } from "./map.js?v=2";
 
 const IMPORTANCE_LEVELS = [["0", "Off"], ["3", "Low"], ["6", "Med"], ["10", "High"]];
 const PAGE_SIZE = 15;
