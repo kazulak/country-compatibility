@@ -4,7 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
-  scoreMetrics, rank, escapeHTML, matchClass, scoreText,
+  scoreMetrics, rank, suggestWhatIfs, countryBottleneck,
+  escapeHTML, matchClass, scoreText,
   resolveCountry, readHashState, writeHashState,
   haversineKm, estimateFlightHours, estimateTimezoneDiff, proximityScore,
 } from "../docs/js/engine.js";
@@ -163,4 +164,37 @@ test("metrics.js: inversion, withIndicators overlay, describeSource, section con
   assert.equal(formatPopShort(37036204), "37.0M");
   assert.equal(formatPopShort(1354892), "1.35M");
   assert.equal(formatPopShort(216000), "216k");
+});
+
+test("suggestWhatIfs and countryBottleneck surface real counterfactual gains", () => {
+  const defs = {
+    largest_city_scale: { label: "Largest City Size", type: "preference" },
+    safety: { label: "Safety", type: "maximize" },
+    air_quality: { label: "Air Quality", type: "maximize" },
+    warm_weather: { label: "Warm Weather", type: "preference" },
+  };
+  const items = [
+    { id: "finland", name: "Finland", metrics: { largest_city_scale: 5.7, safety: 9.0, air_quality: 9.8, warm_weather: 2.0 } },
+    { id: "mega", name: "MegaCity", metrics: { largest_city_scale: 10.0, safety: 6.0, air_quality: 5.5, warm_weather: 7.0 } },
+    { id: "mid", name: "MidLand", metrics: { largest_city_scale: 7.5, safety: 7.5, air_quality: 7.0, warm_weather: 8.5 } },
+  ];
+  const prefs = {
+    largest_city_scale: { value: 10, importance: 10 },
+    safety: { value: 5, importance: 10 },
+    air_quality: { value: 5, importance: 10 },
+    warm_weather: { value: 5, importance: 0 },
+  };
+  const ranked = rank(items, x => x.metrics, defs, prefs);
+  const fin = ranked.find(r => r.item.id === "finland");
+
+  // Finland is held back specifically by largest_city_scale
+  const bn = countryBottleneck(fin.item.metrics, defs, prefs, fin.score);
+  assert.ok(bn, "expected a bottleneck for Finland");
+  assert.equal(bn.key, "largest_city_scale");
+  assert.ok(bn.withoutScore > fin.score + 10, `expected big lift without city constraint: ${bn.withoutScore} vs ${fin.score}`);
+
+  // Counterfactual suggestions should detect relaxing or nudging largest_city_scale unlocks a much higher match
+  const suggestions = suggestWhatIfs(items, x => x.metrics, defs, prefs, ranked);
+  assert.ok(suggestions.length >= 1, "expected at least one What-If suggestion");
+  assert.ok(suggestions.some(s => s.key === "largest_city_scale" && (s.kind === "relax" || s.kind === "nudge")));
 });

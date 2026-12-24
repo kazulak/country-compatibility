@@ -2294,6 +2294,73 @@ input[type=range]:disabled::-webkit-slider-thumb {
   background: rgba(234, 179, 8, 0.24);
 }
 
+.insight-btn.is-undo {
+  border-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+}
+
+.insight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.whatif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.whatif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.whatif-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.whatif-try-btn {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--primary);
+  background: rgba(99, 102, 241, 0.16);
+  color: #c7d2fe;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.whatif-try-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.country-bottleneck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.09);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
 .card-drivers {
   display: flex;
   flex-wrap: wrap;

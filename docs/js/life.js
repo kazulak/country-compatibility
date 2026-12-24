@@ -7,9 +7,10 @@
  *  - Spacious 2-column Fine-Tune modal for all 34 metrics with category tabs, search, and live top-3 preview
  */
 import {
-  scoreMetrics, rank, escapeHTML, matchClass, scoreText, debounce,
+  scoreMetrics, rank, suggestWhatIfs, countryBottleneck,
+  escapeHTML, matchClass, scoreText, debounce,
   readHashState, writeHashState, setupCopyLink, reloadOnExternalHashChange,
-} from "./engine.js";
+} from "./engine.js?v=2";
 import {
   METRIC_SECTIONS, METRICS,
   countryMetrics, homeDistanceInfo, loadCountryData, describeSource, formatNumber, formatPopShort,
@@ -137,6 +138,7 @@ let activeTab = "map";
 let activeLensId = "match";
 let activeTuneCategory = "all";
 let homeCountryId = "";
+let undoPrefsSnapshot = null;
 
 const $ = (id) => document.getElementById(id);
 const form = $("preferences-form");
@@ -530,7 +532,28 @@ function shortMetricName(label) {
   return label.replace(/\s*\(.*\)\s*$/, "");
 }
 
-// Explains either who stands out clearly OR why nobody scored high (identifying bottleneck metrics).
+function applyWhatIfAction(action, highlightCountryId = null) {
+  undoPrefsSnapshot = { prefs: getPreferences(), persona: activePersona };
+  setPref(action.key, action.value ?? null, action.importance ?? null);
+  activePersona = "custom";
+  setActivePersonaButton("custom");
+  syncQuickChipsFromPrefs();
+  if (highlightCountryId) activeId = highlightCountryId;
+  updateCompatibility();
+}
+
+function undoLastWhatIf() {
+  if (!undoPrefsSnapshot) return;
+  const { prefs, persona } = undoPrefsSnapshot;
+  undoPrefsSnapshot = null;
+  for (const [key, p] of Object.entries(prefs)) setPref(key, p.value, p.importance);
+  activePersona = persona;
+  setActivePersonaButton(persona);
+  syncQuickChipsFromPrefs();
+  updateCompatibility();
+}
+
+// Explains who stands out or why nobody scored high, plus 1-click counterfactual What-If suggestions.
 function renderStandoutInsight(filtered) {
   const prefs = getPreferences();
   const activeKeys = Object.keys(METRICS).filter(k => (prefs[k]?.importance || 0) > 0);
@@ -539,13 +562,13 @@ function renderStandoutInsight(filtered) {
     return;
   }
 
+  const home = getHomeCountry();
   const top5 = filtered.slice(0, 5);
   const top1 = top5[0];
   const ref = filtered[Math.min(4, filtered.length - 1)];
   const topScore = top1.score ?? 0;
   const spread = topScore - (ref.score ?? topScore);
 
-  // Average metricScore across top 5 for every active metric to find bottlenecks & strongest drivers
   const avgByMetric = activeKeys.map(key => {
     const scores = top5
       .map(r => r.breakdown.find(b => b.key === key)?.metricScore)
@@ -559,33 +582,57 @@ function renderStandoutInsight(filtered) {
   const bottlenecks = avgByMetric.filter(m => m.avg < 65).slice(0, 2);
   const winners = [...avgByMetric].sort((a, b) => b.avg - a.avg).slice(0, 2);
 
-  if (topScore < 75 || (filtered.length >= 5 && spread <= 3 && bottlenecks.length > 0)) {
+  // Run counterfactual What-If simulations across the filtered pool
+  const poolItems = filtered.map(r => r.item);
+  const whatIfs = suggestWhatIfs(poolItems, c => countryMetrics(c, home), METRICS, prefs, filtered, { maxSuggestions: 2 });
+
+  const isWarn = topScore < 75 || (filtered.length >= 5 && spread <= 3 && bottlenecks.length > 0);
+  let headlineHTML;
+  if (isWarn) {
     const dragText = bottlenecks.length
       ? bottlenecks.map(b => `<strong>${escapeHTML(b.label)}</strong> (top-5 avg ${b.avg}%)`).join(" &amp; ")
       : "competing priorities";
     const winText = winners[0] ? ` while scoring high on <strong>${escapeHTML(winners[0].label)}</strong> (${winners[0].avg}%)` : "";
-    standoutInsight.className = "standout-insight is-warn";
-    standoutInsight.innerHTML = `
-      <div class="insight-body">
-        <strong>No clear standout (top: ${topScore}%):</strong> Even your top matches are held back by ${dragText}${winText}.
-      </div>
-      <button type="button" class="insight-btn" id="insight-tune-btn">Adjust active priorities</button>`;
-    standoutInsight.hidden = false;
-    $("insight-tune-btn")?.addEventListener("click", () => {
-      tuneActiveOnly.checked = true;
-      openTuneModal();
-    });
+    headlineHTML = `<strong>No clear standout (top: ${topScore}%):</strong> Top matches are held back by ${dragText}${winText}.`;
   } else {
     const leaders = top5.filter(r => r.score >= topScore - 3).slice(0, 3);
     const leaderText = leaders.map(r => `<strong>${escapeHTML(r.item.name)}</strong> (${r.score}%)`).join(", ");
     const why = winners.map(w => escapeHTML(w.label)).join(" &amp; ");
-    standoutInsight.className = "standout-insight is-clear";
-    standoutInsight.innerHTML = `
-      <div class="insight-body">
-        <strong>🌟 Standouts:</strong> ${leaderText} lead on ${why}.
-      </div>`;
-    standoutInsight.hidden = false;
+    headlineHTML = `<strong>🌟 Standouts:</strong> ${leaderText} lead on ${why}.`;
   }
+
+  const whatIfHTML = whatIfs.length ? `
+    <div class="whatif-list">
+      ${whatIfs.map((w, idx) => `
+        <div class="whatif-row">
+          <span class="whatif-text">💡 ${escapeHTML(w.summary)}</span>
+          <button type="button" class="whatif-try-btn" data-whatif="${idx}">Try it</button>
+        </div>`).join("")}
+    </div>` : "";
+
+  const footerBtns = [
+    undoPrefsSnapshot ? `<button type="button" class="insight-btn is-undo" id="insight-undo-btn">↩ Undo change</button>` : "",
+    isWarn ? `<button type="button" class="insight-btn" id="insight-tune-btn">Fine-tune active</button>` : "",
+  ].filter(Boolean).join("");
+
+  standoutInsight.className = `standout-insight ${isWarn ? "is-warn" : "is-clear"}`;
+  standoutInsight.innerHTML = `
+    <div class="insight-body">${headlineHTML}</div>
+    ${whatIfHTML}
+    ${footerBtns ? `<div class="insight-actions">${footerBtns}</div>` : ""}`;
+  standoutInsight.hidden = false;
+
+  standoutInsight.querySelectorAll("button[data-whatif]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const w = whatIfs[Number(btn.dataset.whatif)];
+      if (w) applyWhatIfAction(w.action, w.country?.id || null);
+    });
+  });
+  $("insight-undo-btn")?.addEventListener("click", undoLastWhatIf);
+  $("insight-tune-btn")?.addEventListener("click", () => {
+    tuneActiveOnly.checked = true;
+    openTuneModal();
+  });
 }
 
 function renderRankingsList() {
@@ -1086,6 +1133,14 @@ function renderDetails() {
   const cls = matchClass(score);
 
   const home = getHomeCountry();
+  const prefs = getPreferences();
+  const bottleneck = countryBottleneck(countryMetrics(c, home), METRICS, prefs, score);
+  const bottleneckHTML = bottleneck ? `
+    <div class="country-bottleneck">
+      <span>💡 <strong>What holds ${escapeHTML(c.name)} back:</strong> <strong>${escapeHTML(shortMetricName(bottleneck.label))}</strong>${formatRawValue(c, bottleneck.key) ? ` (${escapeHTML(formatRawValue(c, bottleneck.key))})` : ""}. Without that constraint, ${escapeHTML(c.name)} would be a <strong>${bottleneck.withoutScore}% match</strong> (+${bottleneck.lift}%).</span>
+      <button type="button" class="whatif-try-btn" id="relax-bottleneck-btn">Relax ${escapeHTML(shortMetricName(bottleneck.label))}</button>
+    </div>` : "";
+
   const breakdownHTML = breakdown.map(b => {
     const bc = matchClass(b.metricScore);
     const src = c.sources?.[b.key];
@@ -1150,6 +1205,7 @@ function renderDetails() {
 
     ${dataNoteHTML(c)}
     ${cityCountrysideBannerHTML(c)}
+    ${bottleneckHTML}
     ${rawSnapshotHTML(c)}
 
     <section class="detail-section" aria-labelledby="detail-title-overview">
@@ -1196,6 +1252,11 @@ function renderDetails() {
     </p>
   `;
   $("details-compare-btn")?.addEventListener("click", () => toggleCompare(c.id));
+  if (bottleneck) {
+    $("relax-bottleneck-btn")?.addEventListener("click", () => {
+      applyWhatIfAction({ key: bottleneck.key, importance: bottleneck.nextImp }, c.id);
+    });
+  }
 }
 
 // ---------- Fine-Tune Modal ----------

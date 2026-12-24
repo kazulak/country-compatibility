@@ -64,6 +64,168 @@ export function rank(items, getMetrics, metricDefs, prefs) {
     .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.item.name.localeCompare(b.item.name));
 }
 
+const STEP_DOWN = { 10: 6, 6: 3, 3: 0 };
+const IMP_LABEL = { 10: "High", 6: "Med", 3: "Low", 0: "Off" };
+
+// Counterfactual sensitivity engine: tests single-step preference relaxations, target nudges,
+// and high-variance tie-breakers to explain what single change would unlock a stronger match.
+// Returns up to `maxSuggestions` items: [{ kind, key, label, summary, action, impact, country?, newScore?, oldScore? }]
+export function suggestWhatIfs(items, getMetrics, metricDefs, prefs, currentRankings, { maxSuggestions = 3 } = {}) {
+  if (!currentRankings || currentRankings.length < 3) return [];
+  const activeKeys = Object.keys(metricDefs).filter(k => (prefs[k]?.importance || 0) > 0);
+  if (!activeKeys.length) return [];
+
+  const curTop = currentRankings[0];
+  const curTopScore = curTop.score ?? 0;
+  const curById = new Map(currentRankings.map((r, idx) => [r.item.id, { score: r.score ?? 0, rank: idx + 1 }]));
+  const metricsById = new Map(items.map(item => [item.id, getMetrics(item)]));
+  const candidates = [];
+
+  const evalPerturbed = (key, patch) => {
+    const nextPrefs = { ...prefs, [key]: { ...(prefs[key] || { value: 5, importance: 0 }), ...patch } };
+    let best = null;
+    for (const item of items) {
+      const { score } = scoreMetrics(metricsById.get(item.id), metricDefs, nextPrefs);
+      if (score == null) continue;
+      if (!best || score > best.score || (score === best.score && item.name.localeCompare(best.item.name) < 0)) {
+        best = { item, score };
+      }
+    }
+    return best;
+  };
+
+  // 1. Relax importance by one step (High->Med, Med->Low, Low->Off)
+  for (const key of activeKeys) {
+    const curImp = prefs[key].importance;
+    const nextImp = STEP_DOWN[curImp];
+    if (nextImp == null) continue;
+    // Don't suggest turning off the sole active metric
+    if (nextImp === 0 && activeKeys.length === 1) continue;
+    const winner = evalPerturbed(key, { importance: nextImp });
+    if (!winner) continue;
+    const prev = curById.get(winner.item.id) || { score: 0, rank: 99 };
+    const gainForWinner = winner.score - prev.score;
+    const gainOverTop = winner.score - curTopScore;
+    if (gainOverTop >= 4 || (winner.item.id !== curTop.item.id && gainForWinner >= 8 && winner.score >= 76)) {
+      candidates.push({
+        kind: "relax",
+        key,
+        label: metricDefs[key].label,
+        country: winner.item,
+        oldScore: prev.score,
+        newScore: winner.score,
+        gain: gainForWinner,
+        gainOverTop,
+        impact: gainOverTop * 2 + gainForWinner,
+        summary: `Lower ${metricDefs[key].label.replace(/\s*\(.*\)\s*$/, "")} (${IMP_LABEL[curImp]} → ${IMP_LABEL[nextImp]}): ${winner.item.name} jumps ${prev.score}% → ${winner.score}% (#1)`,
+        action: { key, importance: nextImp },
+      });
+    }
+  }
+
+  // 2. Nudge preference slider target by ±2
+  for (const key of activeKeys) {
+    const def = metricDefs[key];
+    if (def.type !== "preference") continue;
+    const curVal = Number(prefs[key].value ?? 5);
+    let bestNudge = null;
+    for (const delta of [-2, 2]) {
+      const nextVal = Math.max(0, Math.min(10, curVal + delta));
+      if (nextVal === curVal) continue;
+      const winner = evalPerturbed(key, { value: nextVal });
+      if (!winner) continue;
+      const prev = curById.get(winner.item.id) || { score: 0, rank: 99 };
+      const gainForWinner = winner.score - prev.score;
+      const gainOverTop = winner.score - curTopScore;
+      if (gainOverTop >= 4 || (winner.item.id !== curTop.item.id && gainForWinner >= 10 && winner.score >= 78)) {
+        const impact = gainOverTop * 2 + gainForWinner;
+        if (!bestNudge || impact > bestNudge.impact) {
+          bestNudge = {
+            kind: "nudge",
+            key,
+            label: def.label,
+            country: winner.item,
+            oldScore: prev.score,
+            newScore: winner.score,
+            gain: gainForWinner,
+            gainOverTop,
+            impact,
+            summary: `Shift ${def.label.replace(/\s*\(.*\)\s*$/, "")} target (${curVal} → ${nextVal}): ${winner.item.name} reaches ${winner.score}% (#1)`,
+            action: { key, value: nextVal },
+          };
+        }
+      }
+    }
+    if (bestNudge) candidates.push(bestNudge);
+  }
+
+  // 3. Tie-breaker differentiator when top 5 are tightly clustered
+  const top5 = currentRankings.slice(0, Math.min(5, currentRankings.length));
+  const spread = (top5[0].score ?? 0) - (top5[top5.length - 1].score ?? 0);
+  if (spread <= 6) {
+    let bestSplit = null;
+    for (const [key, def] of Object.entries(metricDefs)) {
+      if ((prefs[key]?.importance || 0) > 0 || def.computed) continue;
+      const vals = top5.map(r => metricsById.get(r.item.id)?.[key]).filter(v => v != null);
+      if (vals.length < 3) continue;
+      const range = Math.max(...vals) - Math.min(...vals);
+      if (range >= 4.0 && (!bestSplit || range > bestSplit.range)) {
+        const hiItem = top5.reduce((a, b) => ((metricsById.get(b.item.id)?.[key] ?? -1) > (metricsById.get(a.item.id)?.[key] ?? -1) ? b : a));
+        const loItem = top5.reduce((a, b) => ((metricsById.get(b.item.id)?.[key] ?? 99) < (metricsById.get(a.item.id)?.[key] ?? 99) ? b : a));
+        bestSplit = {
+          kind: "split",
+          key,
+          label: def.label,
+          range,
+          impact: range * 2.5,
+          summary: `Split your tight top 5 with ${def.label.replace(/\s*\(.*\)\s*$/, "")} (${hiItem.item.name} vs ${loItem.item.name} differ by ${range.toFixed(1)}/10)`,
+          action: { key, importance: 6 },
+        };
+      }
+    }
+    if (bestSplit) candidates.push(bestSplit);
+  }
+
+  // Deduplicate by metric key (keeping highest impact per metric) and pick top diverse suggestions
+  candidates.sort((a, b) => b.impact - a.impact);
+  const picked = [];
+  const seenKeys = new Set();
+  for (const c of candidates) {
+    if (seenKeys.has(c.key)) continue;
+    seenKeys.add(c.key);
+    picked.push(c);
+    if (picked.length >= maxSuggestions) break;
+  }
+  return picked;
+}
+
+// Explains the single metric holding one specific country back the most (counterfactual without it).
+export function countryBottleneck(metrics, metricDefs, prefs, currentScore) {
+  if (currentScore == null) return null;
+  const activeKeys = Object.keys(metricDefs).filter(k => (prefs[k]?.importance || 0) > 0 && metrics[k] != null);
+  if (activeKeys.length < 2) return null;
+
+  let best = null;
+  for (const key of activeKeys) {
+    const nextPrefs = { ...prefs, [key]: { ...prefs[key], importance: 0 } };
+    const { score: withoutScore } = scoreMetrics(metrics, metricDefs, nextPrefs);
+    if (withoutScore == null) continue;
+    const lift = withoutScore - currentScore;
+    if (lift >= 6 && (!best || lift > best.lift)) {
+      const curImp = prefs[key].importance;
+      best = {
+        key,
+        label: metricDefs[key].label,
+        lift,
+        withoutScore,
+        curImp,
+        nextImp: STEP_DOWN[curImp] ?? 0,
+      };
+    }
+  }
+  return best;
+}
+
 // Great-circle distance (km) between two [lat, lon] points via Haversine formula.
 export function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
