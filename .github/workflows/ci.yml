@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python data & consistency tests
+        run: python -m unittest discover tests -v
+
+      - name: Run JS engine & metrics unit tests
+        run: node --test tests/test_engine.mjs
+
+      - name: Smoke-test static site over HTTP
+        run: |
+          python -m http.server 8765 -d docs &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          sleep 1
+          python -c "
+          import urllib.request
+          urls = [
+              '/', '/index.html', '/academic.html', '/about.html', '/table.html',
+              '/style.css', '/pages.css',
+              '/js/engine.js', '/js/metrics.js', '/js/life.js', '/js/map.js', '/js/academic.js', '/js/table.js',
+              '/data/countries.json', '/data/indicators.json', '/data/universities.json',
+          ]
+          for u in urls:
+              with urllib.request.urlopen('http://127.0.0.1:8765' + u, timeout=5) as r:
+                  assert r.status == 200, f'{u}: HTTP {r.status}'
+          print(f'HTTP smoke test passed ({len(urls)} assets OK)')
+          "

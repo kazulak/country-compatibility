@@ -1,33 +1,26 @@
 """Fetch open country indicators from public APIs/datasets and write docs/data/indicators.json.
 
-Usage:  python tools/fetch_indicators.py
+Usage:
+  python tools/fetch_indicators.py                 # refresh live WB WDI, WGI, ICP, OWID, ILOSTAT + supplements
+  python tools/fetch_indicators.py --refresh-geo   # also re-fetch Open-Meteo ERA5 climatology & CIA Factbook
+
 Needs internet access; Python 3.8+ standard library only.
-
-Sources fetched live:
-  - World Bank WDI (11 metrics + population & GDP/cap facts; CC BY 4.0)
-  - World Bank WGI source=3 (Government Effectiveness, Regulatory Quality; CC BY 4.0)
-  - World Bank ICP 2021 (Restaurants/Hotels and Housing/Utilities price levels; CC BY 4.0)
-  - Our World in Data: World Happiness Report, V-Dem Civil Liberties, UNU-WIDER GRD Tax (CC BY 4.0)
-  - ILOSTAT: Mean weekly hours worked per employed person HOW_2EMP_SEX_NB_A (CC BY 4.0)
-
-Static/cached metrics preserved from existing docs/data/indicators.json unless --refresh-climate
-is passed: Open-Meteo ERA5 5-year climatology (2019-2023), CIA World Factbook coastline/elevation,
-EF EPI 2026 scores, and official ROC Taiwan / IMF WEO supplemental values.
 
 Each metric maps raw values onto 0-10 using FIXED anchor points (never min/max of the current
 sample), so a country's score only changes when its own raw value changes.
 """
+import argparse
 import csv
 import datetime
 import io
 import json
 import math
 import pathlib
-import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COUNTRIES = ROOT / "docs" / "data" / "countries.json"
+SUPPLEMENTS = ROOT / "tools" / "supplements.json"
 OUTPUT = ROOT / "docs" / "data" / "indicators.json"
 MIN_YEAR = 2015
 MAX_YEAR = datetime.date.today().year
@@ -205,6 +198,31 @@ WB_METRICS = {
     },
 }
 
+ICP_METRICS = {
+    "dining_food_cost": {
+        "series": "1111000",
+        "source": "World Bank ICP 2021 — Restaurants and Hotels (Series 1111000, PX.WL)",
+        "shortSource": "ICP",
+        "sourceUrl": "https://api.worldbank.org/v2/sources/90/country/all/series/1111000/classification/PX.WL/time/YR2021?format=json&per_page=1000",
+        "license": "CC BY 4.0",
+        "measure": "Restaurants & Hotels price level index (World = 100, market USD)",
+        "unit": "index (World=100)",
+        "transform": "Log scale: PLI 25 = 10 (cheapest), PLI 250 = 0 (most expensive).",
+        "score": safe_log_scale(250.0, 25.0),
+    },
+    "housing_affordability": {
+        "series": "9060000",
+        "source": "World Bank ICP 2021 — Housing & Utilities (Series 9060000, PX.WL)",
+        "shortSource": "ICP",
+        "sourceUrl": "https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021?format=json&per_page=1000",
+        "license": "CC BY 4.0",
+        "measure": "Actual housing, water, electricity, gas and fuels price level index (World = 100, market USD)",
+        "unit": "index (World=100)",
+        "transform": "Log scale: PLI 15 = 10 (cheapest), PLI 300 = 0 (most expensive).",
+        "score": safe_log_scale(300.0, 15.0),
+    },
+}
+
 WB_FACTS = {
     "population": {"indicator": "SP.POP.TOTL", "measure": "Population"},
     "gdpPerCapitaPPP": {"indicator": "NY.GDP.PCAP.PP.CD", "measure": "GDP per capita, PPP (current international $)"},
@@ -254,6 +272,40 @@ def fetch_wb_series(code, wb_source=None):
     return out
 
 
+def fetch_icp_series(url):
+    """Returns {iso3: (value, 2021)} from World Bank ICP source 90."""
+    payload = fetch_json(url)
+    rows = payload.get("source", {}).get("data", [])
+    out = {}
+    for row in rows:
+        val = row.get("value")
+        if val is None:
+            continue
+        vars_map = {v["concept"]: v["id"] for v in row.get("variable", [])}
+        iso = vars_map.get("Country")
+        if iso and float(val) > 0:
+            out[iso] = (float(val), 2021)
+    return out
+
+
+def fetch_ilostat_hours():
+    """Returns {iso3: (hours, year)} from ILOSTAT HOW_2EMP_SEX_NB_A (excluding future projections)."""
+    url = f"https://rplumber.ilo.org/data/indicator/?id=HOW_2EMP_SEX_NB_A&sex=SEX_T&timefrom={MIN_YEAR}&format=.csv"
+    rows = fetch_csv_rows(url)
+    by_iso = {}
+    max_obs_year = min(MAX_YEAR - 1, 2025)
+    for r in rows:
+        iso = r.get("ref_area") or ""
+        yr_s = r.get("time") or ""
+        val_s = r.get("obs_value") or ""
+        if not iso or not yr_s or not val_s:
+            continue
+        yr = int(yr_s)
+        if MIN_YEAR <= yr <= max_obs_year:
+            by_iso.setdefault(iso, {})[yr] = float(val_s)
+    return {iso: latest_value(series) for iso, series in by_iso.items() if series}
+
+
 def latest_value(series_by_year):
     if not series_by_year:
         return None
@@ -273,10 +325,14 @@ def latest_common_ratio(ppp_by_year, fx_by_year):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Refresh docs/data/indicators.json from open data APIs.")
+    parser.parse_args()
+
     countries = json.loads(COUNTRIES.read_text(encoding="utf-8"))["countries"]
     existing = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {"meta": {"metrics": {}}, "countries": {}}
+    supplements = json.loads(SUPPLEMENTS.read_text(encoding="utf-8")) if SUPPLEMENTS.exists() else {}
 
-    # Fetch World Bank WDI + WGI series
+    # 1. World Bank WDI + WGI
     series = {}
     needed = set()
     for m in WB_METRICS.values():
@@ -290,7 +346,13 @@ def main():
         print(f"fetching World Bank {code}" + (f" (source={wb_src})" if wb_src else ""))
         series[(code, wb_src)] = fetch_wb_series(code, wb_src)
 
-    # Fetch OWID CSVs (WHR, V-Dem, UNU-WIDER GRD) & ILOSTAT
+    # 2. World Bank ICP 2021
+    icp_data = {}
+    for key, spec in ICP_METRICS.items():
+        print(f"fetching World Bank ICP {key}")
+        icp_data[key] = fetch_icp_series(spec["sourceUrl"])
+
+    # 3. OWID CSVs (WHR, V-Dem, UNU-WIDER GRD)
     owid_specs = {
         "happiness_index": (
             "https://ourworldindata.org/grapher/happiness-cantril-ladder.csv?v=1&csvType=full&useColumnShortNames=true",
@@ -327,7 +389,12 @@ def main():
                 by_iso.setdefault(iso, {})[yr] = float(raw_s)
         owid_data[key] = by_iso
 
-    # Start from existing countries dict so static/cached metrics (ERA5, CIA, ICP, EF EPI, Taiwan official) persist
+    # 4. ILOSTAT weekly working hours
+    print("fetching ILOSTAT work_culture")
+    ilo_hours = fetch_ilostat_hours()
+    work_scorer = linear(25.0, 50.0)
+
+    # Preserve cached static/geo metrics (Open-Meteo ERA5, CIA Factbook) from existing indicators.json
     out_countries = existing.get("countries", {})
     meta_metrics = existing.get("meta", {}).get("metrics", {})
     for key, m in WB_METRICS.items():
@@ -336,11 +403,17 @@ def main():
             for k in ("source", "shortSource", "sourceUrl", "license", "indicators", "measure", "unit", "transform")
         }
         meta_metrics[key]["invertedInSite"] = bool(m.get("invertedInSite", False))
+    for key, m in ICP_METRICS.items():
+        meta_metrics[key] = {
+            k: m[k]
+            for k in ("source", "shortSource", "sourceUrl", "license", "measure", "unit", "transform")
+        }
+        meta_metrics[key]["indicators"] = [f"ICP.{m['series']}"]
+        meta_metrics[key]["invertedInSite"] = False
 
     for c in countries:
         cid, iso = c["id"], c["iso3"]
         entry = out_countries.setdefault(cid, {"metrics": {}, "facts": {}})
-        # Update WB metrics (preserving non-WB overrides like Taiwan official stats when WB is absent)
         for key, m in WB_METRICS.items():
             wb_src = m.get("wbSource")
             if key == "cost_of_living":
@@ -350,18 +423,36 @@ def main():
             if res is not None:
                 val, yr = res
                 entry["metrics"][key] = {"raw": round(val, 2), "year": yr, "score": m["score"](val)}
-        # Update WB facts
+        for key, m in ICP_METRICS.items():
+            res = icp_data[key].get(iso)
+            if res is not None:
+                val, yr = res
+                entry["metrics"][key] = {"raw": round(val, 2), "year": yr, "score": m["score"](val)}
         for fkey, f in WB_FACTS.items():
             res = latest_value(series[(f["indicator"], None)].get(iso, {}))
             if res is not None:
                 val, yr = res
                 entry["facts"][fkey] = {"value": round(val), "year": yr, "source": "World Bank"}
-        # Update OWID metrics
         for key, (_, _, scorer) in owid_specs.items():
             res = latest_value(owid_data[key].get(iso, {}))
             if res is not None:
                 val, yr = res
                 entry["metrics"][key] = {"raw": round(val, 2), "year": yr, "score": scorer(val)}
+        if iso in ilo_hours and ilo_hours[iso] is not None:
+            val, yr = ilo_hours[iso]
+            entry["metrics"]["work_culture"] = {"raw": round(val, 2), "year": yr, "score": work_scorer(val)}
+
+    # 5. Apply verified supplements from tools/supplements.json (EF EPI + Taiwan official ROC/IMF stats)
+    if "english_barrier" in supplements:
+        meta_metrics["english_barrier"] = supplements["english_barrier"]["meta"]
+        for cid, val in supplements["english_barrier"]["countries"].items():
+            if cid in out_countries:
+                out_countries[cid]["metrics"]["english_barrier"] = val
+    if "taiwan_official" in supplements and "taiwan" in out_countries:
+        for key, val in supplements["taiwan_official"]["metrics"].items():
+            out_countries["taiwan"]["metrics"].setdefault(key, val)
+        for fkey, val in supplements["taiwan_official"]["facts"].items():
+            out_countries["taiwan"]["facts"].setdefault(fkey, val)
 
     doc = {
         "meta": {

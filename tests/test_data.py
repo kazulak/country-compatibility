@@ -181,16 +181,19 @@ class SiteConsistencyTest(unittest.TestCase):
             used.update(re.findall(r"var\((--[\w-]+)", js_file.read_text(encoding="utf-8")))
         self.assertEqual(used - defined, set(), f"Undefined CSS vars: {used - defined}")
 
-    def test_metrics_sync_between_js_html_and_tests(self):
+    def test_metrics_sync_between_js_and_tests(self):
         metrics_js = (DOCS / "js" / "metrics.js").read_text(encoding="utf-8")
-        index_html = (DOCS / "index.html").read_text(encoding="utf-8")
-        js_keys = set(re.findall(r"^\s{2}(\w+): \{ label:", metrics_js, re.M))
-        js_pref_keys = set(re.findall(r'^\s{2}(\w+): \{ label:.*type: "preference"', metrics_js, re.M))
-        html_imp_keys = set(re.findall(r'name="imp-(\w+)"', index_html))
-        html_slider_keys = set(re.findall(r'id="pref-(\w+)"', index_html))
+        section_ids = set(re.findall(r'\{\s*id:\s*"(\w+)"', metrics_js))
+        self.assertGreaterEqual(len(section_ids), 5)
+        js_keys = set(re.findall(r"^\s{2}(\w+):\s*\{\s*$", metrics_js, re.M))
         self.assertEqual(js_keys, METRIC_KEYS)
-        self.assertEqual(html_imp_keys, METRIC_KEYS)
-        self.assertEqual(html_slider_keys, js_pref_keys)
+        for sec in re.findall(r'section:\s*"(\w+)"', metrics_js):
+            self.assertIn(sec, section_ids)
+        # Ensure supplements.json is valid and references real countries
+        supp = json.loads((ROOT / "tools" / "supplements.json").read_text(encoding="utf-8"))
+        c_ids = {c["id"] for c in load("countries.json")["countries"]}
+        for cid in supp.get("english_barrier", {}).get("countries", {}):
+            self.assertIn(cid, c_ids)
 
     def test_fetch_transforms_handle_edge_cases(self):
         self.assertEqual(fetch_indicators.clamp10(-5), 0.0)

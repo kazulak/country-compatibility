@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "description": "Verified static/cited indicator supplements applied by tools/fetch_indicators.py when live open APIs lack coverage (EF EPI 2026 scores + official ROC Taiwan / IMF WEO figures).",
+    "verified": "2026-12-23"
+  },
+  "english_barrier": {
+    "meta": {
+      "source": "EF Education First — EF English Proficiency Index (EF EPI) 2026 Edition + 7 verified native/primary English-speaking countries",
+      "shortSource": "EF",
+      "sourceUrl": "https://www.ef.com/wwen/epi/",
+      "license": "Published report by EF Education First / Signum International AG (non-CC-BY; factual country scores cited with attribution)",
+      "indicators": [],
+      "measure": "Adult English proficiency score (EF EPI 2026, 1–800 scale; 600+ = Very High, 550–599 = High, 500–549 = Moderate, 450–499 = Low, <450 = Very Low). Stored as DIFFICULTY (0 = native/fluent, 10 = very high barrier); inverted in site UI.",
+      "unit": "EF EPI score",
+      "transform": "Linear fixed anchor: EF EPI 650 = 0.0 (no barrier), 350 = 10.0 (very high barrier). The 7 primary/native English-speaking countries excluded by EF EPI (AUS, CAN, GBR, IRL, NZL, SGP, USA) are assigned score 0.0 with raw = null.",
+      "invertedInSite": true
+    },
+    "countries": {
+      "portugal": {
+        "raw": 605,
+        "year": 2026,
+        "score": 1.5
+      },
+      "spain": {
+        "raw": 539,
+        "year": 2026,
+        "score": 3.7
+      },
+      "germany": {
+        "raw": 611,
+        "year": 2026,
+        "score": 1.3
+      },
+      "japan": {
+        "raw": 450,
+        "year": 2026,
+        "score": 6.7
+      },
+      "canada": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "australia": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "thailand": {
+        "raw": 406,
+        "year": 2026,
+        "score": 8.1
+      },
+      "costa_rica": {
+        "raw": 488,
+        "year": 2026,
+        "score": 5.4
+      },
+      "finland": {
+        "raw": 586,
+        "year": 2026,
+        "score": 2.1
+      },
+      "switzerland": {
+        "raw": 557,
+        "year": 2026,
+        "score": 3.1
+      },
+      "united_states": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "united_kingdom": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "netherlands": {
+        "raw": 609,
+        "year": 2026,
+        "score": 1.4
+      },
+      "singapore": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "new_zealand": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "mexico": {
+        "raw": 431,
+        "year": 2026,
+        "score": 7.3
+      },
+      "italy": {
+        "raw": 541,
+        "year": 2026,
+        "score": 3.6
+      },
+      "france": {
+        "raw": 530,
+        "year": 2026,
+        "score": 4.0
+      },
+      "vietnam": {
+        "raw": 489,
+        "year": 2026,
+        "score": 5.4
+      },
+      "norway": {
+        "raw": 603,
+        "year": 2026,
+        "score": 1.6
+      },
+      "austria": {
+        "raw": 613,
+        "year": 2026,
+        "score": 1.2
+      },
+      "belgium": {
+        "raw": 597,
+        "year": 2026,
+        "score": 1.8
+      },
+      "sweden": {
+        "raw": 615,
+        "year": 2026,
+        "score": 1.2
+      },
+      "denmark": {
+        "raw": 612,
+        "year": 2026,
+        "score": 1.3
+      },
+      "ireland": {
+        "raw": null,
+        "year": 2026,
+        "score": 0.0,
+        "note": "Primary / native English-speaking country",
+        "source": "Native English",
+        "shortSource": "Native"
+      },
+      "greece": {
+        "raw": 595,
+        "year": 2026,
+        "score": 1.8
+      },
+      "croatia": {
+        "raw": 608,
+        "year": 2026,
+        "score": 1.4
+      },
+      "czechia": {
+        "raw": 569,
+        "year": 2026,
+        "score": 2.7
+      },
+      "poland": {
+        "raw": 587,
+        "year": 2026,
+        "score": 2.1
+      },
+      "hungary": {
+        "raw": 585,
+        "year": 2026,
+        "score": 2.2
+      },
+      "romania": {
+        "raw": 593,
+        "year": 2026,
+        "score": 1.9
+      },
+      "latvia": {
+        "raw": 592,
+        "year": 2026,
+        "score": 1.9
+      },
+      "lithuania": {
+        "raw": 552,
+        "year": 2026,
+        "score": 3.3
+      },
+      "south_korea": {
+        "raw": 515,
+        "year": 2026,
+        "score": 4.5
+      },
+      "malaysia": {
+        "raw": 574,
+        "year": 2026,
+        "score": 2.5
+      },
+      "indonesia": {
+        "raw": 469,
+        "year": 2026,
+        "score": 6.0
+      },
+      "philippines": {
+        "raw": 565,
+        "year": 2026,
+        "score": 2.8
+      },
+      "india": {
+        "raw": 479,
+        "year": 2026,
+        "score": 5.7
+      },
+      "turkey": {
+        "raw": 484,
+        "year": 2026,
+        "score": 5.5
+      },
+      "uae": {
+        "raw": 482,
+        "year": 2026,
+        "score": 5.6
+      },
+      "south_africa": {
+        "raw": 588,
+        "year": 2026,
+        "score": 2.1
+      },
+      "kenya": {
+        "raw": 582,
+        "year": 2026,
+        "score": 2.3
+      },
+      "morocco": {
+        "raw": 492,
+        "year": 2026,
+        "score": 5.3
+      },
+      "egypt": {
+        "raw": 452,
+        "year": 2026,
+        "score": 6.6
+      },
+      "brazil": {
+        "raw": 469,
+        "year": 2026,
+        "score": 6.0
+      },
+      "argentina": {
+        "raw": 563,
+        "year": 2026,
+        "score": 2.9
+      },
+      "chile": {
+        "raw": 521,
+        "year": 2026,
+        "score": 4.3
+      },
+      "colombia": {
+        "raw": 481,
+        "year": 2026,
+        "score": 5.6
+      },
+      "peru": {
+        "raw": 523,
+        "year": 2026,
+        "score": 4.2
+      },
+      "uruguay": {
+        "raw": 547,
+        "year": 2026,
+        "score": 3.4
+      },
+      "panama": {
+        "raw": 485,
+        "year": 2026,
+        "score": 5.5
+      },
+      "ecuador": {
+        "raw": 441,
+        "year": 2026,
+        "score": 7.0
+      },
+      "dominican_republic": {
+        "raw": 500,
+        "year": 2026,
+        "score": 5.0
+      },
+      "georgia": {
+        "raw": 540,
+        "year": 2026,
+        "score": 3.7
+      },
+      "armenia": {
+        "raw": 519,
+        "year": 2026,
+        "score": 4.4
+      },
+      "kazakhstan": {
+        "raw": 424,
+        "year": 2026,
+        "score": 7.5
+      },
+      "israel": {
+        "raw": 526,
+        "year": 2026,
+        "score": 4.1
+      },
+      "saudi_arabia": {
+        "raw": 406,
+        "year": 2026,
+        "score": 8.1
+      },
+      "qatar": {
+        "raw": 435,
+        "year": 2026,
+        "score": 7.2
+      },
+      "bulgaria": {
+        "raw": 583,
+        "year": 2026,
+        "score": 2.2
+      },
+      "slovakia": {
+        "raw": 594,
+        "year": 2026,
+        "score": 1.9
+      },
+      "albania": {
+        "raw": 495,
+        "year": 2026,
+        "score": 5.2
+      },
+      "sri_lanka": {
+        "raw": 489,
+        "year": 2026,
+        "score": 5.4
+      },
+      "serbia": {
+        "raw": 577,
+        "year": 2026,
+        "score": 2.4
+      },
+      "ukraine": {
+        "raw": 524,
+        "year": 2026,
+        "score": 4.2
+      },
+      "belarus": {
+        "raw": 528,
+        "year": 2026,
+        "score": 4.1
+      },
+      "moldova": {
+        "raw": 527,
+        "year": 2026,
+        "score": 4.1
+      },
+      "jordan": {
+        "raw": 422,
+        "year": 2026,
+        "score": 7.6
+      },
+      "lebanon": {
+        "raw": 448,
+        "year": 2026,
+        "score": 6.7
+      },
+      "oman": {
+        "raw": 418,
+        "year": 2026,
+        "score": 7.7
+      },
+      "kuwait": {
+        "raw": 447,
+        "year": 2026,
+        "score": 6.8
+      },
+      "azerbaijan": {
+        "raw": 451,
+        "year": 2026,
+        "score": 6.6
+      },
+      "uzbekistan": {
+        "raw": 421,
+        "year": 2026,
+        "score": 7.6
+      },
+      "kyrgyzstan": {
+        "raw": 445,
+        "year": 2026,
+        "score": 6.8
+      },
+      "tajikistan": {
+        "raw": 405,
+        "year": 2026,
+        "score": 8.2
+      },
+      "turkmenistan": {
+        "raw": 476,
+        "year": 2026,
+        "score": 5.8
+      },
+      "china": {
+        "raw": 466,
+        "year": 2026,
+        "score": 6.1
+      },
+      "nepal": {
+        "raw": 518,
+        "year": 2026,
+        "score": 4.4
+      },
+      "bangladesh": {
+        "raw": 503,
+        "year": 2026,
+        "score": 4.9
+      },
+      "pakistan": {
+        "raw": 496,
+        "year": 2026,
+        "score": 5.1
+      },
+      "cambodia": {
+        "raw": 397,
+        "year": 2026,
+        "score": 8.4
+      },
+      "laos": {
+        "raw": 449,
+        "year": 2026,
+        "score": 6.7
+      },
+      "myanmar": {
+        "raw": 443,
+        "year": 2026,
+        "score": 6.9
+      },
+      "tunisia": {
+        "raw": 490,
+        "year": 2026,
+        "score": 5.3
+      },
+      "algeria": {
+        "raw": 464,
+        "year": 2026,
+        "score": 6.2
+      },
+      "libya": {
+        "raw": 402,
+        "year": 2026,
+        "score": 8.3
+      },
+      "senegal": {
+        "raw": 440,
+        "year": 2026,
+        "score": 7.0
+      },
+      "ghana": {
+        "raw": 535,
+        "year": 2026,
+        "score": 3.8
+      },
+      "nigeria": {
+        "raw": 578,
+        "year": 2026,
+        "score": 2.4
+      },
+      "ethiopia": {
+        "raw": 506,
+        "year": 2026,
+        "score": 4.8
+      },
+      "tanzania": {
+        "raw": 477,
+        "year": 2026,
+        "score": 5.8
+      },
+      "uganda": {
+        "raw": 517,
+        "year": 2026,
+        "score": 4.4
+      },
+      "rwanda": {
+        "raw": 415,
+        "year": 2026,
+        "score": 7.8
+      },
+      "madagascar": {
+        "raw": 455,
+        "year": 2026,
+        "score": 6.5
+      },
+      "mongolia": {
+        "raw": 420,
+        "year": 2026,
+        "score": 7.7
+      }
+    }
+  },
+  "taiwan_official": {
+    "metrics": {
+      "safety": {
+        "raw": 0.58,
+        "year": 2024,
+        "score": 8.8,
+        "source": "Taiwan NPA",
+        "shortSource": "Gov",
+        "sourceUrl": "https://www.npa.gov.tw/"
+      },
+      "air_quality": {
+        "raw": 12.8,
+        "year": 2025,
+        "score": 8.3,
+        "source": "Taiwan MOENV",
+        "shortSource": "Gov",
+        "sourceUrl": "https://airtw.moenv.gov.tw/"
+      },
+      "internet_speed": {
+        "raw": 90.3,
+        "year": 2025,
+        "score": 9.0,
+        "source": "Taiwan MODA",
+        "shortSource": "Gov",
+        "sourceUrl": "https://www.moda.gov.tw/"
+      },
+      "local_job_market": {
+        "raw": 98050.0,
+        "year": 2025,
+        "score": 9.9,
+        "source": "IMF WEO",
+        "shortSource": "IMF",
+        "sourceUrl": "https://www.imf.org/external/datamapper/PPPPC@WEO/TWN"
+      },
+      "healthcare_quality": {
+        "raw": 81.27,
+        "year": 2025,
+        "score": 8.8,
+        "source": "Taiwan MOI",
+        "shortSource": "Gov",
+        "sourceUrl": "https://www.moi.gov.tw/"
+      },
+      "cost_of_living": {
+        "raw": 0.43,
+        "year": 2025,
+        "score": 4.3,
+        "source": "IMF WEO",
+        "shortSource": "IMF",
+        "sourceUrl": "https://www.imf.org/external/datamapper/PPPEX@WEO/TWN"
+      },
+      "nature_forests_greenery": {
+        "raw": 60.7,
+        "year": 2024,
+        "score": 10.0,
+        "source": "Taiwan FANCA",
+        "shortSource": "Gov",
+        "sourceUrl": "https://www.forest.gov.tw/"
+      }
+    },
+    "facts": {
+      "population": {
+        "value": 23299132,
+        "year": 2025,
+        "source": "Taiwan MOI",
+        "sourceUrl": "https://www.ris.gov.tw/"
+      },
+      "gdpPerCapitaPPP": {
+        "value": 98050,
+        "year": 2025,
+        "source": "IMF WEO",
+        "sourceUrl": "https://www.imf.org/external/datamapper/PPPPC@WEO/TWN"
+      }
+    }
+  }
+}
