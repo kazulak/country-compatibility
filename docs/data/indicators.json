@@ -17193,6 +17193,137 @@
      "source": "World Bank"
     }
    }
+  },
+  "hong_kong": {
+   "metrics": {
+    "safety": {
+     "raw": 0.38,
+     "year": 2023,
+     "score": 9.2
+    },
+    "internet_speed": {
+     "raw": 95.76,
+     "year": 2024,
+     "score": 9.6
+    },
+    "local_job_market": {
+     "raw": 80523.5,
+     "year": 2025,
+     "score": 9.4
+    },
+    "healthcare_quality": {
+     "raw": 85.39,
+     "year": 2024,
+     "score": 10.0
+    },
+    "cost_of_living": {
+     "raw": 0.71,
+     "year": 2025,
+     "score": 7.0
+    },
+    "bureaucracy_difficulty": {
+     "raw": 1.54,
+     "year": 2025,
+     "score": 1.9
+    },
+    "ease_of_doing_business": {
+     "raw": 1.62,
+     "year": 2025,
+     "score": 8.2
+    },
+    "tax_burden": {
+     "raw": 13.26,
+     "year": 2023,
+     "score": 2.9
+    },
+    "road_quality": {
+     "raw": 4.0,
+     "year": 2022,
+     "score": 8.3
+    },
+    "childcare_quality": {
+     "raw": 0.81,
+     "year": 2020,
+     "score": 9.3
+    },
+    "childcare_education_cost": {
+     "raw": 3.57,
+     "year": 2025,
+     "score": 4.3
+    },
+    "warm_weather": {
+     "raw": 23.07,
+     "year": 2023,
+     "score": 8.2
+    },
+    "seasonal_variety": {
+     "raw": 12.88,
+     "year": 2023,
+     "score": 4.2
+    },
+    "humidity_level": {
+     "raw": 82.57,
+     "year": 2023,
+     "score": 9.6
+    },
+    "sunshine_hours": {
+     "raw": 3123.0,
+     "year": 2023,
+     "score": 5.1
+    },
+    "nature_sea_beaches": {
+     "raw": 733.0,
+     "year": 2025,
+     "score": 8.0
+    },
+    "nature_mountains": {
+     "raw": 958.0,
+     "year": 2025,
+     "score": 2.7
+    },
+    "happiness_index": {
+     "raw": 5.57,
+     "year": 2025,
+     "score": 5.6
+    },
+    "social_tolerance": {
+     "raw": 0.614,
+     "year": 2025,
+     "score": 6.1
+    },
+    "work_culture": {
+     "raw": 42.99,
+     "year": 2026,
+     "score": 7.2
+    },
+    "dining_food_cost": {
+     "raw": 92.6,
+     "year": 2021,
+     "score": 4.3
+    },
+    "housing_affordability": {
+     "raw": 135.8,
+     "year": 2021,
+     "score": 2.6
+    },
+    "english_barrier": {
+     "raw": 536,
+     "year": 2026,
+     "score": 3.8
+    }
+   },
+   "facts": {
+    "population": {
+     "value": 7498900,
+     "year": 2025,
+     "source": "World Bank"
+    },
+    "gdpPerCapitaPPP": {
+     "value": 80523,
+     "year": 2025,
+     "source": "World Bank"
+    }
+   }
   }
  }
 }

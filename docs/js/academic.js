@@ -315,7 +315,7 @@ function renderDetails(id) {
       ${cards ? `<div class="breakdown-grid">${cards}</div>` : `<p class="card-summary">No active factors have data for this university. Enable at least one factor with data to see a breakdown.</p>`}
     </section>
 
-    <p class="detail-links"><a href="https://www.google.com/search?q=${encodeURIComponent(item.name)}" target="_blank" rel="noopener noreferrer">Search official site</a></p>`;
+    <p class="detail-links"><a href="${escapeHTML(item.url || `https://www.google.com/search?q=${encodeURIComponent(item.name)}`)}" target="_blank" rel="noopener noreferrer">Visit official website</a></p>`;
 }
 
 function populateCountryFilter() {
