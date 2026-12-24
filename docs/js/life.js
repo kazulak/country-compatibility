@@ -4,7 +4,7 @@
  * and runs the persona quiz. Data comes from data/countries.json with open datasets merged from data/indicators.json.
  */
 import {
-  rank, escapeHTML, matchClass, scoreText, debounce,
+  scoreMetrics, rank, escapeHTML, matchClass, scoreText, debounce,
   readHashState, writeHashState, setupCopyLink, reloadOnExternalHashChange,
 } from "./engine.js";
 import {
@@ -16,6 +16,7 @@ import { createWorldMap } from "./map.js";
 const ALL_TOGGLES = [...new Set(Object.values(ADVANCED_METRIC_SECTIONS))];
 const IMPORTANCE_LEVELS = [["0", "Off"], ["3", "Low"], ["6", "Med"], ["10", "High"]];
 const PAGE_SIZE = 15;
+const MAX_COMPARE = 3;
 
 const PERSONA_LABELS = {
   phd: "🎓 PhD Perspective",
@@ -81,6 +82,8 @@ let rankings = [];          // [{item, score, breakdown}] for the current pool
 let activeId = null;
 let visibleCount = PAGE_SIZE;
 let activePersona = "custom";
+let compareIds = [];
+let activeTab = "map";
 
 const $ = (id) => document.getElementById(id);
 const form = $("preferences-form");
@@ -88,8 +91,12 @@ const resultsList = $("results-list");
 const resultsCount = $("results-count");
 const detailsView = $("details-view");
 const mapView = $("map-view");
+const compareView = $("compare-view");
 const searchInput = $("search-country");
 const scoreFilter = $("filter-score");
+const regionFilter = $("filter-region");
+const safeOnlyFilter = $("filter-safe-only");
+const coastalFilter = $("filter-coastal");
 const includeTemplates = $("include-templates");
 
 const qualityBadge = (c) => c.quality === "template"
@@ -220,23 +227,37 @@ function syncHash() {
   writeHashState(METRICS, getPreferences(), {
     p: activePersona === "custom" ? null : activePersona,
     all: includeTemplates.checked,
+    reg: regionFilter.value === "all" ? null : regionFilter.value,
+    safe: safeOnlyFilter.checked,
+    sea: coastalFilter.checked,
+    cmp: compareIds.length ? compareIds.join(",") : null,
     sel: activeId,
-    v: detailsView.hidden ? null : "details",
+    v: activeTab === "map" ? null : activeTab,
   });
 }
 
-// Restores a shared link's settings. Returns true when the URL requested the Details tab.
+// Restores a shared link's settings. Returns the requested right-panel tab ("map"|"details"|"compare").
 function applySharedState() {
   const shared = readHashState(METRICS);
-  if (!shared) return false;
+  if (!shared) return "map";
   for (const id of ALL_TOGGLES) setToggle(id, false);
   for (const [key, p] of Object.entries(shared.prefs)) setPref(key, p.value, p.importance);
   const persona = shared.params.get("p");
   activePersona = PERSONA_PRESETS[persona] ? persona : "custom";
   setActivePersonaButton(activePersona);
   includeTemplates.checked = shared.params.get("all") === "1";
+  const reg = shared.params.get("reg");
+  if (reg && [...regionFilter.options].some(o => o.value === reg)) regionFilter.value = reg;
+  safeOnlyFilter.checked = shared.params.get("safe") === "1";
+  coastalFilter.checked = shared.params.get("sea") === "1";
+  const cmp = shared.params.get("cmp");
+  if (cmp) {
+    const valid = new Set(allCountries.map(c => c.id));
+    compareIds = [...new Set(cmp.split(",").filter(id => valid.has(id)))].slice(0, MAX_COMPARE);
+  }
   activeId = shared.params.get("sel");
-  return shared.params.get("v") === "details";
+  const view = shared.params.get("v");
+  return view === "compare" || view === "details" ? view : "map";
 }
 
 const REPO = "https://github.com/kazulak/country-compatibility";
@@ -260,6 +281,11 @@ function markCustom() {
 }
 
 // ---------- Ranking & list ----------
+function isHighAdvisory(c) {
+  const lvl = c.advisory?.level || "";
+  return lvl.startsWith("Do Not Travel") || lvl.startsWith("Reconsider Travel");
+}
+
 function updateCompatibility() {
   const pool = allCountries.filter(c => includeTemplates.checked || c.quality === "curated");
   rankings = rank(pool, countryMetrics, METRICS, getPreferences());
@@ -267,6 +293,7 @@ function updateCompatibility() {
   syncSelection();
   renderRankingsList();
   renderDetails();
+  renderCompare();
   updateMap();
   syncHash();
 }
@@ -280,8 +307,18 @@ function syncSelection() {
 function getFilteredRankings() {
   const term = searchInput.value.toLowerCase().trim();
   const minScore = Number(scoreFilter.value) || 0;
-  return rankings.filter(r => (minScore === 0 || (r.score != null && r.score >= minScore))
-    && (!term || r.item.name.toLowerCase().includes(term)));
+  const region = regionFilter.value;
+  const safeOnly = safeOnlyFilter.checked;
+  const coastalOnly = coastalFilter.checked;
+  return rankings.filter(r => {
+    const c = r.item;
+    if (minScore > 0 && (r.score == null || r.score < minScore)) return false;
+    if (region !== "all" && c.region !== region) return false;
+    if (safeOnly && isHighAdvisory(c)) return false;
+    if (coastalOnly && !(c.metrics?.nature_sea_beaches > 0)) return false;
+    if (term && !c.name.toLowerCase().includes(term)) return false;
+    return true;
+  });
 }
 
 function onFilterChange() {
@@ -292,8 +329,8 @@ function onFilterChange() {
   if (activeId !== previous) {
     renderDetails();
     updateMap();
-    syncHash();
   }
+  syncHash();
 }
 
 function onActivate(el, handler) {
@@ -313,6 +350,7 @@ function renderRankingsList() {
 
   filtered.slice(0, visibleCount).forEach(({ item: country, score }, index) => {
     const active = country.id === activeId;
+    const compared = compareIds.includes(country.id);
     const cls = matchClass(score);
     const card = document.createElement("article");
     card.className = `country-card ${active ? "active" : ""}`;
@@ -329,8 +367,17 @@ function renderRankingsList() {
         <span class="card-match-badge ${cls}">${scoreText(score)}</span>
       </div>
       <p class="card-summary">${escapeHTML(country.summary)}</p>
-      <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score ?? 0}%;"></div></div>
+      <div class="card-footer-row">
+        <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score ?? 0}%;"></div></div>
+        <button type="button" class="card-compare-btn${compared ? " is-compared" : ""}" data-compare="${escapeHTML(country.id)}" aria-pressed="${compared}">${compared ? "✓ Comparing" : "+ Compare"}</button>
+      </div>
     `;
+    const cmpBtn = card.querySelector(".card-compare-btn");
+    cmpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCompare(country.id);
+    });
+    cmpBtn.addEventListener("keydown", (e) => e.stopPropagation());
     onActivate(card, () => selectCountry(country.id));
     resultsList.appendChild(card);
   });
@@ -364,24 +411,51 @@ function selectCountry(id, openDetails = true) {
   }
 }
 
-// ---------- Map ----------
+// ---------- Map & Tabs ----------
 let worldMap = null;
 
 function initMap() {
   worldMap = createWorldMap(mapView, { countries: allCountries, onSelect: selectFromMap });
   $("tab-map").addEventListener("click", () => showTab("map"));
   $("tab-details").addEventListener("click", () => showTab("details"));
+  $("tab-compare").addEventListener("click", () => showTab("compare"));
 }
 
 function showTab(name) {
-  const isMap = name === "map";
-  mapView.hidden = !isMap;
-  detailsView.hidden = isMap;
-  for (const [id, on] of [["tab-map", isMap], ["tab-details", !isMap]]) {
+  activeTab = name;
+  mapView.hidden = name !== "map";
+  detailsView.hidden = name !== "details";
+  compareView.hidden = name !== "compare";
+  for (const [id, on] of [
+    ["tab-map", name === "map"],
+    ["tab-details", name === "details"],
+    ["tab-compare", name === "compare"],
+  ]) {
     $(id).classList.toggle("active", on);
     $(id).setAttribute("aria-selected", String(on));
   }
+  if (name === "compare") renderCompare();
   syncHash();
+}
+
+function updateCompareTabLabel() {
+  $("tab-compare").textContent = `⚖ Compare (${compareIds.length})`;
+}
+
+function toggleCompare(id, openTab = false) {
+  const idx = compareIds.indexOf(id);
+  if (idx >= 0) {
+    compareIds.splice(idx, 1);
+  } else {
+    if (compareIds.length >= MAX_COMPARE) compareIds.shift();
+    compareIds.push(id);
+  }
+  updateCompareTabLabel();
+  renderRankingsList();
+  renderDetails();
+  renderCompare();
+  if (openTab) showTab("compare");
+  else syncHash();
 }
 
 function updateMap() {
@@ -398,8 +472,193 @@ function selectFromMap(id) {
   if (!getFilteredRankings().some(r => r.item.id === id)) {
     searchInput.value = "";
     scoreFilter.value = "0";
+    regionFilter.value = "all";
+    safeOnlyFilter.checked = false;
+    coastalFilter.checked = false;
   }
   selectCountry(id);
+}
+
+// ---------- Raw-value formatting & Side-by-Side Compare ----------
+function formatRawValue(country, key) {
+  const src = country.sources?.[key];
+  if (!src || src.kind !== "data") return null;
+  if (src.raw == null) return src.shortSource === "Native" ? "Native" : (src.note || "—");
+  const raw = src.raw;
+  switch (key) {
+    case "warm_weather": return `${formatNumber(raw)} °C`;
+    case "seasonal_variety": return `${formatNumber(raw)} °C swing`;
+    case "humidity_level": return `${formatNumber(raw)}%`;
+    case "sunshine_hours": return `${formatNumber(raw)} h/yr`;
+    case "cost_of_living": return `${formatNumber(raw)}× US`;
+    case "safety": return `${formatNumber(raw)} / 100k`;
+    case "healthcare_quality": return `${formatNumber(raw)} yrs`;
+    case "work_culture": return `${formatNumber(raw)} h/wk`;
+    case "air_quality": return `${formatNumber(raw)} µg/m³`;
+    case "internet_speed": return `${formatNumber(raw)}%`;
+    case "local_job_market": return `$${formatNumber(raw)}`;
+    case "nature_forests_greenery": return `${formatNumber(raw)}%`;
+    case "nature_sea_beaches": return raw === 0 ? "Landlocked" : `${formatNumber(raw)} km`;
+    case "nature_mountains": return `${formatNumber(raw)} m peak`;
+    case "nature_lakes_rivers": return `${formatNumber(raw)} m³`;
+    case "tax_burden": return `${formatNumber(raw)}% GDP`;
+    case "childcare_education_cost": return `${formatNumber(raw)}% GDP`;
+    case "happiness_index": return `${formatNumber(raw)} / 10`;
+    case "english_barrier": return `EPI ${formatNumber(raw)}`;
+    default: {
+      const unit = indicators?.metrics?.[key]?.unit || "";
+      return `${formatNumber(raw)} ${unit}`.trim();
+    }
+  }
+}
+
+function rawSnapshotHTML(c) {
+  const specs = [
+    ["Avg Temp", "warm_weather"],
+    ["Temp Swing", "seasonal_variety"],
+    ["Price Level", "cost_of_living"],
+    ["Homicide Rate", "safety"],
+    ["Life Expectancy", "healthcare_quality"],
+    ["Work Week", "work_culture"],
+    ["Happiness", "happiness_index"],
+    ["English", "english_barrier"],
+  ];
+  const cards = specs.map(([label, key]) => {
+    const val = formatRawValue(c, key);
+    if (!val) return "";
+    const src = c.sources[key];
+    return `
+      <div class="snapshot-card">
+        <span class="demographic-label">${label}</span>
+        <span class="snapshot-value">${escapeHTML(val)}</span>
+        <span class="metric-source">${escapeHTML(src.shortSource || src.source)} ${escapeHTML(src.year)}</span>
+      </div>`;
+  }).filter(Boolean).join("");
+  return cards ? `
+    <section class="detail-section" aria-labelledby="detail-title-snapshot">
+      <h3 class="detail-section-title" id="detail-title-snapshot">At a Glance (Real-World Numbers)</h3>
+      <div class="snapshot-grid">${cards}</div>
+    </section>` : "";
+}
+
+function renderCompare() {
+  updateCompareTabLabel();
+  if (compareIds.length === 0) {
+    compareView.innerHTML = `
+      <div class="compare-empty">
+        <h3>Side-by-side Country Comparison</h3>
+        <p>Click <strong>+ Compare</strong> on up to ${MAX_COMPARE} countries in the rankings list to compare their match scores, real-world numbers, pros/cons, and visa rules side by side.</p>
+        <button type="button" class="btn primary" id="compare-top3-btn">Compare top 3 matches</button>
+      </div>`;
+    $("compare-top3-btn")?.addEventListener("click", () => {
+      compareIds = getFilteredRankings().slice(0, MAX_COMPARE).map(r => r.item.id);
+      renderRankingsList();
+      renderDetails();
+      renderCompare();
+      syncHash();
+    });
+    return;
+  }
+
+  const prefs = getPreferences();
+  const entries = compareIds
+    .map(id => allCountries.find(c => c.id === id))
+    .filter(Boolean)
+    .map(c => ({ c, ...scoreMetrics(countryMetrics(c), METRICS, prefs) }));
+
+  const chips = entries.map(({ c }) => `
+    <span class="compare-chip">
+      ${escapeHTML(c.name)}
+      <button type="button" data-remove-compare="${escapeHTML(c.id)}" aria-label="Remove ${escapeHTML(c.name)} from comparison">&times;</button>
+    </span>`).join("");
+
+  const activeKeys = Object.keys(METRICS).filter(k => (prefs[k]?.importance || 0) > 0);
+  const displayKeys = activeKeys.length
+    ? activeKeys
+    : ["warm_weather", "cost_of_living", "safety", "healthcare_quality", "english_barrier", "work_culture", "happiness_index", "local_job_market"];
+
+  const colHeads = entries.map(({ c, score }) => `
+    <th>
+      <div class="cmp-head-name">${escapeHTML(c.name)}</div>
+      <div class="cmp-head-meta">
+        <span class="card-match-badge ${matchClass(score)}">${scoreText(score)}</span>
+        ${qualityBadge(c)}
+      </div>
+    </th>`).join("");
+
+  const factRow = (label, fn) => `<tr><th scope="row">${label}</th>${entries.map(e => `<td>${fn(e)}</td>`).join("")}</tr>`;
+
+  const metricRows = displayKeys.map(key => {
+    const def = METRICS[key];
+    const rowScores = entries.map(e => {
+      const b = e.breakdown.find(x => x.key === key);
+      if (b) return b.metricScore;
+      const v = countryMetrics(e.c)[key];
+      return v == null ? null : Math.round(v * 10);
+    });
+    const best = Math.max(...rowScores.filter(s => s != null), -1);
+    const showBest = entries.length > 1 && best >= 0 && rowScores.some(s => s != null && s < best);
+    const cells = entries.map((e, i) => {
+      const v = countryMetrics(e.c)[key];
+      const sc = rowScores[i];
+      const raw = formatRawValue(e.c, key);
+      const isBest = showBest && sc === best;
+      const scoreBit = activeKeys.length && sc != null
+        ? `<span class="cmp-score ${matchClass(sc)}">${sc}%</span>`
+        : `<span class="cmp-score">${v != null ? `${v}/10` : "—"}</span>`;
+      const rawBit = raw ? `<span class="cmp-raw">${escapeHTML(raw)}</span>` : `<span class="cmp-raw cmp-est">estimate</span>`;
+      return `<td class="${isBest ? "cmp-best" : ""}">${scoreBit}${rawBit}</td>`;
+    }).join("");
+    return `<tr><th scope="row">${escapeHTML(def.label)}</th>${cells}</tr>`;
+  }).join("");
+
+  const detailCols = entries.map(({ c }) => `
+    <div class="compare-col">
+      <h4>${escapeHTML(c.name)}</h4>
+      ${c.advisory ? `<div class="advisory-banner"><strong>${escapeHTML(c.advisory.level)}</strong></div>` : ""}
+      <div class="compare-sub"><strong>Pros</strong>${listHTML(c.pros)}</div>
+      <div class="compare-sub"><strong>Cons</strong>${listHTML(c.cons)}</div>
+      <div class="compare-sub"><strong>Visas</strong><p class="card-summary">${escapeHTML(c.visaInfo)}</p></div>
+    </div>`).join("");
+
+  compareView.innerHTML = `
+    <div class="compare-bar">
+      <div class="compare-chips">${chips}</div>
+      <button type="button" class="btn secondary" id="compare-clear-btn">Clear all</button>
+    </div>
+    ${entries.length === 1 ? `<p class="card-summary">Add 1 or 2 more countries from the rankings list to compare side by side.</p>` : ""}
+
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead><tr><th>Factor</th>${colHeads}</tr></thead>
+        <tbody>
+          ${factRow("Region", ({ c }) => escapeHTML(c.region || "—"))}
+          ${factRow("Advisory", ({ c }) => c.advisory ? `<span class="cmp-adv">${escapeHTML(c.advisory.level)}</span>` : `<span class="cmp-ok">Standard</span>`)}
+          ${factRow("Capital", ({ c }) => escapeHTML(c.facts?.capital || "—"))}
+          ${factRow("Population", ({ c }) => c.indicatorFacts?.population ? escapeHTML(formatNumber(c.indicatorFacts.population.value)) : "—")}
+          ${factRow("GDP / cap (PPP)", ({ c }) => c.indicatorFacts?.gdpPerCapitaPPP ? `$${escapeHTML(formatNumber(c.indicatorFacts.gdpPerCapitaPPP.value))}` : "—")}
+          <tr class="cmp-section-row"><th colspan="${entries.length + 1}">${activeKeys.length ? "Active Metrics (match % & real value)" : "Key Indicators (0–10 score & real value)"}</th></tr>
+          ${metricRows}
+        </tbody>
+      </table>
+    </div>
+
+    <section class="detail-section">
+      <h3 class="detail-section-title">Tradeoffs &amp; Visas Side by Side</h3>
+      <div class="compare-columns" style="grid-template-columns: repeat(${entries.length}, minmax(220px, 1fr));">${detailCols}</div>
+    </section>
+  `;
+
+  compareView.querySelectorAll("button[data-remove-compare]").forEach(btn => {
+    btn.addEventListener("click", () => toggleCompare(btn.dataset.removeCompare));
+  });
+  $("compare-clear-btn")?.addEventListener("click", () => {
+    compareIds = [];
+    renderRankingsList();
+    renderDetails();
+    renderCompare();
+    syncHash();
+  });
 }
 
 // ---------- Details ----------
@@ -477,6 +736,13 @@ function renderDetails() {
 
   const icon = (d) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
+  const compared = compareIds.includes(c.id);
+  const officialLinks = [
+    c.officialPortal ? `<a href="${escapeHTML(c.officialPortal.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.officialPortal.label)}</a>` : "",
+    c.iso3 && c.iso3 !== "TWN" ? `<a href="https://data.worldbank.org/country/${encodeURIComponent(c.iso3)}" target="_blank" rel="noopener noreferrer">World Bank profile</a>` : "",
+    `<a href="${escapeHTML(c.advisory?.url || "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html")}" target="_blank" rel="noopener noreferrer">Travel advisories</a>`,
+  ].filter(Boolean).join(" · ");
+
   detailsView.innerHTML = `
     <header class="details-header">
       <div class="details-title">
@@ -487,10 +753,12 @@ function renderDetails() {
       <div class="details-score-box">
         <span class="details-percentage ${cls}">${scoreText(score)}</span>
         <span class="details-score-label">Compatibility Match</span>
+        <button type="button" class="details-compare-btn${compared ? " is-compared" : ""}" id="details-compare-btn" aria-pressed="${compared}">${compared ? "✓ In Compare" : "+ Add to Compare"}</button>
       </div>
     </header>
 
     ${dataNoteHTML(c)}
+    ${rawSnapshotHTML(c)}
 
     <section class="detail-section" aria-labelledby="detail-title-overview">
       <h3 class="detail-section-title" id="detail-title-overview">Overview${tag}</h3>
@@ -529,11 +797,13 @@ function renderDetails() {
     </section>
 
     <p class="detail-links">
+      ${officialLinks ? `${officialLinks}<br>` : ""}
       <a href="${escapeHTML(reportErrorURL(c))}" target="_blank" rel="noopener noreferrer">Report an error for ${escapeHTML(c.name)}</a>
       · <a href="about.html">How the score works</a>
       · <a href="about.html#open-data">Where the real data comes from</a>
     </p>
   `;
+  $("details-compare-btn")?.addEventListener("click", () => toggleCompare(c.id));
 }
 
 // ---------- Quiz ----------
@@ -818,6 +1088,9 @@ function setupEventListeners() {
 
   searchInput.addEventListener("input", onFilterChange);
   scoreFilter.addEventListener("change", onFilterChange);
+  regionFilter.addEventListener("change", onFilterChange);
+  safeOnlyFilter.addEventListener("change", onFilterChange);
+  coastalFilter.addEventListener("change", onFilterChange);
   includeTemplates.addEventListener("change", updateCompatibility);
 
   document.querySelectorAll(".persona-btn").forEach(btn => {
@@ -851,10 +1124,10 @@ loadCountryData()
     meta = data.meta;
     indicators = data.indicators;
     allCountries = data.countries;
-    const openShared = applySharedState();
+    const startTab = applySharedState();
     initMap();
     updateCompatibility();
-    if (openShared) showTab("details");
+    if (startTab !== "map") showTab(startTab);
   })
   .catch(err => {
     console.error("Failed to load country data:", err);
