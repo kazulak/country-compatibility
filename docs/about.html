@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How It Works</title>
-  <meta name="description" content="How Country Compass scores countries, where the data comes from, how old it is, and what it gets wrong.">
+  <meta name="description" content="How Country Compass scores countries, where the 26 open-data indicators come from, how old they are, and what the site still gets wrong.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:title" content="How It Works">
-  <meta property="og:description" content="How Country Compass scores countries, where the data comes from, how old it is, and what it gets wrong.">
+  <meta property="og:description" content="How Country Compass scores countries, where the 26 open-data indicators come from, how old they are, and what the site still gets wrong.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/about.html">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body class="page">
@@ -18,18 +18,19 @@
     <a href="index.html">&larr; Country Compass</a>
     <a href="academic.html">University Compass</a>
     <a href="table.html">Data table</a>
+    <a href="about.html" aria-current="page">How it works</a>
   </nav>
 
   <main class="doc">
     <h1>How it works &amp; limitations</h1>
-    <p class="muted">Everything this site does, and everything it gets wrong, in one place.</p>
+    <p class="muted">Everything this site does, where every number comes from, and what it gets wrong.</p>
 
     <h2 id="what">1. What this is</h2>
-    <p>Country Compass is a just-for-fun side project. You say what matters to you, and it ranks countries (and a list of well-known universities) by how well they match. It is <strong>not a research tool</strong>. Most numbers are hand-written guesses; seven metrics use real World Bank data.</p>
+    <p>Country Compass is a just-for-fun side project. You say what matters to you, and it ranks 120 countries (and 94 well-known universities) by how well they match. It is <strong>not a research tool</strong>. 26 of the 32 country metrics come from public datasets (with real proxy limits); the remaining 6 are hand-written subjective estimates.</p>
     <div class="disclaimer-banner"><strong>Please don't use this for real decisions.</strong> For visas, safety and money, use official government portals, travel advisories and the institutions themselves.</div>
 
     <h2 id="score">2. How the score works</h2>
-    <p>Each country has a 0&ndash;10 number for each of 32 metrics. A value comes from one of two sources: real World Bank data converted to 0&ndash;10 (7 metrics, see <a href="#world-bank">section 4</a>), or a hand-made estimate (the other 25, and any World Bank gap). For every metric you set an importance, which becomes a weight:</p>
+    <p>Each country has a 0&ndash;10 number for each of 32 metrics. A value comes from one of two sources: public indicator data converted to 0&ndash;10 with fixed anchor points (26 metrics, see <a href="#open-data">section 4</a>), or a hand-made/template estimate (the other 6 metrics, plus any dataset gap). For every metric you set an importance, which becomes a weight:</p>
     <ul>
       <li><strong>Off</strong> = 0 (ignored)</li>
       <li><strong>Low</strong> = 3</li>
@@ -43,7 +44,7 @@
     </ul>
     <p>The total is the weighted average of those scores, times 100, rounded:</p>
     <span class="formula">total = 100 &times; sum(score &times; weight) / sum(weight)</span>
-    <p>Metrics that are Off, or that have no data for a country, are skipped rather than guessed. If every metric is Off, everything scores 100. If you turned metrics on but none of them has data for an item (only possible for Hong Kong universities, which have just a rank), it shows "n/a" and is listed last instead of scoring 100.</p>
+    <p>Metrics that are Off, or that have no data for an item, are skipped rather than guessed. If every metric is Off, everything scores 100. If you turned metrics on but none of them has data for an item (only possible for Hong Kong universities, which have just a rank), it shows "n/a" and is listed last instead of scoring 100.</p>
 
     <p><strong>Worked example.</strong> You set Warm Weather (preference) to a target of 8 with High importance, and Safety (maximize) with Med importance. A country has warm weather 6 and safety 9.</p>
     <ul>
@@ -62,32 +63,32 @@
         <tbody id="metrics-body"><tr><td colspan="3" class="muted">Loading&hellip;</td></tr></tbody>
       </table>
     </div>
-    <p class="muted">Three metrics are stored in the data as <em>difficulty</em> (higher is worse) and shown inverted as <em>ease</em> (10 minus the stored value). An earlier version scored bureaucracy the wrong way round; that is fixed.</p>
+    <p class="muted">Three metrics are stored in the data as <em>difficulty</em> (higher is worse) and shown inverted as <em>ease</em> (10 minus the stored value).</p>
 
-    <h2 id="world-bank">4. Real data from the World Bank</h2>
-    <p>Seven metrics use World Bank numbers instead of guesses. Each value is converted to 0&ndash;10 with fixed anchor points, so scores do not shift when other countries change.</p>
+    <h2 id="open-data">4. Real data from public datasets</h2>
+    <p>26 of the 32 country metrics use real numbers compiled in <code>docs/data/indicators.json</code>. Each value is converted to 0&ndash;10 with fixed anchor points so one country's score does not shift when another country changes. The remaining 6 metrics (<code>visa_difficulty</code>, <code>pace_of_life</code>, <code>foreigner_friendliness</code>, <code>walkability_transit</code>, <code>phd_stipend_ppp</code>, <code>academic_satisfaction</code>) have no single honest global open dataset and remain clearly labelled estimates.</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Site metric</th><th>What is measured</th><th>Indicator</th><th>Conversion to 0&ndash;10</th><th>Coverage</th></tr></thead>
-        <tbody id="wb-body"><tr><td colspan="5" class="muted">Loading&hellip;</td></tr></tbody>
+        <thead><tr><th>Site metric</th><th>Source</th><th>What is measured</th><th>Conversion to 0&ndash;10</th><th>Coverage</th></tr></thead>
+        <tbody id="ind-body"><tr><td colspan="5" class="muted">Loading&hellip;</td></tr></tbody>
       </table>
     </div>
-    <ul id="wb-notes"></ul>
-    <p>Source: World Bank, World Development Indicators, CC BY 4.0. Population and GDP per capita on the <a href="table.html">data table</a> are also from the World Bank.</p>
-    <p><strong>Refreshing the data:</strong> run <code>python tools/fetch_worldbank.py</code> to re-download and regenerate <code>docs/data/worldbank.json</code>.</p>
+    <ul id="ind-notes"></ul>
+    <p>Taiwan is omitted from World Bank WDI, so its 7 WDI-equivalent metrics and population/GDP facts use official ROC Taiwan agencies (MOI, NPA, MOENV, MODA, FANCA) and IMF WEO figures converted with the identical formulas.</p>
+    <p><strong>Refreshing the data:</strong> run <code>python tools/fetch_indicators.py</code> to refresh live World Bank, WGI, and Our World in Data series in <code>docs/data/indicators.json</code>.</p>
 
     <h2 id="data">5. Where the data comes from, and how old it is</h2>
     <div class="table-scroll">
       <table>
         <thead><tr><th>Data</th><th>Source</th><th>Age / status</th></tr></thead>
         <tbody>
-          <tr><td>World Bank data (7 metrics, plus population and GDP per capita)</td><td>World Bank, World Development Indicators, CC BY 4.0</td><td>Mostly 2023&ndash;2025, some older. See each value on the <a href="table.html">data table</a>.</td></tr>
-          <tr><td>Curated country scores and text (20 countries), for the other 25 metrics</td><td>Hand-written by one person</td><td>About 2025. Subjective.</td></tr>
-          <tr><td>Template countries (100 countries)</td><td>A generic regional template copied onto each country, for the other 25 metrics</td><td>No year. Not researched individually.</td></tr>
-          <tr><td>Capitals, currencies, languages</td><td>Reference facts</td><td>Checked 2026</td></tr>
-          <tr><td>City lists</td><td>A few major cities per country</td><td>No city-level scores</td></tr>
+          <tr><td>Public indicators (26 metrics, plus population and GDP per capita)</td><td>World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA World Factbook, World Happiness Report, V-Dem, UNU-WIDER GRD, ILOSTAT, EF EPI, ROC Taiwan / IMF</td><td>Mostly 2021&ndash;2026 (oldest accepted: 2015). See exact source and year on the <a href="table.html">data table</a>.</td></tr>
+          <tr><td>Curated country profiles (47 countries) &amp; 6 subjective metrics</td><td>Researched individually, visa notes checked against official portals</td><td>Updated 2026. Subjective scores remain opinionated.</td></tr>
+          <tr><td>Template countries (73 countries)</td><td>14 regional templates for profile text, the 6 subjective metrics, and any indicator gaps</td><td>Generic regional text; the 26 public indicators are still country-specific.</td></tr>
+          <tr><td>Travel &amp; conflict advisories (15 countries)</td><td>U.S. Department of State Travel Advisories</td><td>Checked 2026. Always check your own government's live advisories.</td></tr>
+          <tr><td>Capitals, currencies, languages</td><td>Reference facts</td><td>Verified 2026</td></tr>
           <tr><td>ARWU university ranks</td><td>Shanghai Ranking, recalled from memory</td><td>Approximate, about the 2023 edition. Not re-verified. Beyond 100 shown as bands.</td></tr>
-          <tr><td>University metrics other than rank</td><td>Copied from the host country (safety and price level from World Bank data, the rest estimates)</td><td>Nothing describes the university itself. Hong Kong has only the rank.</td></tr>
+          <tr><td>University metrics other than rank</td><td>Copied from the host country (safety, price level, work hours and English from public datasets; stipend and visa ease from estimates)</td><td>Nothing describes the university itself. Hong Kong has only the rank.</td></tr>
           <tr><td>Map shapes</td><td>Natural Earth via world-atlas (50m)</td><td>Boundaries are simplified and not a political statement</td></tr>
         </tbody>
       </table>
@@ -96,28 +97,18 @@
 
     <h2 id="problems">6. Known problems and likely errors</h2>
     <ul>
-      <li><strong>Templates fit some countries badly.</strong> China, South Korea, Uzbekistan and Azerbaijan use the "Temperate Europe" template. Kenya, Nigeria and Ethiopia use "Tropical (Latin America)". The "Gulf / Desert" template claims zero income tax and high safety for Egypt, Algeria, Libya and others.</li>
-      <li><strong>Template countries ignore current events.</strong> Their estimates do not reflect conflicts, travel advisories or sanctions.</li>
-      <li><strong>Countries sharing a template have identical estimates</strong> for the 25 metrics without World Bank data, so they tie when only those metrics are switched on.</li>
-      <li><strong>Visa rules change often.</strong> The visa text on curated countries may be out of date, and template visa text is generic.</li>
-      <li><strong>Scores are integers from 0 to 10 written by one person.</strong> There is no second opinion and no inter-rater check.</li>
-      <li><strong>Several universities share an approximate rank</strong>, and ranks beyond 100 are only bands.</li>
-      <li><strong>University scores describe the country, not the university.</strong></li>
-      <li><strong>The quiz presets are arbitrary.</strong> They are convenient starting points, not findings.</li>
-      <li><strong>Homicide rate ignores war, terrorism and petty crime</strong>, and the data can be years old. Ukraine's value is from 2021, before the war shows up (it scores about 6.0). Eleven countries' latest values are from 2015–2019, including Egypt (2017), Senegal and Turkmenistan (2015); the data table shows each year.</li>
-      <li><strong>PM2.5 is a modelled national average</strong>, not what you breathe in a given city.</li>
-      <li><strong>Internet measures access</strong> (share of people online), not speed.</li>
-      <li><strong>GDP per capita is an average</strong>, not wages for your job. It is also inflated where multinationals book profits, so Ireland and Luxembourg look richer than local wages suggest.</li>
-      <li><strong>The price level is economy-wide</strong> and misses expat rents in expensive cities. Singapore scores mid-range despite very high rents.</li>
-      <li><strong>Life expectancy is a health outcome</strong> shaped by much more than healthcare quality.</li>
-      <li><strong>Forest cover is not all nature</strong>: it ignores grassland, wetlands, mountains and desert landscapes, and includes plantations.</li>
-      <li><strong>Taiwan has no World Bank data</strong>, and a few microstates miss some metrics. They fall back to the old estimates.</li>
-      <li><strong>The 0&ndash;10 conversions use anchor points chosen by hand</strong>, which is itself a judgement call.</li>
-      <li>Labels of the hand-made metrics, such as "Happiness" or "Ease of Doing Business", do not match any official index.</li>
+      <li><strong>Capital-city climate is not country-wide climate.</strong> Open-Meteo ERA5 values are measured at each country's capital (e.g. Washington, D.C., Canberra, Ottawa, Beijing), which cannot represent diverse climates in large countries.</li>
+      <li><strong>Homicide rate ignores war, terrorism and petty crime</strong>, and can be years old (Ukraine's latest World Bank homicide rate is from 2021). Countries with major active advisories carry a red warning banner, but always check live advisories.</li>
+      <li><strong>Every indicator is a proxy with limits:</strong> PM2.5 is a modelled national average; internet measures access rather than speed; GDP per capita is distorted in corporate-profit hubs (Ireland, Luxembourg); economy-wide price levels miss expat rents in cities like Singapore; ICP housing/dining indices reflect USD prices rather than local affordability; ILO weekly hours include part-time workers (lowering Japan and Netherlands); World Bank education spending (% GDP) measures public budgets rather than private daycare or university tuition; CIA coastline counts sea access rather than warm swimming beaches; internal freshwater omits transboundary rivers like the Nile and Rhine; V-Dem measures institutional civil liberties rather than everyday cultural warmth; EF EPI relies on self-selected online test-takers.</li>
+      <li><strong>Template profiles still use generic regional text</strong> for 73 countries and identical fallback scores on the 6 subjective metrics (visa ease, pace of life, foreigner friendliness, walkability/transit, PhD stipend, academic satisfaction).</li>
+      <li><strong>Visa rules change often.</strong> Curated visa notes were checked in 2026, but thresholds and programs change frequently.</li>
+      <li><strong>University scores describe the host country, not the university.</strong> ARWU ranks are approximate (~2023) and Hong Kong universities only score on rank.</li>
+      <li><strong>The 0&ndash;10 conversions use fixed anchor points chosen by hand</strong>, and the quiz presets are convenient starting points rather than validated recommendations.</li>
     </ul>
 
     <h2 id="changelog">7. Changelog</h2>
     <ul>
+      <li><strong>2026-12:</strong> expanded public datasets from 7 to 26 of 32 metrics (adding Open-Meteo ERA5 climate, CIA Factbook coastline/elevation, World Bank WGI/ICP/LPI/HCI/freshwater/education, World Happiness Report 2026, V-Dem civil liberties, UNU-WIDER tax revenue, ILOSTAT work hours, EF EPI 2026, and official ROC Taiwan / IMF figures); expanded curated countries from 20 to 47; fixed misassigned regional templates; added travel/conflict advisory banners; fixed undefined CSS variables, Family preset air-quality toggle, quiz seasonal-variety target, keyboard-accessible advanced toggles, and mobile map sizing.</li>
       <li><strong>2026-09:</strong> audit fixes: universities with no data for your chosen factors show "n/a" instead of 100%; the CSV now labels visa, English and bureaucracy columns as ease; keyboard and screen-reader improvements; the quiz no longer assumes a home country.</li>
       <li><strong>2026-09:</strong> 7 metrics now use World Bank data (safety, air quality, internet access, income level, life expectancy, price level, forest cover) with per-value source and year.</li>
       <li><strong>2026-09:</strong> removed generated research groups and invented universities, removed fabricated country facts and city statistics, fixed inverted bureaucracy scoring, labelled template countries.</li>
@@ -141,27 +132,27 @@
       return `<tr><td>${escapeHTML(m.label)}</td><td>${escapeHTML(m.type)}</td><td>${escapeHTML(note)}</td></tr>`;
     }).join("");
 
-    // ---- World Bank table, built from worldbank.json ----
-    Promise.all([loadJSON("data/worldbank.json"), loadJSON("data/countries.json")]).then(([wb, site]) => {
-      const meta = wb.meta;
+    // ---- Public indicators table, built from indicators.json ----
+    Promise.all([loadJSON("data/indicators.json"), loadJSON("data/countries.json")]).then(([ind, site]) => {
+      const meta = ind.meta;
       const total = site.countries.length;
       const counts = {};
-      for (const c of Object.values(wb.countries)) {
+      for (const c of Object.values(ind.countries)) {
         for (const key of Object.keys(c.metrics || {})) counts[key] = (counts[key] || 0) + 1;
       }
-      document.getElementById("wb-body").innerHTML = Object.entries(meta.metrics).map(([key, m]) => {
-        const codes = (m.indicators || []).map(code =>
-          `<a href="https://data.worldbank.org/indicator/${encodeURIComponent(code)}">${escapeHTML(code)}</a>`).join(", ");
+      document.getElementById("ind-body").innerHTML = Object.entries(meta.metrics).map(([key, m]) => {
         const label = METRICS[key] ? METRICS[key].label : key;
-        return `<tr><td>${escapeHTML(label)}</td><td>${escapeHTML(m.measure)}</td><td>${codes}</td><td>${escapeHTML(m.transform)}</td><td>${counts[key] || 0} of ${total} countries</td></tr>`;
+        const srcLink = m.sourceUrl
+          ? `<a href="${escapeHTML(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(m.source)}</a>`
+          : escapeHTML(m.source);
+        return `<tr><td>${escapeHTML(label)}</td><td>${srcLink} <span class="muted">(${escapeHTML(m.license)})</span></td><td>${escapeHTML(m.measure)}</td><td>${escapeHTML(m.transform)}</td><td>${counts[key] || 0} of ${total}</td></tr>`;
       }).join("");
-      document.getElementById("wb-notes").innerHTML = [
-        `Data retrieved ${escapeHTML(meta.retrieved)}; each country uses its most recent available year.`,
-        `Values older than ${escapeHTML(meta.minYear)} are dropped.`,
-        "If a country has no usable World Bank value for a metric, the old estimate is used instead.",
+      document.getElementById("ind-notes").innerHTML = [
+        `Compiled ${escapeHTML(meta.retrieved)}; each country uses its most recent available value (${escapeHTML(meta.minYear)}+).`,
+        "If a country has no usable dataset value for a metric, the hand-made or template fallback estimate is used instead.",
       ].map(t => `<li>${t}</li>`).join("");
     }).catch(() => {
-      document.getElementById("wb-body").innerHTML = '<tr><td colspan="5" class="muted">Could not load worldbank.json.</td></tr>';
+      document.getElementById("ind-body").innerHTML = '<tr><td colspan="5" class="muted">Could not load indicators.json.</td></tr>';
     });
   </script>
 </body>

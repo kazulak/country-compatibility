@@ -1,9 +1,18 @@
-"""Integrity checks for the static JSON data. Run: python -m unittest discover tests"""
+"""Integrity, consistency, and transform checks for Country Compass.
+Run: python -m unittest discover tests
+"""
 import json
 import pathlib
+import re
+import sys
 import unittest
 
-DATA = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+DATA = DOCS / "data"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import fetch_indicators  # noqa: E402
 
 METRIC_KEYS = {
     "warm_weather", "seasonal_variety", "nature_mountains", "nature_lakes_rivers", "nature_sea_beaches",
@@ -32,28 +41,52 @@ class CountriesTest(unittest.TestCase):
         for key, value in metrics.items():
             self.assertTrue(0 <= value <= 10, f"{owner}.{key}={value}")
 
-    def test_unique_ids(self):
+    def test_unique_ids_iso3_and_map_ids(self):
         ids = [c["id"] for c in self.countries]
+        iso3s = [c["iso3"] for c in self.countries]
+        map_ids = [c["mapId"] for c in self.countries]
         self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(iso3s), len(set(iso3s)))
+        self.assertEqual(len(map_ids), len(set(map_ids)))
+        for c in self.countries:
+            self.assertRegex(c["iso3"], r"^[A-Z]{3}$", c["id"])
+            self.assertTrue(c["mapId"], c["id"])
 
     def test_curated_countries_are_complete(self):
         curated = [c for c in self.countries if c["quality"] == "curated"]
-        self.assertEqual(len(curated), 20)
+        self.assertGreaterEqual(len(curated), 20)
         for c in curated:
+            self.assertNotIn("template", c, f"curated country {c['id']} must not have template")
             for field in ("summary", "overview", "visaInfo", "pros", "cons"):
                 self.assertTrue(c[field], f"{c['id']}.{field}")
             self.assert_metrics(c["id"], c["metrics"])
+            if "personas" in c:
+                for pkey, pval in c["personas"].items():
+                    for field in ("summary", "overview", "pros", "cons"):
+                        self.assertTrue(pval.get(field), f"{c['id']}.personas.{pkey}.{field}")
 
     def test_template_countries_carry_no_own_scores_or_text(self):
+        used_templates = set()
         for c in self.countries:
             if c["quality"] == "template":
                 self.assertIn(c["template"], self.templates, c["id"])
+                used_templates.add(c["template"])
                 for field in ("metrics", "summary", "overview", "pros", "cons", "visaInfo"):
                     self.assertNotIn(field, c, f"template country {c['id']} must not override {field}")
+        self.assertEqual(used_templates, set(self.templates), "all templates should be used")
 
     def test_templates_have_full_metrics(self):
         for key, t in self.templates.items():
+            self.assertTrue(t.get("label"), key)
             self.assert_metrics(key, t["metrics"])
+
+    def test_advisories_are_well_formed(self):
+        for c in self.countries:
+            if "advisory" in c:
+                adv = c["advisory"]
+                for field in ("level", "note", "source", "url"):
+                    self.assertTrue(adv.get(field), f"{c['id']}.advisory.{field}")
+                self.assertTrue(adv["url"].startswith("https://"), f"{c['id']}.advisory.url")
 
     def test_no_placeholder_facts(self):
         for c in self.countries:
@@ -98,18 +131,19 @@ class UniversitiesTest(unittest.TestCase):
                 self.assertTrue(lo <= u["arwuRank"] <= hi, u["id"])
 
 
-class WorldBankTest(unittest.TestCase):
+class IndicatorsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc = load("worldbank.json")
+        cls.doc = load("indicators.json")
         cls.meta = cls.doc["meta"]
         cls.country_ids = {c["id"] for c in load("countries.json")["countries"]}
 
     def test_every_scored_metric_is_a_site_metric_and_documented(self):
+        self.assertGreaterEqual(len(self.meta["metrics"]), 20)
         for key, m in self.meta["metrics"].items():
             self.assertIn(key, METRIC_KEYS)
-            for field in ("indicators", "measure", "unit", "transform"):
-                self.assertTrue(m[field], f"{key}.{field}")
+            for field in ("source", "shortSource", "sourceUrl", "license", "measure", "unit", "transform"):
+                self.assertTrue(m.get(field), f"{key}.{field}")
 
     def test_values_are_recent_and_in_range(self):
         min_year = self.meta["minYear"]
@@ -117,21 +151,62 @@ class WorldBankTest(unittest.TestCase):
             self.assertIn(cid, self.country_ids)
             for key, v in entry["metrics"].items():
                 self.assertIn(key, self.meta["metrics"], f"{cid}.{key}")
-                self.assertTrue(0 <= v["score"] <= 10, f"{cid}.{key}")
+                self.assertTrue(0 <= v["score"] <= 10, f"{cid}.{key}={v['score']}")
                 self.assertGreaterEqual(v["year"], min_year, f"{cid}.{key}")
-                self.assertIsInstance(v["raw"], (int, float))
+                if v["raw"] is None:
+                    self.assertTrue(v.get("note"), f"{cid}.{key} has null raw without note")
+                else:
+                    self.assertIsInstance(v["raw"], (int, float), f"{cid}.{key}")
             for key, f in entry["facts"].items():
                 self.assertIn(key, self.meta["facts"])
                 self.assertGreaterEqual(f["year"], min_year)
+                self.assertIsInstance(f["value"], (int, float))
 
     def test_coverage_is_high(self):
         values = sum(len(e["metrics"]) for e in self.doc["countries"].values())
         possible = len(self.country_ids) * len(self.meta["metrics"])
-        self.assertGreater(values / possible, 0.9)
+        self.assertGreater(values / possible, 0.90)
+        self.assertGreaterEqual(len(self.doc["countries"]["taiwan"]["metrics"]), 18)
 
-    def test_source_is_attributed(self):
-        self.assertEqual(self.meta["license"], "CC BY 4.0")
-        self.assertTrue(self.meta["retrieved"])
+    def test_metadata_has_retrieved_date(self):
+        self.assertTrue(self.meta.get("retrieved"))
+
+
+class SiteConsistencyTest(unittest.TestCase):
+    def test_css_custom_properties_are_all_defined(self):
+        css = (DOCS / "style.css").read_text(encoding="utf-8") + "\n" + (DOCS / "pages.css").read_text(encoding="utf-8")
+        defined = set(re.findall(r"(--[\w-]+)\s*:", css))
+        used = set(re.findall(r"var\((--[\w-]+)", css))
+        for js_file in (DOCS / "js").glob("*.js"):
+            used.update(re.findall(r"var\((--[\w-]+)", js_file.read_text(encoding="utf-8")))
+        self.assertEqual(used - defined, set(), f"Undefined CSS vars: {used - defined}")
+
+    def test_metrics_sync_between_js_html_and_tests(self):
+        metrics_js = (DOCS / "js" / "metrics.js").read_text(encoding="utf-8")
+        index_html = (DOCS / "index.html").read_text(encoding="utf-8")
+        js_keys = set(re.findall(r"^\s{2}(\w+): \{ label:", metrics_js, re.M))
+        js_pref_keys = set(re.findall(r'^\s{2}(\w+): \{ label:.*type: "preference"', metrics_js, re.M))
+        html_imp_keys = set(re.findall(r'name="imp-(\w+)"', index_html))
+        html_slider_keys = set(re.findall(r'id="pref-(\w+)"', index_html))
+        self.assertEqual(js_keys, METRIC_KEYS)
+        self.assertEqual(html_imp_keys, METRIC_KEYS)
+        self.assertEqual(html_slider_keys, js_pref_keys)
+
+    def test_fetch_transforms_handle_edge_cases(self):
+        self.assertEqual(fetch_indicators.clamp10(-5), 0.0)
+        self.assertEqual(fetch_indicators.clamp10(12.34), 10.0)
+        self.assertEqual(fetch_indicators.linear(0, 100)(50), 5.0)
+        self.assertEqual(fetch_indicators.linear(50, 5)(5), 10.0)
+        log_fn = fetch_indicators.safe_log_scale(0.2, 1.2)
+        self.assertEqual(log_fn(0), 0.0)
+        self.assertEqual(log_fn(-1), 0.0)
+        self.assertEqual(log_fn(0.2), 0.0)
+        self.assertEqual(log_fn(1.2), 10.0)
+        self.assertEqual(
+            fetch_indicators.latest_common_ratio({2024: 10.0, 2022: 8.0}, {2022: 16.0, 2021: 15.0}),
+            (0.5, 2022),
+        )
+        self.assertIsNone(fetch_indicators.latest_common_ratio({2024: 10.0}, {2024: 0.0}))
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "description": "Hand-made, subjective 0-10 scores for a fun side project. Not measured data.",
-    "curated": "Scores and text written by hand for this project (approx. 2025). Visa details may be outdated.",
-    "template": "No individual research. Scores and text are copied from a generic regional template and are identical for every country using that template.",
-    "facts": "Capital, currency and languages are real reference facts (checked 2026); city lists are a few major cities.",
+    "description": "Country profiles and fallback subjective 0-10 scores. Real data for 26 of 32 metrics is overlaid at load time from data/indicators.json.",
+    "curated": "47 countries have individually researched profiles, visa notes (verified 2026), pros/cons, and calibrated subjective estimates.",
+    "template": "73 countries use a regional template for text and the 6 subjective metrics (plus any open-data gaps).",
+    "facts": "Capital, currency and languages are reference facts verified in 2026; city lists are major cities.",
     "mapId": "world-atlas 50m feature id (ISO 3166-1 numeric), or the feature name where the map has no id (Kosovo).",
-    "iso3": "ISO 3166-1 alpha-3 code, used to look up World Bank data (Taiwan is not covered by the World Bank)."
+    "iso3": "ISO 3166-1 alpha-3 code, used to match international datasets in data/indicators.json."
   },
   "templates": {
     "temperate_europe": {
@@ -423,6 +423,318 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 6
       }
+    },
+    "sub_saharan_africa": {
+      "label": "Sub-Saharan Africa",
+      "summary": "A rapidly growing, culturally vibrant African nation with dramatic wildlife and landscapes, low everyday costs, and developing infrastructure.",
+      "overview": "Home to dynamic young populations, emerging tech and commercial hubs, and extraordinary natural ecosystems. Living costs for local goods are low, though imported items, private healthcare, and secure expat housing can be expensive. Infrastructure, electricity reliability, and security vary dramatically by country and region — always check current travel advisories.",
+      "visaInfo": "Most countries offer e-visas or visas on arrival for short visits; long-term residency usually requires local employer sponsorship, NGO/diplomatic status, or business investment. Rules and processing times vary widely.",
+      "pros": [
+        "Extraordinary wildlife, national parks, and diverse landscapes.",
+        "Warm community spirit and rich musical, culinary, and cultural heritage.",
+        "Low cost of local produce, services, and domestic labor.",
+        "Fast-growing mobile-money ecosystems and emerging regional hubs."
+      ],
+      "cons": [
+        "Uneven road, power, and public transit infrastructure outside major corridors.",
+        "Security risks and regional instability vary sharply (check advisories).",
+        "Public healthcare is limited; expats rely on private clinics or evacuation insurance.",
+        "Imported goods and secure expat-standard housing can be surprisingly costly."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 3,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 5,
+        "cost_of_living": 3,
+        "housing_affordability": 6,
+        "tax_burden": 4,
+        "visa_difficulty": 6,
+        "pace_of_life": 4,
+        "social_tolerance": 3,
+        "safety": 4,
+        "healthcare_quality": 4,
+        "english_barrier": 5,
+        "walkability_transit": 3,
+        "internet_speed": 4,
+        "work_culture": 5,
+        "humidity_level": 6,
+        "air_quality": 5,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 8,
+        "road_quality": 3,
+        "local_job_market": 3,
+        "phd_stipend_ppp": 2,
+        "academic_satisfaction": 4,
+        "happiness_index": 5,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 4
+      }
+    },
+    "mena_non_gulf": {
+      "label": "Middle East & North Africa (Non-Gulf)",
+      "summary": "A historically rich Mediterranean and arid-belt nation combining ancient heritage, sunny weather, and affordable daily living with economic and political trade-offs.",
+      "overview": "Unlike the tax-free Gulf states, non-Gulf MENA countries have progressive income taxes, lower local wages, and more modest public infrastructure. Expats are drawn by rich history, hospitable culture, and affordable local food, but must navigate bureaucracy, currency volatility in several countries, and regional geopolitical risks — check official travel advisories carefully (several states face active conflict or unrest).",
+      "visaInfo": "Short-term tourism visas or visa-free entries are common in stable destinations, while long-term residency generally requires local employment, family ties, property ownership, or proof of independent income. Dedicated digital nomad visas are rare.",
+      "pros": [
+        "Extraordinary archaeological sites, historic cities, and cultural depth.",
+        "Abundant sunshine and warm Mediterranean or desert climates.",
+        "Very affordable local food and everyday living costs.",
+        "Deeply hospitable social and family traditions."
+      ],
+      "cons": [
+        "Regional geopolitical instability and severe travel advisories in several countries.",
+        "Heavy bureaucracy, currency/inflation pressures, and limited local job markets.",
+        "Conservative social norms and legal restrictions compared to Western Europe.",
+        "Traffic congestion, air pollution in megacities, and intense summer heat."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 4,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 3,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 2,
+        "cost_of_living": 3,
+        "housing_affordability": 6,
+        "tax_burden": 5,
+        "visa_difficulty": 6,
+        "pace_of_life": 5,
+        "social_tolerance": 3,
+        "safety": 5,
+        "healthcare_quality": 5,
+        "english_barrier": 6,
+        "walkability_transit": 4,
+        "internet_speed": 6,
+        "work_culture": 5,
+        "humidity_level": 4,
+        "air_quality": 4,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 8,
+        "road_quality": 5,
+        "local_job_market": 4,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 5,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 4
+      }
+    },
+    "caucasus_central_asia": {
+      "label": "Caucasus & Central Asia",
+      "summary": "A Silk Road crossroads of dramatic mountains, historic cities, warm hospitality, and affordable living with distinct post-Soviet administrative legacies.",
+      "overview": "Stretching from the South Caucasus to Central Asia, these nations offer rich culinary traditions, four distinct seasons, low taxes, and rapidly modernizing capitals. Russian or local languages remain important for daily life, and political openness and visa access vary sharply across the region (ranging from very open Caucasus hubs to tightly controlled Turkmenistan).",
+      "visaInfo": "Varies sharply by country: Armenia and Uzbekistan offer visa-free or e-visa entry for many nationalities, whereas Azerbaijan requires e-visas/land-border checks and Turkmenistan requires a pre-approved Letter of Invitation for nearly all visitors.",
+      "pros": [
+        "Low cost of living and affordable dining and rent outside peak districts.",
+        "Dramatic mountain ranges, Silk Road architecture, and strong culinary traditions.",
+        "Warm local hospitality and generally low street crime.",
+        "Relatively low flat or simplified personal and small-business tax rates."
+      ],
+      "cons": [
+        "High language barrier (local languages or Russian are widely needed).",
+        "Cold winters and very hot, dry summers in continental interiors.",
+        "Varying political freedoms, regional border tensions, and administrative friction.",
+        "Public healthcare and secondary-city infrastructure trail Western Europe."
+      ],
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 8,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 2,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 3,
+        "housing_affordability": 7,
+        "tax_burden": 3,
+        "visa_difficulty": 6,
+        "pace_of_life": 5,
+        "social_tolerance": 4,
+        "safety": 7,
+        "healthcare_quality": 5,
+        "english_barrier": 7,
+        "walkability_transit": 6,
+        "internet_speed": 6,
+        "work_culture": 5,
+        "humidity_level": 4,
+        "air_quality": 5,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 6,
+        "foreigner_friendliness": 8,
+        "road_quality": 5,
+        "local_job_market": 4,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 5,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
+    },
+    "south_asia_developing": {
+      "label": "South Asia",
+      "summary": "A densely populated, culturally rich South Asian nation with ultra-low everyday costs, vibrant cuisine, and significant infrastructure and air-quality challenges.",
+      "overview": "Characterized by energetic megacities, deep historical heritage, and some of the lowest local living costs in the world. However, severe urban air pollution, monsoon flooding, dense traffic, heavy bureaucracy, and political or security volatility in specific regions make everyday life challenging for foreign residents.",
+      "visaInfo": "No digital nomad visas. Most foreigners enter on e-visas for tourism or business; long-term residency requires employer sponsorship, diplomatic/NGO posting, or family/heritage ties.",
+      "pros": [
+        "Extremely low cost of living for local food, services, and transport.",
+        "Rich culinary heritage, hospitality, and ancient cultural traditions.",
+        "English is widely understood in business, universities, and urban centers.",
+        "Dramatic geography ranging from Himalayan peaks to river deltas."
+      ],
+      "cons": [
+        "Some of the worst urban air pollution (PM2.5) and traffic congestion globally.",
+        "Intense pre-monsoon heatwaves and monsoon flooding.",
+        "Political volatility and localized security advisories in specific provinces/borders.",
+        "Complex bureaucracy and limited public healthcare quality."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 4,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 4,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 1,
+        "housing_affordability": 7,
+        "tax_burden": 4,
+        "visa_difficulty": 7,
+        "pace_of_life": 7,
+        "social_tolerance": 3,
+        "safety": 4,
+        "healthcare_quality": 4,
+        "english_barrier": 4,
+        "walkability_transit": 3,
+        "internet_speed": 5,
+        "work_culture": 6,
+        "humidity_level": 8,
+        "air_quality": 1,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 9,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 8,
+        "road_quality": 4,
+        "local_job_market": 3,
+        "phd_stipend_ppp": 2,
+        "academic_satisfaction": 4,
+        "happiness_index": 4,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 4
+      }
+    },
+    "melanesia_developing": {
+      "label": "Melanesia (Developing Pacific)",
+      "summary": "A rugged, extraordinarily biodiverse Pacific nation with vast rainforests and cultural diversity, paired with limited infrastructure and major security challenges.",
+      "overview": "Offers unmatched linguistic diversity, lush tropical highlands, and pristine coral reefs. Unlike resort-oriented Pacific islands, everyday expat life is largely centered around resource, aid, or diplomatic compounds due to high violent crime, limited road networks connecting regions, high costs for imported goods, and basic healthcare.",
+      "visaInfo": "Requires employer sponsorship (work permit and entry permit) for residency; tourist e-visas are available for short visits, with no digital nomad or passive-income pathways.",
+      "pros": [
+        "Extraordinary biodiversity, untouched rainforests, and world-class diving.",
+        "Unrivaled cultural and linguistic diversity (800+ indigenous languages).",
+        "English and Tok Pisin are widely used across urban and commercial life.",
+        "High expat hardship packages in mining, energy, and development sectors."
+      ],
+      "cons": [
+        "High violent crime rates and tribal unrest in parts of the Highlands (Level 3 advisory).",
+        "Severely limited inter-city roads (domestic flights are often required).",
+        "Expensive secure housing and imported groceries despite developing status.",
+        "Basic local healthcare; serious medical issues require evacuation to Australia."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 9,
+        "cost_of_living": 6,
+        "housing_affordability": 3,
+        "tax_burden": 5,
+        "visa_difficulty": 7,
+        "pace_of_life": 3,
+        "social_tolerance": 3,
+        "safety": 2,
+        "healthcare_quality": 3,
+        "english_barrier": 3,
+        "walkability_transit": 2,
+        "internet_speed": 2,
+        "work_culture": 5,
+        "humidity_level": 9,
+        "air_quality": 8,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 6,
+        "road_quality": 2,
+        "local_job_market": 3,
+        "phd_stipend_ppp": 2,
+        "academic_satisfaction": 3,
+        "happiness_index": 5,
+        "ease_of_doing_business": 3,
+        "childcare_quality": 3
+      }
+    },
+    "pacific_islands": {
+      "label": "Pacific Islands",
+      "summary": "A remote tropical island nation in Oceania known for coral reefs, relaxed island pace, and tight-knit communities.",
+      "overview": "Offers warm maritime climates, ocean recreation, and friendly communities, balanced by high shipping/import costs, limited specialized healthcare, and exposure to tropical cyclones.",
+      "visaInfo": "Long-term stays typically require employer sponsorship, investor permits, or retirement/residency permits where available; check official immigration portals.",
+      "pros": [
+        "Warm tropical coastlines and reef access.",
+        "Laid-back pace of life and welcoming communities.",
+        "English is widely used in government and tourism.",
+        "Low air pollution and abundant natural scenery."
+      ],
+      "cons": [
+        "Geographic isolation and expensive international flights.",
+        "High cost of imported goods and limited specialized healthcare.",
+        "Cyclone and climate vulnerability.",
+        "Small local job markets outside tourism and public sector."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 4,
+        "nature_sea_beaches": 10,
+        "nature_forests_greenery": 8,
+        "cost_of_living": 5,
+        "housing_affordability": 6,
+        "tax_burden": 4,
+        "visa_difficulty": 5,
+        "pace_of_life": 2,
+        "social_tolerance": 6,
+        "safety": 6,
+        "healthcare_quality": 4,
+        "english_barrier": 2,
+        "walkability_transit": 3,
+        "internet_speed": 5,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 9,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 6,
+        "foreigner_friendliness": 9,
+        "road_quality": 4,
+        "local_job_market": 3,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 7,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 4
+      }
     }
   },
   "countries": [
@@ -440,7 +752,6 @@
       "cities": [
         "Lisbon",
         "Porto",
-        "Algarve",
         "Braga",
         "Coimbra",
         "Aveiro",
@@ -449,7 +760,7 @@
       ],
       "summary": "A sun-drenched Southern European nation popular for its relaxed pace of life, friendly locals, safety, and excellent coastline.",
       "overview": "Portugal offers an exceptionally high quality of life, featuring mild winters, hot summers, and a welcoming society. The cost of living remains moderate compared to Northern Europe, although housing in major cities has become expensive in recent years.",
-      "visaInfo": "Portugal offers D8 Digital Nomad and D7 passive income visas, with an active path to citizenship after 5 years.",
+      "visaInfo": "Portugal offers the D8 Digital Nomad Visa (~€3,680+/mo income), D7 Passive Income Visa, and non-real-estate Golden Visa funds (€500k). Permanent residency is available after 5 years, but under Lei Orgânica n.º 1/2026 (May 2026), citizenship now requires 10 years of legal residence (7 years for EU/EEA and CPLP nationals). The old NHR tax regime ended in 2024 and was replaced by the narrower IFICI regime.",
       "pros": [
         "Incredibly high safety ranking and low crime rate.",
         "Beautiful coastlines with world-class surfing.",
@@ -574,7 +885,7 @@
       ],
       "summary": "A vibrant cultural powerhouse offering a balanced lifestyle, high-quality public healthcare, diverse landscapes, and delicious food.",
       "overview": "Spain prioritizes work-life balance and social connections. From the green hills of Basque Country to the sunny shores of Andalusia, it offers a highly diverse climate and geography. Spain's infrastructure is top-notch, though regional differences are pronounced.",
-      "visaInfo": "Spain offers a Digital Nomad Visa (requires ~2,640 EUR/mo income and Beckham Law tax incentives) and a Non-Lucrative Visa for retirees.",
+      "visaInfo": "Spain offers a Digital Nomad Visa (requires €2,849/mo in 2026, tied to 200% of the national minimum wage, with Beckham Law tax regime eligibility for qualifying employees) and a Non-Lucrative Visa for retirees/passive-income holders. Spain's Golden Visa program ended on April 3, 2025.",
       "pros": [
         "Strong focus on work-life balance and social life.",
         "World-class public and private healthcare.",
@@ -645,7 +956,7 @@
       ],
       "summary": "A highly organized and stable European economic hub with excellent worker rights, pristine forests, and efficient public transport.",
       "overview": "Germany is ideal for professionals seeking structural stability, strong labor protections, and a central location in Europe. The country features distinct seasonal shifts, beautiful forested hills, and vibrant cities. Society runs on rules, order, and respect for personal time.",
-      "visaInfo": "Germany does not have a simple passive income visa, but offers a Freelancer Visa ('Freiberufler'), Job Seeker Visas, and a highly streamlined EU Blue Card route for skilled professionals.",
+      "visaInfo": "Germany has no passive income or short-term digital nomad visa, but offers a Freelancer Visa ('Freiberufler'), a streamlined EU Blue Card, and the points-based Opportunity Card ('Chancenkarte', which replaced the old Job Seeker Visa in June 2024 — allowing up to 12 months to seek work plus up to 20 hours/week of part-time employment).",
       "pros": [
         "Exceptional worker rights, paid leave, and job security.",
         "Extremely reliable train and public transit networks.",
@@ -770,7 +1081,7 @@
       ],
       "summary": "A fascinating blend of ancient traditions and futuristic cities, boasting unparalleled safety, cleanliness, and public transit.",
       "overview": "Japan offers an exceptionally unique lifestyle characterized by deep cultural respect, immaculate streets, and delicious cuisine. While the cities are bustling and high-tech, the countryside offers peaceful mountains, hot springs, and cheap abandoned homes (akiya). Language and work culture barriers remain high.",
-      "visaInfo": "Japan recently introduced a 6-month Digital Nomad Visa (requires ¥10M/yr income, non-renewable). Stays usually require local employment, business investment, or marriage.",
+      "visaInfo": "Japan offers a 6-month, non-renewable Digital Nomad Visa (Designated Activities #53, launched 2024) for nationals of ~50 visa-exempt tax-treaty countries earning at least ¥10M/year with ¥10M+ private health insurance (requires waiting 6 months outside Japan to reapply). Long-term stays require employer sponsorship, a Business Manager or Startup Visa, or marriage; the Highly Skilled Professional (HSP) points track enables permanent residency in 1–3 years.",
       "pros": [
         "Arguably the safest country in the world.",
         "Public transport is legendary for its punctuality and speed.",
@@ -841,7 +1152,7 @@
       ],
       "summary": "A vast, progressive nation offering breathtaking alpine scenery, welcoming communities, and high safety, albeit with high living costs.",
       "overview": "Canada is famous for its friendly people, massive wilderness, and multicultural cities. It is highly appealing for families and professionals seeking an open, safe, and progressive environment. However, severe winters and an ongoing housing crisis in major cities present real challenges.",
-      "visaInfo": "Canada operates the Express Entry system for skilled workers, prioritizing youth, education, and language skills. Tourists can work remotely for up to 6 months.",
+      "visaInfo": "Canada operates the Express Entry system (increasingly favoring high-wage Canadian work experience and targeted STEM/healthcare/trade draws). Visitors may work remotely for foreign employers for up to 6 months without a work permit, though this requires border proof and does not count toward Express Entry Canadian Experience points.",
       "pros": [
         "Incredible natural beauty, pristine lakes, and parks.",
         "Highly multicultural and friendly social fabric.",
@@ -912,7 +1223,7 @@
       ],
       "summary": "An outdoor lover's paradise with sunny weather, famous beaches, high wages, and a laid-back coastal lifestyle.",
       "overview": "Australia offers a high-earning, active lifestyle centered around the ocean and nature. Its cities are consistently ranked among the world's most livable. The distance from the rest of the world and a high cost of living are the main tradeoffs.",
-      "visaInfo": "Australia has a strict visa regime. Options include the Working Holiday Visa (under 30/35s), Employer Nomination, and points-based Skilled Independent Visas.",
+      "visaInfo": "Australia has a strict visa regime. Main routes include the three-stream Skills in Demand (Subclass 482) employer-sponsored visa (which replaced the TSS visa in Dec 2024 with portable PR-qualifying time), Employer Nomination (Subclass 186), points-based Skilled Independent Visas, and Working Holiday Visas (under 30/35).",
       "pros": [
         "Phenomenal weather, beaches, and outdoor lifestyle.",
         "Very high minimum wage and strong local purchasing power.",
@@ -983,7 +1294,7 @@
       ],
       "summary": "A budget-friendly Southeast Asian gem known for its tropical warmth, rich culture, spectacular beaches, and exceptional food.",
       "overview": "Thailand is a premier destination for digital nomads and retirees due to its incredibly low cost of living, friendly culture, and tropical climate. While cities like Bangkok are chaotic and polluted, they offer high-speed internet and modern amenities next to stunning historic sites.",
-      "visaInfo": "Thailand recently launched the Destination Thailand Visa (DTV) for remote workers, allowing 180-day stays (extendable) with a 5-year multi-entry validity.",
+      "visaInfo": "Thailand offers the 5-year multiple-entry Destination Thailand Visa (DTV, launched 2024) for remote workers and 'soft power' participants, allowing 180-day stays extendable once by 180 days (requires 500,000 THB in liquid funds, police clearance, and applying via Thailand e-Visa from your country of citizenship or legal residence). Also offers the 10-year Long-Term Resident (LTR) Visa for wealthy/high-earning professionals and Non-O retirement visas (age 50+).",
       "pros": [
         "Very low cost of living; luxury is highly affordable.",
         "Superb and cheap local street food.",
@@ -1125,7 +1436,7 @@
       ],
       "summary": "The world's happiest country, offering thick pine forests, thousands of lakes, high social trust, and top-tier public services.",
       "overview": "Finland is the ultimate destination for those who value solitude, clean air, and pristine nature. It has high taxes but provides an unmatched social safety net, excellent education, and functional cities. The winters are dark and freezing, but the culture of sauna and summer cottages ('mökki') compensates.",
-      "visaInfo": "Finland offers residency for specialists, entrepreneurs, and students. Paths are highly structured, and permanent residency is accessible after 4 years.",
+      "visaInfo": "Finland offers structured residence permits for specialists, entrepreneurs, and students. Under Aliens Act reforms effective January 2026, standard permanent residency requires 6 years of continuous residence, 2 years of work history, and B1 Finnish or Swedish; an accelerated 4-year path is available for high earners (>€40,000/yr), recognized postgraduate degree holders with 2 years of Finnish work history, or C1 language speakers.",
       "pros": [
         "Exceptional level of safety, low corruption, and social trust.",
         "Unlimited access to nature through jokamiehenoikeus.",
@@ -1267,7 +1578,7 @@
       ],
       "summary": "A vast, highly diverse nation offering high professional wages, varied climates, and a car-centric consumer culture.",
       "overview": "The United States is characterized by its economic dynamism, cultural influence, and geographical scale. From the deserts of Arizona to the forests of Oregon and cities of New York, lifestyles vary wildly. It offers the world's highest earning potential for skilled professionals, balanced by expensive healthcare.",
-      "visaInfo": "Very competitive and difficult visa system. Paths include H-1B, L-1, O-1, or investment (EB-5). No digital nomad visa.",
+      "visaInfo": "Very competitive and difficult visa system with no digital nomad visa. Main routes include the wage-weighted H-1B lottery (favoring higher salary tiers), L-1 transfers, O-1 extraordinary ability, and EB-5 investment ($800k TEA / $1.05M standard, authorized through Sept 2027; a separate $1M+ 'Gold Card' track remains subject to litigation and bottlenecks).",
       "pros": [
         "Unmatched variety of climates, landscapes, and cities.",
         "Very high salaries and strong entrepreneurial spirit.",
@@ -1338,7 +1649,7 @@
       ],
       "summary": "A historic island nation with high cultural output, a temperate climate, and dynamic cities, though dealing with rising living costs.",
       "overview": "The UK offers a rich historical backdrop, global cities like London, and beautiful countryside. It features a temperate maritime climate with frequent rain. While English makes communication instant, the country faces high costs, aging infrastructure, and housing shortages.",
-      "visaInfo": "Visa routes include the Skilled Worker Visa (requires sponsorship), Global Talent Visa, and Student Visas. No digital nomad visa.",
+      "visaInfo": "Visa routes include the Skilled Worker Visa (requires licensed employer sponsorship, degree-level RQF 6 role, and generally £41,700+/yr salary after 2025–2026 reforms), Global Talent Visa, and Student Visas. No digital nomad visa.",
       "pros": [
         "Rich history, world-class cultural institutions.",
         "No language barrier for English speakers; transport hub.",
@@ -1409,7 +1720,7 @@
       ],
       "summary": "A flat, bicycle-first country offering excellent work-life balance, high English proficiency, and structured urban planning.",
       "overview": "The Netherlands is famous for its flat landscape, canals, and cycling culture. It is an extremely bike-friendly, progressive society with a strong emphasis on family time. The main challenges are persistent rain, lack of terrain variety, and a severe housing shortage.",
-      "visaInfo": "Offers a 'Highly Skilled Migrant' visa, a unique Self-Employed/Freelance path under the Dutch-American Friendship Treaty (DAFT) for US citizens, and a 30% tax ruling for expat recruits.",
+      "visaInfo": "Offers a 'Highly Skilled Migrant' (Kennismigrant) visa via recognized sponsors, a Self-Employed path for US citizens under the Dutch-American Friendship Treaty (DAFT, €4,500 business deposit), and an expat tax ruling (currently 30%, dropping to 27% in January 2027, capped at €262,000 in 2026, with partial non-resident status abolished for new applicants since 2025).",
       "pros": [
         "World-class cycling infrastructure; cars are entirely optional.",
         "Excellent work-life balance.",
@@ -1480,7 +1791,7 @@
       ],
       "summary": "An ultra-modern, hyper-efficient tropical city-state offering unmatched safety, business opportunities, and high living costs.",
       "overview": "Singapore is a global financial hub situated in Southeast Asia. It is incredibly clean, safe, and efficient, but features a fast-paced corporate culture and year-round hot, humid weather. The cost of living is among the highest in the world, particularly for housing and cars.",
-      "visaInfo": "Visas include the Employment Pass (EP), Tech.Pass, and ONE Pass for top global talent. No digital nomad visa.",
+      "visaInfo": "No digital nomad visa. Skilled foreign employees need an Employment Pass (EP), requiring both an age-tiered minimum salary (S$5,600+ general / S$6,200+ financial services, rising to S$6,000 / S$6,600 in Jan 2027) and a passing score on the points-based COMPASS framework. Top earners (S$30,000+/month) can apply for the 5-year ONE Pass, which is absorbing Tech.Pass into a dedicated AI and Tech track from Jan 2027.",
       "pros": [
         "Near-zero crime rate; safety is practically absolute.",
         "Efficient public transit, clean streets, and high-tech infrastructure.",
@@ -1537,7 +1848,7 @@
       "facts": {
         "capital": "Wellington",
         "currency": "New Zealand Dollar (NZD)",
-        "languages": "English, Māori"
+        "languages": "English, Māori, New Zealand Sign Language"
       },
       "cities": [
         "Auckland",
@@ -1551,7 +1862,7 @@
       ],
       "summary": "A spectacular, remote island nation offering majestic fjords, alpine hikes, low population density, and high safety.",
       "overview": "New Zealand is a dream destination for lovers of the outdoors. It boasts epic landscapes, from volcanic pools to glaciers. The pace of life is relaxed and the society is welcoming. However, it is remote, and consumer goods are expensive.",
-      "visaInfo": "New Zealand uses a points-based Skilled Migrant Category. It also offers a Working Holiday Visa and specific Green List pathways for in-demand roles.",
+      "visaInfo": "New Zealand uses a points-based Skilled Migrant Category alongside Green List fast-track pathways, Working Holiday Visas, and an overhauled Active Investor Plus visa (NZ$5M Growth / NZ$10M Balanced). Visitor Visas and NZeTAs now explicitly allow remote work for overseas employers or clients (up to 3–9 months; no local work).",
       "pros": [
         "Unrivaled natural beauty (mountains, beaches, forests close together).",
         "Laid-back, community-oriented, and friendly culture.",
@@ -1622,7 +1933,7 @@
       ],
       "summary": "A culturally rich, warm, and highly affordable North American country popular for its beaches, food, and ease of residency.",
       "overview": "Mexico is a top expat destination owing to its proximity to the US/Canada, low cost of living, and warm climate. It offers historic colonial towns, bustling metropolises, and beautiful coastlines. Safety varies dramatically by region, and bureaucracy can be tedious.",
-      "visaInfo": "Mexico offers a highly accessible Temporary Resident Visa (requires moderate monthly income/savings) and a Permanent Resident Visa.",
+      "visaInfo": "Mexico offers Temporary and Permanent Resident Visas via economic solvency, though UMA-indexed thresholds have climbed significantly (roughly $4,300–$4,500 USD/mo in net income or ~$73,000–$75,000 USD in 12-month average savings in 2026, varying by consulate).",
       "pros": [
         "Very low cost of living.",
         "World-famous cuisine and deeply welcoming culture.",
@@ -1764,7 +2075,7 @@
       ],
       "summary": "A culturally rich European hub with excellent public services, culinary traditions, and diverse landscapes, balanced by high taxes.",
       "overview": "France offers an exceptional quality of life, emphasizing gastronomy, culture, and leisure. From the Alps to the French Riviera, it features diverse geography and climate. Public services, transit, and healthcare are top-tier, but the administrative processes are complex and tax rates are high.",
-      "visaInfo": "France offers a Talent Passport for tech/specialists, a Long-Stay Visitor Visa (for passive income, no local work), and an Entrepreneur/Liberal Profession visa.",
+      "visaInfo": "France offers the 'Talent' multi-year residence permit (formerly Talent Passport, including consolidated Qualified Employee and EU Blue Card tracks plus a medical professionals stream), a Long-Stay Visitor Visa (passive income, no local work), and an Entrepreneur/Liberal Profession visa.",
       "pros": [
         "Superb culture, arts, architecture, and culinary standards.",
         "Excellent high-speed rail.",
@@ -1835,7 +2146,7 @@
       ],
       "summary": "A rapidly growing, energetic Southeast Asian country offering a low cost of living, delicious food, and high expat popularity.",
       "overview": "Vietnam is a dynamic, fast-moving country with a rich culture and stunning landscapes. The low cost of living allows for an affordable lifestyle. Traffic can be chaotic and long-term visa options are somewhat limited.",
-      "visaInfo": "Long-term stays are relatively difficult. There is no digital nomad visa. Most expats stay on 3-month tourist visas, business visas, or local employment.",
+      "visaInfo": "No digital nomad visa; long-term residency requires employer sponsorship (Work Permit + Temporary Residence Card), business investment, or family ties. Since August 2023, citizens of all countries and territories can apply online for 90-day single-entry ($25) or multiple-entry ($50) e-visas, though tourist e-visas generally cannot be extended from inside Vietnam without exiting and re-entering.",
       "pros": [
         "Extremely low cost of living.",
         "Delicious, fresh, and cheap street food.",
@@ -1906,7 +2217,7 @@
       ],
       "summary": "An outdoor enthusiast's dream featuring breathtaking fjords, high wages, extreme safety, and a robust social welfare state.",
       "overview": "Norway offers some of the most dramatic landscapes on Earth, famous for its deep fjords and mountainous coastlines. It boasts a highly egalitarian society, high safety, and progressive values. The cost of living is extremely high, and the winters are long, dark, and cold.",
-      "visaInfo": "Norway does not offer a passive income visa. Paths include the Skilled Worker Visa (requires a job offer), Self-Employed Visa, or specific Svalbard options.",
+      "visaInfo": "Norway has no passive income or digital nomad visa; mainland paths include the Skilled Worker Visa (job offer + degree/trade qualification) and Self-Employed Visa. Svalbard is visa-free under the Svalbard Treaty for self-sufficient residents, though it sits outside Schengen and does not count toward mainland residency.",
       "pros": [
         "Breathtaking scenery with fjords and mountains.",
         "Strong focus on work-life balance (standard 37.5-hour work week).",
@@ -1959,8 +2270,7 @@
       "name": "Austria",
       "mapId": "040",
       "iso3": "AUT",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Vienna",
         "currency": "Euro (EUR)",
@@ -1975,7 +2285,54 @@
         "Klagenfurt",
         "Villach",
         "Wels"
-      ]
+      ],
+      "summary": "A prosperous, landlocked Alpine EU nation whose capital Vienna pairs imperial culture and top global livability with unusually well-regulated, affordable housing.",
+      "overview": "Austria offers dramatic Alpine landscapes, pristine lakes, reliable public transport, and strong public healthcare and safety. Unlike peer Western European capitals, Vienna's large municipal and subsidized housing sector keeps rents relatively manageable, though high taxes, strict Sunday retail closures, and conservative bureaucracy require adjustment.",
+      "visaInfo": "Non-EU skilled professionals use Austria's points-based Red-White-Red Card (for very highly qualified workers, shortage occupations, or key managers) or the EU Blue Card, transitioning after 2 years to the Red-White-Red Card Plus with open labor-market access.",
+      "pros": [
+        "World-class Alpine mountains, skiing, hiking, and crystal-clear lakes.",
+        "Vienna's exceptional public transit and subsidized housing keep livability high.",
+        "High public safety, healthcare quality, and central European rail connectivity."
+      ],
+      "cons": [
+        "High personal income taxes and slow, formal bureaucracy.",
+        "German is strongly expected outside international offices; reserved social norms.",
+        "Landlocked with no sea coastline; strict Sunday shop closures."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 7,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 8,
+        "cost_of_living": 8,
+        "housing_affordability": 2,
+        "tax_burden": 10,
+        "visa_difficulty": 5,
+        "pace_of_life": 5,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 1,
+        "walkability_transit": 9,
+        "internet_speed": 9,
+        "work_culture": 2,
+        "humidity_level": 7,
+        "air_quality": 9,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 6,
+        "road_quality": 8,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 7,
+        "academic_satisfaction": 8,
+        "happiness_index": 7,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "belgium",
@@ -2005,8 +2362,7 @@
       "name": "Sweden",
       "mapId": "752",
       "iso3": "SWE",
-      "quality": "template",
-      "template": "cold_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Stockholm",
         "currency": "Swedish Krona (SEK)",
@@ -2021,15 +2377,61 @@
         "Vasteras",
         "Orebro",
         "Linkoping"
-      ]
+      ],
+      "summary": "An innovation-driven Nordic welfare state prized for family support, tech startups, and nature access, now enforcing stricter work-permit salary floors and an 8-year citizenship track.",
+      "overview": "Sweden combines a globally competitive tech, life-sciences, and green-industry economy (home to Karolinska Institute, Uppsala, and KTH) with generous parental leave, high English proficiency, and universal nature access (Allemansrätten). Drawbacks include long dark winters, multi-year municipal rental queues in Stockholm, and noticeably tighter immigration and naturalization rules enacted in 2026.",
+      "visaInfo": "Work permits require a salary of at least 90% of the Swedish median wage (SEK 34,470/month as of late 2026); Sweden also participates in the EU Blue Card. Under June 6, 2026 Citizenship Act reforms, standard naturalization rose from 5 to 8 years with a mandatory income/self-sufficiency test (~SEK 20,850/mo) and language/civics requirements.",
+      "pros": [
+        "World-class family welfare (subsidized childcare, generous parental leave) and work-life balance.",
+        "Thriving startup/tech ecosystem and top research universities with near-universal English.",
+        "Right to roam (Allemansrätten) across vast forests, archipelagos, and lakes."
+      ],
+      "cons": [
+        "Strict 2026 immigration rules (SEK 34,470/mo work-permit floor; 8-year citizenship timeline).",
+        "Severe first-hand rental housing queues in Stockholm and Gothenburg.",
+        "Long, dark winters, high personal taxes, and reserved social integration."
+      ],
+      "metrics": {
+        "warm_weather": 3,
+        "seasonal_variety": 7,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 8,
+        "housing_affordability": 2,
+        "tax_burden": 9,
+        "visa_difficulty": 5,
+        "pace_of_life": 4,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 10,
+        "english_barrier": 1,
+        "walkability_transit": 9,
+        "internet_speed": 10,
+        "work_culture": 2,
+        "humidity_level": 9,
+        "air_quality": 10,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 10,
+        "dining_food_cost": 2,
+        "bureaucracy_difficulty": 1,
+        "foreigner_friendliness": 6,
+        "road_quality": 9,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 8,
+        "academic_satisfaction": 9,
+        "happiness_index": 7,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 9
+      }
     },
     {
       "id": "denmark",
       "name": "Denmark",
       "mapId": "208",
       "iso3": "DNK",
-      "quality": "template",
-      "template": "cold_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Copenhagen",
         "currency": "Danish Krone (DKK)",
@@ -2044,15 +2446,61 @@
         "Esbjerg",
         "Randers",
         "Kolding"
-      ]
+      ],
+      "summary": "A flat, bicycle-first Nordic welfare nation renowned for social trust, flexicurity labor markets, design culture, and high quality of life — at high tax and living costs.",
+      "overview": "Denmark consistently ranks near the top of global happiness and work-life balance indices, combining world-leading cycling infrastructure, strong pharma/shipping/green-energy sectors, and top universities (Copenhagen, Aarhus). However, it lacks mountains, has high taxes and living costs, and enforces strict immigration and permanent residency integration rules.",
+      "visaInfo": "Denmark opts out of the EU Blue Card and relies on strict national work schemes, chiefly the Pay Limit Scheme (high annual salary offer), Positive Lists (shortage professions/higher education), and Fast-Track certified employer routes; permanent residency typically requires 8 years (or 4 years under strict integration criteria).",
+      "pros": [
+        "Exceptional work-life balance, flat workplace hierarchies, and high social trust.",
+        "World-leading cycling culture, clean urban design, and very high English proficiency.",
+        "Strong pharma, biotech, renewable energy, and academic research sectors."
+      ],
+      "cons": [
+        "Very high personal income taxes, VAT (25%), and living costs.",
+        "Strict immigration and long permanent residency/citizenship integration requirements.",
+        "Windy, grey, overcast winters and completely flat terrain (no mountains)."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 5,
+        "nature_mountains": 0,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 10,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 8,
+        "housing_affordability": 0,
+        "tax_burden": 10,
+        "visa_difficulty": 6,
+        "pace_of_life": 4,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 1,
+        "walkability_transit": 9,
+        "internet_speed": 10,
+        "work_culture": 2,
+        "humidity_level": 9,
+        "air_quality": 9,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 9,
+        "dining_food_cost": 1,
+        "bureaucracy_difficulty": 1,
+        "foreigner_friendliness": 6,
+        "road_quality": 9,
+        "local_job_market": 10,
+        "phd_stipend_ppp": 9,
+        "academic_satisfaction": 9,
+        "happiness_index": 8,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "ireland",
       "name": "Ireland",
       "mapId": "372",
       "iso3": "IRL",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Dublin",
         "currency": "Euro (EUR)",
@@ -2067,7 +2515,54 @@
         "Drogheda",
         "Dundalk",
         "Swords"
-      ]
+      ],
+      "summary": "An English-speaking EU tech and pharmaceutical powerhouse offering strong career prospects and warm local culture, offset by an acute housing shortage and high living costs.",
+      "overview": "As the EU's primary English-speaking member state, Ireland hosts European headquarters for major US tech and life-science firms, creating strong white-collar salaries and a welcoming multicultural atmosphere. However, years of severe rental under-supply have made housing in Dublin, Cork, and Galway expensive and hard to secure, while intercity rail and Dublin transit lag continental Western European peers.",
+      "visaInfo": "Ireland opts out of the EU Blue Card and instead offers the Critical Skills Employment Permit (CSEP, minimum salary €40,904 as of March 2026 for listed roles, or €68,911 for non-listed roles), granting immediate spousal work rights (Stamp 1G) and a fast track to unrestricted Stamp 4 residency after 21 months.",
+      "pros": [
+        "Native English-speaking EU member state with direct access to the European Single Market.",
+        "Booming tech, pharma, and financial services job market with competitive salaries.",
+        "Fast-track CSEP residency (Stamp 4 in 21 months) and friendly, social local culture."
+      ],
+      "cons": [
+        "Severe national housing and rental crisis, especially in Dublin, Cork, and Galway.",
+        "Limited rail and public transit infrastructure compared to continental Europe.",
+        "High cost of living, childcare, and frequently rainy, overcast Atlantic weather."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 3,
+        "nature_mountains": 2,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 2,
+        "cost_of_living": 8,
+        "housing_affordability": 0,
+        "tax_burden": 5,
+        "visa_difficulty": 5,
+        "pace_of_life": 6,
+        "social_tolerance": 10,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 0,
+        "walkability_transit": 6,
+        "internet_speed": 10,
+        "work_culture": 2,
+        "humidity_level": 9,
+        "air_quality": 9,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 3,
+        "dining_food_cost": 2,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 9,
+        "road_quality": 7,
+        "local_job_market": 10,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 7,
+        "happiness_index": 7,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 9
+      }
     },
     {
       "id": "iceland",
@@ -2097,8 +2592,7 @@
       "name": "Greece",
       "mapId": "300",
       "iso3": "GRC",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Athens",
         "currency": "Euro (EUR)",
@@ -2113,15 +2607,61 @@
         "Heraklion",
         "Volos",
         "Ioannina"
-      ]
+      ],
+      "summary": "A sun-drenched Mediterranean nation of mainland mountains and thousands of islands offering rich history, relaxed living, and specialized expat tax regimes — alongside bureaucracy and modest local wages.",
+      "overview": "Greece attracts retirees, remote workers, and investors with over 250 sunny days a year, renowned cuisine, island-hopping, and relatively affordable living outside peak tourist hubs. However, local job prospects and wages remain weak, public administration is paper-heavy, and summer heatwaves and wildfires have intensified.",
+      "visaInfo": "Greece's Golden Visa now requires €800,000 in a single 120m²+ property in Attica/Athens, Thessaloniki, Mykonos, Santorini, and islands >3,100 residents (€400,000 elsewhere; €250,000 only for commercial-to-residential conversions or listed heritage restorations; short-term Airbnb rentals prohibited). Greece also offers a Digital Nomad Visa (~€3,500/mo net income) and a 7% flat tax for qualifying foreign pensioners.",
+      "pros": [
+        "Abundant sunshine, iconic islands, beaches, and Mediterranean diet.",
+        "Attractive specialized tax regimes for foreign pensioners (7%) and relocating talent.",
+        "Warm hospitality and generally good English in cities and tourist regions."
+      ],
+      "cons": [
+        "Weak local job market and low domestic salaries.",
+        "Slow, complex tax and municipal bureaucracy.",
+        "Intense summer heatwaves, seasonal wildfire risk, and severe island overcrowding in July–August."
+      ],
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 7,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 10,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 6,
+        "housing_affordability": 4,
+        "tax_burden": 9,
+        "visa_difficulty": 4,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 6,
+        "internet_speed": 9,
+        "work_culture": 5,
+        "humidity_level": 6,
+        "air_quality": 8,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 9,
+        "road_quality": 7,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "croatia",
       "name": "Croatia",
       "mapId": "191",
       "iso3": "HRV",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Zagreb",
         "currency": "Euro (EUR)",
@@ -2136,15 +2676,61 @@
         "Velika Gorica",
         "Slavonski Brod",
         "Pula"
-      ]
+      ],
+      "summary": "A safe Adriatic EU, Schengen, and Eurozone nation offering crystal-clear coastlines, historic towns, and a tax-free 18-month Digital Nomad permit.",
+      "overview": "Since joining both the Eurozone and Schengen Area in 2023, Croatia has become one of Europe's easiest Mediterranean destinations for travel and remote work, contrasting continental Zagreb with the stunning Dalmatian and Istrian coasts. However, coastal prices have jumped noticeably since Euro adoption, summer tourism crowds are heavy, and coastal towns quiet down dramatically in winter.",
+      "visaInfo": "Croatia offers a Digital Nomad Temporary Stay permit valid up to 18 months with 0% Croatian income tax on foreign-sourced remote income (requires ~2.5× average net salary, roughly €3,622.50/month or equivalent savings, and no local clients; cannot be immediately renewed without a 6-month gap).",
+      "pros": [
+        "Stunning Adriatic coastline, 1,000+ islands, national parks, and very high public safety.",
+        "0% Croatian income tax on foreign remote earnings under the 18-month Digital Nomad permit.",
+        "Full EU, Schengen, and Eurozone integration with strong English proficiency."
+      ],
+      "cons": [
+        "Steep post-Euro coastal price inflation and intense summer tourist crowds.",
+        "Modest local job market and salaries outside tourism and niche tech.",
+        "Many coastal towns become very quiet off-season; slow bureaucracy."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 8,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 6,
+        "housing_affordability": 5,
+        "tax_burden": 8,
+        "visa_difficulty": 4,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 9,
+        "healthcare_quality": 8,
+        "english_barrier": 1,
+        "walkability_transit": 6,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 4,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 8,
+        "road_quality": 5,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "czechia",
-      "name": "Czech Republic",
+      "name": "Czechia",
       "mapId": "203",
       "iso3": "CZE",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Prague",
         "currency": "Czech Koruna (CZK)",
@@ -2159,15 +2745,61 @@
         "Olomouc",
         "Usti nad Labem",
         "Hradec Kralove"
-      ]
+      ],
+      "summary": "A safe, historic, landlocked Central European hub anchored by Prague and Brno, offering strong transit, competitive taxation, and a growing tech and academic scene.",
+      "overview": "Czechia combines fairytale medieval architecture, top-notch public transport, very low violent crime, and relatively modest personal income tax rates (15% base / 23% top bracket). While overall living costs remain below Western Europe, Prague rents have surged sharply relative to local wages, and Czech bureaucracy remains formal and Czech-language-only.",
+      "visaInfo": "Non-EU nationals rely on the EU Blue Card (for university graduates / senior ICT specialists, 6-month+ contract), the national Employee Card, or the Živnostenský list (Trade License) long-term business visa popular with freelancers.",
+      "pros": [
+        "Very high public safety, clean streets, and world-class public transit in Prague and Brno.",
+        "Lower personal income tax burden (15%–23%) than Western European peers.",
+        "Central European location with easy rail/road access to Germany, Austria, and Poland."
+      ],
+      "cons": [
+        "Prague housing rents have become expensive relative to local salaries.",
+        "Czech language is complex and required at immigration/municipal offices.",
+        "Landlocked with no sea coast; reserved social demeanor with strangers."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 7,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 6,
+        "housing_affordability": 3,
+        "tax_burden": 8,
+        "visa_difficulty": 5,
+        "pace_of_life": 5,
+        "social_tolerance": 10,
+        "safety": 9,
+        "healthcare_quality": 8,
+        "english_barrier": 3,
+        "walkability_transit": 9,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 4,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 6,
+        "road_quality": 5,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 7,
+        "happiness_index": 7,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "poland",
       "name": "Poland",
       "mapId": "616",
       "iso3": "POL",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Warsaw",
         "currency": "Polish Złoty (PLN)",
@@ -2182,7 +2814,54 @@
         "Gdansk",
         "Szczecin",
         "Bydgoszcz"
-      ]
+      ],
+      "summary": "Central Europe's fastest-growing major economy, blending vibrant historic cities, a booming tech/engineering hub, strong public safety, and lower costs than Western Europe.",
+      "overview": "Cities like Warsaw, Kraków, Wrocław, and Gdańsk have modernized rapidly, offering reliable transit, fast internet, safe streets, and major multinational tech/finance centers at noticeably lower prices than Germany or France. Challenges include winter heating smog in southern regions, slow voivodeship immigration offices, and Polish language complexity.",
+      "visaInfo": "Poland fully implemented the streamlined EU Blue Card Directive (minimum 6-month contract, abolished labor market test, easy job changes via 15-day notification, salary floor at 150% of national average wage) alongside standard national work permits and Poland Business Harbour/entrepreneur options.",
+      "pros": [
+        "Dynamic tech, engineering, and shared-services job market across Warsaw, Kraków, and Wrocław.",
+        "Lower cost of living than Western Europe with high urban safety and digital banking.",
+        "Rich history, Tatra mountains, Baltic coast, and central EU travel access."
+      ],
+      "cons": [
+        "Poor winter air quality (coal/wood smog) in southern cities such as Kraków and Silesia.",
+        "Slow, paper-heavy Voivodeship residence-card processing backlogs.",
+        "Polish is difficult to learn; grey, chilly winters."
+      ],
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 8,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 4,
+        "nature_forests_greenery": 5,
+        "cost_of_living": 5,
+        "housing_affordability": 6,
+        "tax_burden": 8,
+        "visa_difficulty": 5,
+        "pace_of_life": 6,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 2,
+        "walkability_transit": 8,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 7,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 4,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 7,
+        "road_quality": 7,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 7,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "hungary",
@@ -2350,8 +3029,7 @@
       "name": "South Korea",
       "mapId": "410",
       "iso3": "KOR",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Seoul",
         "currency": "South Korean Won (KRW)",
@@ -2366,19 +3044,67 @@
         "Gwangju",
         "Suwon",
         "Ulsan"
-      ]
+      ],
+      "summary": "A hyper-connected East Asian powerhouse pairing world-class transit, ultra-fast internet, and exceptional safety with intense urban energy and competitive work norms.",
+      "overview": "South Korea delivers seamless modern infrastructure, affordable universal healthcare (NHIS), vibrant food and cafe culture, and forested mountain trails right beside major cities. Trade-offs include high-pressure local corporate culture, seasonal fine-dust air pollution, steep Seoul housing deposits (jeonse/wolse), and a meaningful Korean language barrier outside international districts.",
+      "visaInfo": "South Korea made its F-1-D Workation (Digital Nomad) Visa permanent, allowing stays up to 3 years (1 year renewable) with age- and region-tiered income thresholds (1x–2x prior-year GNI per capita, roughly $37k–$66k/yr) and 100M KRW medical insurance. Long-term work and residency use E-7 skilled worker, F-2 points-based resident, or D-8 investor visas.",
+      "pros": [
+        "Exceptionally high public safety and very low street crime.",
+        "World-class subways, KTX high-speed rail, and fastest internet globally.",
+        "Affordable, high-quality National Health Insurance (NHIS) system.",
+        "Incredible food scene, 24/7 convenience, and mountain hiking everywhere."
+      ],
+      "cons": [
+        "Intense, hierarchical local corporate culture and long working hours.",
+        "Korean language is important for banking, housing, and daily integration.",
+        "Seasonal fine dust (PM2.5) and cold winters / humid monsoon summers.",
+        "High key-money deposits and housing prices in Seoul."
+      ],
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 9,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 9,
+        "cost_of_living": 6,
+        "housing_affordability": 4,
+        "tax_burden": 6,
+        "visa_difficulty": 5,
+        "pace_of_life": 9,
+        "social_tolerance": 6,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 6,
+        "walkability_transit": 10,
+        "internet_speed": 10,
+        "work_culture": 9,
+        "humidity_level": 6,
+        "air_quality": 6,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 7,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 7,
+        "road_quality": 9,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "taiwan",
       "name": "Taiwan",
       "mapId": "158",
       "iso3": "TWN",
-      "quality": "template",
-      "template": "warm_island",
+      "quality": "curated",
       "facts": {
         "capital": "Taipei",
         "currency": "New Taiwan Dollar (TWD)",
-        "languages": "Mandarin"
+        "languages": "Mandarin (primary); Taiwanese Hokkien, Hakka, Indigenous languages"
       },
       "cities": [
         "Taipei",
@@ -2389,15 +3115,63 @@
         "Taoyuan",
         "Hsinchu",
         "Keelung"
-      ]
+      ],
+      "summary": "A welcoming, ultra-safe East Asian democracy famous for night markets, mountain scenery, universal healthcare, and a booming semiconductor and tech economy.",
+      "overview": "Taiwan combines high-income infrastructure (high-speed rail, clean metros, fast fiber) with noticeably lower living costs and a friendlier, more laid-back atmosphere than neighboring Tokyo or Seoul. Expats enjoy outstanding healthcare (NHI), easy mountain and coastal access, and progressive social norms (first in Asia to legalize same-sex marriage), offset by hot humid summers, typhoons, earthquakes, and cross-strait geopolitical tension.",
+      "visaInfo": "Taiwan offers two standout remote/talent pathways: the Digital Nomad Visitor Visa (launched Jan 2025 for visa-exempt nationals earning $20k/yr under 30 or $40k/yr age 30+, extendable up to 2 years) and the 4-in-1 Employment Gold Card (1–3 year open work/residence permit for qualified professionals, e.g., NT$160k+/mo salary).",
+      "pros": [
+        "Among the safest, friendliest, and most progressive societies in Asia.",
+        "World-renowned, affordable National Health Insurance (NHI).",
+        "Exceptional food culture, high-speed rail, and dramatic alpine mountains.",
+        "Accessible Employment Gold Card and Digital Nomad Visa options."
+      ],
+      "cons": [
+        "Very hot, humid summers, frequent typhoons, and earthquake risk.",
+        "Relatively modest local salaries outside senior semiconductor/tech roles.",
+        "Ongoing cross-strait geopolitical uncertainty.",
+        "Mandarin is needed outside major Taipei business and expat circles."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 5,
+        "nature_mountains": 9,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 8,
+        "cost_of_living": 5,
+        "housing_affordability": 5,
+        "tax_burden": 5,
+        "visa_difficulty": 4,
+        "pace_of_life": 7,
+        "social_tolerance": 8,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 5,
+        "walkability_transit": 9,
+        "internet_speed": 9,
+        "work_culture": 7,
+        "humidity_level": 8,
+        "air_quality": 6,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 9,
+        "road_quality": 8,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 7,
+        "happiness_index": 7,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "malaysia",
       "name": "Malaysia",
       "mapId": "458",
       "iso3": "MYS",
-      "quality": "template",
-      "template": "asia_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Kuala Lumpur",
         "currency": "Malaysian Ringgit (MYR)",
@@ -2412,15 +3186,63 @@
         "Malacca City",
         "Alor Setar",
         "Kuala Terengganu"
-      ]
+      ],
+      "summary": "A multicultural, English-friendly Southeast Asian hub offering modern condos, standout cuisine, tropical islands, and remarkable value for money.",
+      "overview": "Malaysia bridges Singapore-style modern urban convenience (especially in Kuala Lumpur and Penang) with Southeast Asian affordability. English is widely spoken, private healthcare is high quality and reasonably priced, and cultural diversity (Malay, Chinese, Indian, and indigenous Bornean) produces world-class food. Drawbacks include year-round tropical heat/humidity, car-heavy traffic, and conservative social laws.",
+      "visaInfo": "Offers the DE Rantau Digital Nomad Pass (3–12 months, renewable up to 4 years total; requires $36k/yr for tech/digital roles or $60k/yr for non-tech roles via MDEC), plus tiered Malaysia My Second Home (MM2H) long-term residency programs based on fixed deposits and property purchase.",
+      "pros": [
+        "Exceptional value for modern high-rise housing and urban amenities.",
+        "Widespread English proficiency makes daily life and healthcare easy.",
+        "World-class multicultural cuisine and high-value private hospitals.",
+        "Lush rainforests (Borneo), tropical islands, and regional flight hub."
+      ],
+      "cons": [
+        "Constant equatorial heat, humidity, and heavy tropical downpours.",
+        "Car-dependent urban design and heavy Klang Valley traffic.",
+        "Conservative legal and social policies on speech and LGBTQ+ rights.",
+        "Permanent residency and citizenship remain very difficult to obtain."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 9,
+        "cost_of_living": 3,
+        "housing_affordability": 8,
+        "tax_burden": 4,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 5,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 2,
+        "walkability_transit": 5,
+        "internet_speed": 9,
+        "work_culture": 6,
+        "humidity_level": 9,
+        "air_quality": 7,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 9,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 8,
+        "road_quality": 8,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 7,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "indonesia",
       "name": "Indonesia",
       "mapId": "360",
       "iso3": "IDN",
-      "quality": "template",
-      "template": "asia_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Jakarta",
         "currency": "Indonesian Rupiah (IDR)",
@@ -2435,7 +3257,56 @@
         "Tangerang",
         "Depok",
         "Semarang"
-      ]
+      ],
+      "summary": "A vast tropical archipelago combining Bali's world-famous remote-work and surf culture with Jakarta's booming Southeast Asian economy and low living costs.",
+      "overview": "Indonesia spans over 17,000 islands with extraordinary volcanoes, reefs, and warm hospitality. Bali attracts a massive international nomad community with affordable villas and wellness culture, while Jakarta is a sprawling commercial metropolis. Challenges include severe traffic congestion, variable healthcare outside top private clinics, bureaucratic complexity, and volcanic/seismic activity.",
+      "visaInfo": "Offers the E33G Remote Worker Visa (1-year renewable multiple-entry KITAS for foreign-employed remote workers earning at least $60,000/year, applied via evisa.imigrasi.go.id), alongside 60-day extendable B211A visit visas, Retirement KITAS (age 60+), and investor Golden Visas.",
+      "pros": [
+        "Very low cost of living with abundant villas, cafes, and coworking hubs (especially Bali).",
+        "World-class surfing, diving, volcanoes, and tropical island diversity.",
+        "Warm, welcoming local communities and huge international expat networks.",
+        "Dedicated E33G Remote Worker KITAS provides a clear legal remote-work path."
+      ],
+      "cons": [
+        "Severe traffic congestion and rapid overdevelopment in southern Bali and Jakarta.",
+        "High E33G income threshold ($60k/yr) and strict enforcement against unlicensed local work.",
+        "Basic public healthcare and variable sanitation/water quality.",
+        "Intense humidity, monsoon rains, and earthquake/volcanic hazards."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 10,
+        "nature_forests_greenery": 8,
+        "cost_of_living": 2,
+        "housing_affordability": 7,
+        "tax_burden": 5,
+        "visa_difficulty": 5,
+        "pace_of_life": 4,
+        "social_tolerance": 5,
+        "safety": 8,
+        "healthcare_quality": 5,
+        "english_barrier": 5,
+        "walkability_transit": 3,
+        "internet_speed": 7,
+        "work_culture": 5,
+        "humidity_level": 9,
+        "air_quality": 6,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 9,
+        "bureaucracy_difficulty": 7,
+        "foreigner_friendliness": 9,
+        "road_quality": 5,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "philippines",
@@ -2465,8 +3336,7 @@
       "name": "India",
       "mapId": "356",
       "iso3": "IND",
-      "quality": "template",
-      "template": "asia_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "New Delhi",
         "currency": "Indian Rupee (INR)",
@@ -2481,15 +3351,63 @@
         "Chennai",
         "Kolkata",
         "Surat"
-      ]
+      ],
+      "summary": "A vast, culturally extraordinary economic giant with booming tech hubs, ultra-low everyday costs, and world-famous cuisine, tempered by severe urban air pollution and infrastructure strain.",
+      "overview": "India spans Himalayan peaks, tropical beaches in Goa and Kerala, and massive tech and startup ecosystems in Bengaluru, Hyderabad, and Mumbai. English is widely used in business and higher education, and private medical care in major cities is sophisticated and affordable. Everyday friction comes from hazardous seasonal air pollution (especially in the north), intense traffic, bureaucracy, and extreme summer heat.",
+      "visaInfo": "No digital nomad visa; remote work on tourist visas is not formally authorized. Short visits rely on 1-year or 5-year multiple-entry e-Tourist visas (typically capped at 90–180 days per visit). Long-term residency requires an Indian employer-sponsored Employment Visa, Business/Investor visa, or Overseas Citizen of India (OCI) eligibility.",
+      "pros": [
+        "Extremely affordable cost of living, domestic services, and vibrant regional cuisine.",
+        "Huge English-speaking tech, startup, and academic ecosystems (Bengaluru, Mumbai, Delhi).",
+        "Unmatched geographic and cultural diversity from the Himalayas to tropical coastlines.",
+        "High-value, internationally accredited private hospitals in metro hubs."
+      ],
+      "cons": [
+        "Severe air pollution (PM2.5) in northern cities, especially in winter.",
+        "Extreme traffic congestion, noise, and uneven public sanitation.",
+        "No legal digital nomad visa and paper-heavy administrative processes.",
+        "Intense summer heatwaves and heavy monsoon flooding."
+      ],
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 5,
+        "nature_mountains": 9,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 1,
+        "housing_affordability": 7,
+        "tax_burden": 5,
+        "visa_difficulty": 7,
+        "pace_of_life": 8,
+        "social_tolerance": 5,
+        "safety": 6,
+        "healthcare_quality": 6,
+        "english_barrier": 3,
+        "walkability_transit": 4,
+        "internet_speed": 7,
+        "work_culture": 8,
+        "humidity_level": 7,
+        "air_quality": 1,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 10,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 8,
+        "road_quality": 5,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 5,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "turkey",
       "name": "Turkey",
       "mapId": "792",
       "iso3": "TUR",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Ankara",
         "currency": "Turkish Lira (TRY)",
@@ -2504,15 +3422,63 @@
         "Adana",
         "Konya",
         "Gaziantep"
-      ]
+      ],
+      "summary": "A transcontinental crossroads of Europe and Asia offering historic Istanbul, Mediterranean beaches, rich cuisine, and modern private healthcare amid persistent economic inflation.",
+      "overview": "Turkey blends European and Middle Eastern influences with four seasons, stunning Aegean and Mediterranean coastlines, and major international flight connectivity via Istanbul. While foreign-currency earners still find strong value in dining and private medical care, high domestic inflation, tightening tourist residency renewals, and seismic risk are major practical factors.",
+      "visaInfo": "Turkey offers an official Digital Nomad Visa via GoTürkiye (ages 21–55, university degree, $3,000/month remote income, open to EU/OECD and select nationals) convertible to a short-term residence permit. Standard tourist residence permits (Ikamet) have become significantly harder to obtain or renew in popular districts.",
+      "pros": [
+        "Rich history, world-class cuisine, and vibrant cultural life in Istanbul and Izmir.",
+        "Gorgeous Aegean/Mediterranean coasts alongside ski mountains and four seasons.",
+        "Strong, affordable private healthcare and major global aviation hub.",
+        "Official Digital Nomad Visa pathway for eligible nationalities."
+      ],
+      "cons": [
+        "Persistent high inflation and rapidly rising rents in major cities.",
+        "Tightening immigration rules and district quotas for standard residence permits.",
+        "Significant earthquake risk across Istanbul and western/southern regions.",
+        "Limited English outside tourist zones and increasing political polarization."
+      ],
+      "metrics": {
+        "warm_weather": 7,
+        "seasonal_variety": 7,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 5,
+        "cost_of_living": 4,
+        "housing_affordability": 5,
+        "tax_burden": 6,
+        "visa_difficulty": 5,
+        "pace_of_life": 6,
+        "social_tolerance": 5,
+        "safety": 6,
+        "healthcare_quality": 7,
+        "english_barrier": 6,
+        "walkability_transit": 7,
+        "internet_speed": 8,
+        "work_culture": 6,
+        "humidity_level": 5,
+        "air_quality": 5,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 7,
+        "bureaucracy_difficulty": 7,
+        "foreigner_friendliness": 8,
+        "road_quality": 7,
+        "local_job_market": 6,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 5,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "uae",
       "name": "United Arab Emirates",
       "mapId": "784",
       "iso3": "ARE",
-      "quality": "template",
-      "template": "desert_gulf",
+      "quality": "curated",
       "facts": {
         "capital": "Abu Dhabi",
         "currency": "UAE Dirham (AED)",
@@ -2527,17 +3493,65 @@
         "Ras Al Khaimah",
         "Fujairah",
         "Umm Al Quwain"
-      ]
+      ],
+      "summary": "A global, tax-free business and aviation hub offering futuristic infrastructure, near-zero street crime, and an English-speaking cosmopolitan lifestyle in the desert.",
+      "overview": "Dubai and Abu Dhabi attract high-earning professionals, founders, and remote workers with 0% personal income tax, spotless modern amenities, global flight connectivity, and an expat-majority population. The main trade-offs are blistering summer heat (45°C+ from May to September), steep rents and international school fees, car-centric urban sprawl, dusty air quality, and strict local laws.",
+      "visaInfo": "Self-sponsored options include the 1-year renewable Virtual Working Programme (Remote Work Visa, requiring $3,500/month foreign income and UAE health insurance) and the 10-year Golden Visa (AED 2M property/business investment, AED 30k/month skilled salary, or recognized talent). Citizenship is rarely granted.",
+      "pros": [
+        "Zero personal income tax and strong global business connectivity.",
+        "Exceptionally low violent crime and spotless modern infrastructure.",
+        "English is the everyday working language across an 85%+ expat population.",
+        "Fast, digitized residency visas (Remote Work Visa and 10-year Golden Visa)."
+      ],
+      "cons": [
+        "Extreme summer heat and humidity (May–September) plus dusty air quality.",
+        "High housing rents and expensive international schooling.",
+        "Car-dependent urban layout with limited natural greenery.",
+        "Strict speech, media, and social laws; virtually no path to citizenship."
+      ],
+      "metrics": {
+        "warm_weather": 10,
+        "seasonal_variety": 1,
+        "nature_mountains": 3,
+        "nature_lakes_rivers": 1,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 1,
+        "cost_of_living": 7,
+        "housing_affordability": 3,
+        "tax_burden": 0,
+        "visa_difficulty": 4,
+        "pace_of_life": 8,
+        "social_tolerance": 5,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 1,
+        "walkability_transit": 5,
+        "internet_speed": 10,
+        "work_culture": 8,
+        "humidity_level": 7,
+        "air_quality": 2,
+        "sunshine_hours": 10,
+        "childcare_education_cost": 3,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 8,
+        "road_quality": 10,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 6,
+        "happiness_index": 7,
+        "ease_of_doing_business": 9,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "south_africa",
       "name": "South Africa",
       "mapId": "710",
       "iso3": "ZAF",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
-        "capital": "Pretoria (executive)",
+        "capital": "Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial)",
         "currency": "South African Rand (ZAR)",
         "languages": "12 official languages incl. Zulu, Xhosa, Afrikaans, English"
       },
@@ -2550,7 +3564,56 @@
         "Bloemfontein",
         "East London",
         "Nelspruit"
-      ]
+      ],
+      "summary": "A breathtaking, English-speaking coastal and safari nation with cosmopolitan Cape Town, great wine and food, and deep inequality and violent-crime challenges.",
+      "overview": "South Africa offers an extraordinary outdoor lifestyle — dramatic mountains, beaches, wine lands, and world-famous wildlife — at very attractive costs for foreign earners, with English spoken nationwide and excellent private healthcare. However, very high violent crime rates, stark socioeconomic inequality, and historical power-grid reliability issues require careful neighborhood selection and security awareness.",
+      "visaInfo": "South Africa launched a Remote Work Visitor's Visa (up to 3 years) requiring a foreign employment contract and gross annual earnings of at least R650,976 (~$36k–$40k USD), alongside Critical Skills, Financially Independent, and Retired Person permits processed via VFS/Home Affairs.",
+      "pros": [
+        "Spectacular scenery (Table Mountain, Cape Winelands, safaris, and beaches).",
+        "English is widely spoken nationwide with a cosmopolitan Cape Town expat hub.",
+        "High-value dining, wine, housing, and top-tier private hospitals.",
+        "Dedicated Remote Work Visitor's Visa (up to 3 years) and EU-friendly time zone."
+      ],
+      "cons": [
+        "Very high violent crime rate requiring gated living and strong security awareness.",
+        "Severe socioeconomic inequality and high local unemployment.",
+        "Car-dependent cities with limited safe public transportation.",
+        "Slow Home Affairs visa bureaucracy and periodic infrastructure strain."
+      ],
+      "metrics": {
+        "warm_weather": 7,
+        "seasonal_variety": 6,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 7,
+        "visa_difficulty": 5,
+        "pace_of_life": 5,
+        "social_tolerance": 7,
+        "safety": 2,
+        "healthcare_quality": 5,
+        "english_barrier": 1,
+        "walkability_transit": 3,
+        "internet_speed": 7,
+        "work_culture": 5,
+        "humidity_level": 5,
+        "air_quality": 6,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 8,
+        "road_quality": 6,
+        "local_job_market": 4,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 5,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "kenya",
@@ -2558,7 +3621,7 @@
       "mapId": "404",
       "iso3": "KEN",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Nairobi",
         "currency": "Kenyan Shilling (KES)",
@@ -2573,15 +3636,20 @@
         "Kehancha",
         "Ruiru",
         "Kikuyu"
-      ]
+      ],
+      "advisory": {
+        "level": "Reconsider Travel / Regional Level 4",
+        "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) warnings for counties bordering Somalia, parts of the Ethiopian border, and select Nairobi neighborhoods due to crime, terrorism, and kidnapping.",
+        "source": "U.S. Department of State Travel Advisories — Kenya",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kenya-travel-advisory.html"
+      }
     },
     {
       "id": "morocco",
       "name": "Morocco",
       "mapId": "504",
       "iso3": "MAR",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Rabat",
         "currency": "Moroccan Dirham (MAD)",
@@ -2596,7 +3664,56 @@
         "Sale",
         "Meknes",
         "Oujda"
-      ]
+      ],
+      "summary": "A sun-drenched North African gateway to Europe combining Atlantic surf towns, Atlas Mountains, high-speed rail, and affordable living with traditional social norms.",
+      "overview": "Morocco is one of North Africa's most stable and accessible hubs, boasting modern fiber internet, Africa's first high-speed train (Al Boraq), iconic medinas, and a booming surf-and-remote-work scene in Taghazout, Essaouira, and Marrakesh. Expats benefit from proximity to Europe and low everyday costs, while navigating French/Arabic bureaucracy, conservative social laws, and uneven public healthcare.",
+      "visaInfo": "No dedicated digital nomad visa. Citizens of 80+ countries (including the EU, US, UK, Canada) receive 90-day visa-free stays. Staying longer requires applying locally for a Carte de Séjour residence permit via independent foreign income/retirement, business formation, or local employment.",
+      "pros": [
+        "Warm, sunny climate with Atlantic surf coasts, Sahara desert, and Atlas peaks.",
+        "Low cost of living and quick flight/ferry access to Western Europe.",
+        "Relatively stable with improving rail, highway, and fiber-optic infrastructure.",
+        "Rich culinary heritage and welcoming, growing remote-worker communities."
+      ],
+      "cons": [
+        "No formal digital nomad visa; local residency paperwork is document-heavy.",
+        "French or Arabic is essential for government offices and daily life.",
+        "Conservative legal and social norms (including restrictions on LGBTQ+ rights).",
+        "Public healthcare is basic; private clinics in Rabat/Casablanca are preferred."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 5,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 4,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 4,
+        "housing_affordability": 7,
+        "tax_burden": 6,
+        "visa_difficulty": 5,
+        "pace_of_life": 4,
+        "social_tolerance": 4,
+        "safety": 7,
+        "healthcare_quality": 6,
+        "english_barrier": 6,
+        "walkability_transit": 6,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 5,
+        "air_quality": 7,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 7,
+        "foreigner_friendliness": 8,
+        "road_quality": 6,
+        "local_job_market": 4,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 5,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "egypt",
@@ -2604,7 +3721,7 @@
       "mapId": "818",
       "iso3": "EGY",
       "quality": "template",
-      "template": "desert_gulf",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Cairo",
         "currency": "Egyptian Pound (EGP)",
@@ -2619,15 +3736,20 @@
         "Suez",
         "Luxor",
         "Mansoura"
-      ]
+      ],
+      "advisory": {
+        "level": "Increased Caution / Regional Level 4",
+        "note": "US State Dept Level 2 (Exercise Increased Caution) nationwide, with Level 4 (Do Not Travel) zones in the Northern and Middle Sinai Peninsula and Western Desert near Libya due to terrorism; major tourist hubs remain open.",
+        "source": "U.S. Department of State Travel Advisories — Egypt",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/egypt-travel-advisory.html"
+      }
     },
     {
       "id": "brazil",
       "name": "Brazil",
       "mapId": "076",
       "iso3": "BRA",
-      "quality": "template",
-      "template": "latam_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Brasília",
         "currency": "Brazilian Real (BRL)",
@@ -2642,15 +3764,61 @@
         "Belo Horizonte",
         "Manaus",
         "Curitiba"
-      ]
+      ],
+      "summary": "A continental Portuguese-speaking powerhouse combining immense biodiversity, infectious cultural energy, and an accessible Digital Nomad Visa — tempered by urban security disparities and heavy bureaucracy.",
+      "overview": "Brazil spans everything from São Paulo's massive financial/tech metropolis and Florianópolis's digital-nomad island scene to Rio's iconic beaches and the Amazon rainforest. Costs are very favorable for foreign earners and local culture is famously warm, though stark inequality, urban violent crime, complex taxation, and limited English outside elite circles require careful neighborhood selection.",
+      "visaInfo": "Brazil's VITEM XIV Digital Nomad Visa grants 1 year of residency (renewable for 1 more year locally via Federal Police) for remote workers earning at least $1,500 USD/month from foreign sources OR holding $18,000 USD in bank savings. Investment, retirement, and family visas offer paths to permanent residency.",
+      "pros": [
+        "Accessible VITEM XIV Digital Nomad Visa ($1,500/mo or $18,000 savings).",
+        "Unmatched cultural vibrancy, beaches, music, cuisine, and Amazon/Pantanal biodiversity.",
+        "Affordable daily living and strong private healthcare in major southern/southeastern hubs."
+      ],
+      "cons": [
+        "High urban violent crime and street-theft risks in many metropolitan areas.",
+        "Complex tax rules, high import tariffs on electronics, and heavy bureaucracy (CPF needed for everything).",
+        "Low English proficiency; Portuguese is essential for daily life."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 1,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 5,
+        "housing_affordability": 6,
+        "tax_burden": 7,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 9,
+        "safety": 2,
+        "healthcare_quality": 7,
+        "english_barrier": 6,
+        "walkability_transit": 5,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 6,
+        "air_quality": 8,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 8,
+        "dining_food_cost": 7,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 9,
+        "road_quality": 6,
+        "local_job_market": 6,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 7,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 4
+      }
     },
     {
       "id": "argentina",
       "name": "Argentina",
       "mapId": "032",
       "iso3": "ARG",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Buenos Aires",
         "currency": "Argentine Peso (ARS)",
@@ -2665,15 +3833,61 @@
         "San Miguel de Tucuman",
         "Mar del Plata",
         "Salta"
-      ]
+      ],
+      "summary": "A culturally magnetic South American nation of European-style boulevards, Patagonia peaks, and world-famous cuisine undergoing a dramatic macroeconomic reset.",
+      "overview": "Buenos Aires delivers unmatched literary, café, and nightlife culture alongside vast natural wonders from Iguazú Falls to Patagonia and Mendoza's wine country. Under President Milei's 2024–2026 fiscal reforms, hyperinflation cooled sharply (down toward ~32% YoY by late 2026) and dollar contracts were deregulated, ending the ultra-cheap parallel-FX era and pushing expat living costs back toward ~$1,200–$2,500/mo in Buenos Aires.",
+      "visaInfo": "Argentina offers a Digital Nomad Visa (Residencia Transitoria, up to 180 days + 180-day extension, no fixed income minimum, available to visa-exempt nationals; does not lead to PR). Long-term settlement uses Rentista (passive income), Pensionado, student, or family residency tracks, with one of the world's faster paths to citizenship after 2 years of legal residency.",
+      "pros": [
+        "Vibrant arts, café, tango, and culinary culture in Buenos Aires plus epic Patagonia/Andes nature.",
+        "Accessible Digital Nomad Visa (up to 360 days) and straightforward 2-year path to citizenship.",
+        "Warm, expressive society and good private healthcare at lower cost than the US/Europe."
+      ],
+      "cons": [
+        "Ongoing macroeconomic volatility, high-but-cooling inflation, and sharp price resets in USD terms.",
+        "Petty theft and urban street crime require vigilance in major cities.",
+        "Complex banking/currency history and slow bureaucracy; Spanish is essential."
+      ],
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 5,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 5,
+        "housing_affordability": 7,
+        "tax_burden": 7,
+        "visa_difficulty": 3,
+        "pace_of_life": 4,
+        "social_tolerance": 8,
+        "safety": 6,
+        "healthcare_quality": 8,
+        "english_barrier": 3,
+        "walkability_transit": 7,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 9,
+        "road_quality": 4,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "chile",
       "name": "Chile",
       "mapId": "152",
       "iso3": "CHL",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Santiago",
         "currency": "Chilean Peso (CLP)",
@@ -2688,15 +3902,61 @@
         "Valdivia",
         "Temuco",
         "Iquique"
-      ]
+      ],
+      "summary": "One of Latin America's most stable, developed economies, stretching from the Atacama Desert and Mediterranean-climate Central Valley to Patagonian glaciers and the Andes.",
+      "overview": "Chile stands out in South America for institutional stability, modern infrastructure, fast fiber internet, and dramatic natural diversity within a single country. Santiago offers cosmopolitan urban amenities and nearby Andean skiing, though winter air-quality inversions, frequent earthquakes, rising urban crime concerns, and strict bureaucracy are notable trade-offs.",
+      "visaInfo": "Chile does NOT have a dedicated digital nomad visa; most Western nationals enter visa-free for 90 days (extendable once for 90 days via SERMIG). Long-term residency requires applying from abroad for a Temporary Residence subcategory (work, investor, retiree/rentista, or family) before transitioning to permanent residency.",
+      "pros": [
+        "Strongest institutional stability, infrastructure, and fiber internet speeds in South America.",
+        "Extraordinary geographic variety: Atacama Desert, wine valleys, Andes, and Patagonia.",
+        "High-quality private healthcare and developed banking/digital payments."
+      ],
+      "cons": [
+        "No dedicated digital nomad visa; residency applications via SERMIG are slow and document-heavy.",
+        "Frequent seismic activity and winter smog inversions in Santiago.",
+        "Higher cost of living than most South American neighbors; Spanish is essential."
+      ],
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 4,
+        "nature_mountains": 10,
+        "nature_lakes_rivers": 10,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 5,
+        "housing_affordability": 4,
+        "tax_burden": 4,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 9,
+        "safety": 5,
+        "healthcare_quality": 9,
+        "english_barrier": 4,
+        "walkability_transit": 7,
+        "internet_speed": 10,
+        "work_culture": 5,
+        "humidity_level": 5,
+        "air_quality": 6,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 4,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 8,
+        "road_quality": 4,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "colombia",
       "name": "Colombia",
       "mapId": "170",
       "iso3": "COL",
-      "quality": "template",
-      "template": "latam_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Bogotá",
         "currency": "Colombian Peso (COP)",
@@ -2711,7 +3971,54 @@
         "Bucaramanga",
         "Pereira",
         "Santa Marta"
-      ]
+      ],
+      "summary": "A biodiverse Andean-and-Caribbean nation popular with remote workers for spring-like mountain cities, affordable living, and a 2-year Digital Nomad Visa — with real urban safety caveats.",
+      "overview": "Colombia offers dramatic microclimates ranging from cool high-altitude Bogotá and 'eternal spring' Medellín to tropical Cartagena, all at a low cost of living with high-quality private healthcare. However, rising petty/violent crime targeting foreigners in expat hotspots, regional security pockets outside main cities, and strict Spanish-language bureaucracy require street-smart precautions.",
+      "visaInfo": "Colombia's Visa V (Nómadas Digitales, Resolución 5477) grants up to 2 years for remote workers serving foreign clients/employers with monthly income of 3× SMMLV (approx. $1,400–$1,440 USD/month in 2026, proven via 6 months of bank statements); as a Visitor visa, it does not count toward permanent residency (R visa).",
+      "pros": [
+        "Low-threshold 2-year Digital Nomad Visa (~$1,400–$1,440/mo) and affordable cost of living.",
+        "Year-round spring climate in Andean cities like Medellín and rich coffee-region nature.",
+        "High-quality, affordable private medical care and warm local hospitality."
+      ],
+      "cons": [
+        "Significant petty theft, drugging scams, and violent crime risks in urban areas; some rural zones carry travel warnings.",
+        "Digital Nomad (V) visa time does not accrue toward permanent residency.",
+        "Heavy traffic congestion, bureaucracy, and low English proficiency outside tourist zones."
+      ],
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 0,
+        "nature_mountains": 8,
+        "nature_lakes_rivers": 10,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 9,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 6,
+        "visa_difficulty": 3,
+        "pace_of_life": 4,
+        "social_tolerance": 8,
+        "safety": 2,
+        "healthcare_quality": 8,
+        "english_barrier": 6,
+        "walkability_transit": 5,
+        "internet_speed": 8,
+        "work_culture": 7,
+        "humidity_level": 9,
+        "air_quality": 7,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 9,
+        "road_quality": 5,
+        "local_job_market": 6,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "peru",
@@ -2723,7 +4030,7 @@
       "facts": {
         "capital": "Lima",
         "currency": "Peruvian Sol (PEN)",
-        "languages": "Spanish, Quechua"
+        "languages": "Spanish, Quechua, Aymara"
       },
       "cities": [
         "Lima",
@@ -2741,8 +4048,7 @@
       "name": "Uruguay",
       "mapId": "858",
       "iso3": "URY",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Montevideo",
         "currency": "Uruguayan Peso (UYU)",
@@ -2757,7 +4063,54 @@
         "Rivera",
         "Maldonado",
         "Tacuarembo"
-      ]
+      ],
+      "summary": "Latin America's most stable, progressive, and egalitarian democracy, offering Atlantic beaches, high institutional trust, and accessible residency — at relatively high regional living costs.",
+      "overview": "Tucked between Brazil and Argentina, Uruguay pairs strong rule of law, progressive social policies, clean renewable electricity, and a calm coastal lifestyle in Montevideo and Punta del Este. It is significantly safer and more predictable than most regional peers, though consumer goods, groceries, and utilities make it South America's most expensive country.",
+      "visaInfo": "Uruguay offers a straightforward Digital Nomad provisional permit (180 days, renewable once for 180 days, no fixed minimum income — sworn self-sufficiency statement) alongside accessible Permanent Residency for individuals proving steady income or Mercosur ties, plus optional multi-year tax holidays on foreign-sourced income.",
+      "pros": [
+        "Highest democratic stability, institutional trust, and social tolerance in Latin America.",
+        "Straightforward Digital Nomad permit, accessible permanent residency, and foreign-income tax holiday options.",
+        "Relaxed coastal lifestyle, strong internet, and high renewable energy share."
+      ],
+      "cons": [
+        "Highest cost of living in South America (especially imported goods, dining, and utilities).",
+        "Small domestic market (~3.4M population) with limited local corporate job options.",
+        "Slow bureaucracy and chilly, damp Atlantic winters."
+      ],
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 4,
+        "nature_mountains": 1,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 2,
+        "cost_of_living": 7,
+        "housing_affordability": 4,
+        "tax_burden": 6,
+        "visa_difficulty": 3,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 4,
+        "healthcare_quality": 8,
+        "english_barrier": 3,
+        "walkability_transit": 6,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 9,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 9,
+        "road_quality": 4,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 7,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "panama",
@@ -2811,7 +4164,7 @@
       "mapId": "214",
       "iso3": "DOM",
       "quality": "template",
-      "template": "warm_island",
+      "template": "latam_tropical",
       "facts": {
         "capital": "Santo Domingo",
         "currency": "Dominican Peso (DOP)",
@@ -2833,8 +4186,7 @@
       "name": "Georgia",
       "mapId": "268",
       "iso3": "GEO",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Tbilisi",
         "currency": "Georgian Lari (GEL)",
@@ -2849,7 +4201,56 @@
         "Zugdidi",
         "Poti",
         "Senaki"
-      ]
+      ],
+      "summary": "A scenic Caucasus hotspot prized by remote workers and entrepreneurs for 1-year visa-free stays, a 1% small-business tax regime, wine culture, and dramatic mountains.",
+      "overview": "Georgia punches far above its size as a relocation hub, with charming Tbilisi cafes, Black Sea beaches in Batumi, and the towering Greater Caucasus mountains. Low taxes, fast digital company setup, and warm hospitality draw international freelancers, though rising Tbilisi rents, erratic driving, limited local salaries, and ongoing domestic political tensions are notable drawbacks.",
+      "visaInfo": "Citizens of ~95 countries (EU, US, UK, Canada, Australia, etc.) can live and work remotely visa-free for up to 365 days. Freelancers can easily register as an Individual Entrepreneur with Small Business Status to pay 1% tax on gross turnover up to 500,000 GEL/year.",
+      "pros": [
+        "Generous 1-year visa-free stay for ~95 nationalities and fast business setup.",
+        "Ultra-low 1% gross-turnover tax for qualifying Individual Entrepreneurs.",
+        "Spectacular Caucasus mountains, ancient wine culture, and outstanding cuisine.",
+        "Affordable everyday costs, high safety, and lively Tbilisi expat scene."
+      ],
+      "cons": [
+        "Domestic political polarization and unresolved territorial disputes (Abkhazia/South Ossetia).",
+        "Aggressive driving habits and limited modern public transit outside Tbilisi.",
+        "Local salaries are low and public healthcare is modest.",
+        "Georgian (and Russian) remain necessary outside youth and expat circles."
+      ],
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 8,
+        "nature_mountains": 10,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 7,
+        "cost_of_living": 3,
+        "housing_affordability": 6,
+        "tax_burden": 2,
+        "visa_difficulty": 1,
+        "pace_of_life": 5,
+        "social_tolerance": 5,
+        "safety": 8,
+        "healthcare_quality": 6,
+        "english_barrier": 5,
+        "walkability_transit": 6,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 5,
+        "air_quality": 7,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 9,
+        "road_quality": 5,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "armenia",
@@ -2857,7 +4258,7 @@
       "mapId": "051",
       "iso3": "ARM",
       "quality": "template",
-      "template": "warm_europe",
+      "template": "caucasus_central_asia",
       "facts": {
         "capital": "Yerevan",
         "currency": "Armenian Dram (AMD)",
@@ -2902,12 +4303,11 @@
       "name": "Israel",
       "mapId": "376",
       "iso3": "ISR",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Jerusalem (status internationally disputed)",
         "currency": "Israeli New Shekel (ILS)",
-        "languages": "Hebrew"
+        "languages": "Hebrew (Arabic has special status)"
       },
       "cities": [
         "Jerusalem",
@@ -2918,7 +4318,62 @@
         "Ashdod",
         "Netanya",
         "Beersheba"
-      ]
+      ],
+      "summary": "A Mediterranean high-tech innovation hub with world-class healthcare, beaches, and dynamic startup culture, shadowed by high living costs and active regional conflict.",
+      "overview": "Israel ('Startup Nation') offers an English-friendly tech and academic ecosystem, warm Mediterranean coastline in Tel Aviv, high life expectancy, and deep historical significance. However, it is one of the most expensive countries in the world for housing and groceries, and ongoing armed conflict and regional security threats carry Level 3/4 travel advisories that fundamentally shape daily life.",
+      "visaInfo": "No digital nomad visa. Individuals eligible under the Law of Return have a direct path to citizenship (Aliyah) or A-1 temporary residence. Non-eligible foreign specialists require an employer-sponsored B-1 Expert Visa (typically requiring an accredited tech employer and at least 2x Israel's average wage) with no standard path to permanent residency.",
+      "pros": [
+        "Global startup, R&D, and academic powerhouse with high tech salaries.",
+        "World-class universal healthcare system and high life expectancy.",
+        "Sunny Mediterranean beaches, vibrant food scene, and widespread English.",
+        "Direct citizenship/residency track for Law of Return eligibles."
+      ],
+      "cons": [
+        "Active regional armed conflict, missile/terrorism threats, and Level 3–4 travel advisories.",
+        "Among the highest costs of living and housing rents globally (especially Tel Aviv).",
+        "No public transit on Shabbat across most cities and complex bureaucracy.",
+        "Very strict non-Law-of-Return work visa thresholds (2x average wage) and no PR path."
+      ],
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 4,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 3,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 2,
+        "cost_of_living": 9,
+        "housing_affordability": 2,
+        "tax_burden": 7,
+        "visa_difficulty": 8,
+        "pace_of_life": 8,
+        "social_tolerance": 6,
+        "safety": 3,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 6,
+        "internet_speed": 9,
+        "work_culture": 7,
+        "humidity_level": 6,
+        "air_quality": 6,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 7,
+        "foreigner_friendliness": 7,
+        "road_quality": 8,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 8,
+        "happiness_index": 7,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 7
+      },
+      "advisory": {
+        "level": "Reconsider Travel / Regional Level 4",
+        "note": "US State Dept Level 3 (Reconsider Travel) for Israel generally, with Level 4 (Do Not Travel) for Gaza and northern/Gaza border areas due to active armed conflict, missile threats, and terrorism. Note: World Bank homicide rate does not capture war/terrorism risk.",
+        "source": "U.S. Department of State Travel Advisories — Israel, the West Bank, and Gaza",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/israel-west-bank-and-gaza-travel-advisory.html"
+      }
     },
     {
       "id": "saudi_arabia",
@@ -3297,7 +4752,7 @@
       "template": "temperate_europe",
       "facts": {
         "capital": "Pristina",
-        "currency": "Euro (EUR)",
+        "currency": "Euro (EUR, adopted unilaterally)",
         "languages": "Albanian, Serbian"
       },
       "cities": [
@@ -3316,8 +4771,7 @@
       "name": "Ukraine",
       "mapId": "804",
       "iso3": "UKR",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Kyiv",
         "currency": "Ukrainian Hryvnia (UAH)",
@@ -3332,15 +4786,68 @@
         "Zaporizhzhia",
         "Lviv",
         "Kryvyi Rih"
-      ]
+      ],
+      "summary": "A large Eastern European nation currently under nationwide martial law due to Russia's full-scale invasion, with closed civilian airspace and severe wartime security risks.",
+      "overview": "Prior to 2022, Kyiv and Lviv were major IT and cultural hubs, and Ukraine's digital public services (Diia) and overland rail network remain resilient. However, ongoing missile and drone strikes, power-grid disruptions, curfews, and active frontlines make relocation unsuitable for general expats; most foreigners currently in-country are humanitarian workers, journalists, diplomats, or family residents.",
+      "visaInfo": "Ukraine's State Migration Service continues issuing Temporary Residence Permits for employment, volunteering with registered NGOs, study, or family ties, but entry is overland only (via Poland/Slovakia/Hungary/Romania/Moldova). Dual Ukrainian-foreign male citizens aged 23–60 face martial law exit bans; war-risk medical insurance is essential.",
+      "pros": [
+        "Resilient digital government services (Diia) and strong domestic tech culture.",
+        "Low day-to-day living costs outside war-risk insurance and logistics.",
+        "Rich cultural heritage and extensive overland rail connections to EU neighbors."
+      ],
+      "cons": [
+        "Active war, regular air-raid alerts, missile/drone threats nationwide, and curfews.",
+        "Civilian airspace is completely closed; US/UK/EU Level 4 Do Not Travel advisories.",
+        "Periodic electricity and heating infrastructure disruptions from strikes.",
+        "Standard international travel/health insurance excludes active war zones."
+      ],
+      "metrics": {
+        "warm_weather": 3,
+        "seasonal_variety": 9,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 2,
+        "housing_affordability": 7,
+        "tax_burden": 7,
+        "visa_difficulty": 5,
+        "pace_of_life": 5,
+        "social_tolerance": 6,
+        "safety": 1,
+        "healthcare_quality": 7,
+        "english_barrier": 4,
+        "walkability_transit": 7,
+        "internet_speed": 8,
+        "work_culture": 6,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 6,
+        "foreigner_friendliness": 8,
+        "road_quality": 3,
+        "local_job_market": 6,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 5,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 6
+      },
+      "advisory": {
+        "level": "Do Not Travel (Active War)",
+        "note": "Active war & martial law: Major governments advise against all travel (Level 4). Civilian airspace is closed; missile/drone threats, curfews, and wartime mobilization restrictions apply.",
+        "source": "U.S. Department of State Travel Advisories",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
+      }
     },
     {
       "id": "belarus",
       "name": "Belarus",
       "mapId": "112",
       "iso3": "BLR",
-      "quality": "template",
-      "template": "cold_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Minsk",
         "currency": "Belarusian Ruble (BYN)",
@@ -3355,7 +4862,61 @@
         "Brest",
         "Babruysk",
         "Baranavichy"
-      ]
+      ],
+      "summary": "An authoritarian Eastern European country under heavy Western sanctions, facing severe travel warnings, financial isolation, and restricted borders with EU neighbors.",
+      "overview": "While Minsk is clean and orderly on the surface with low street-crime rates, political repression, surveillance, and Belarus's alignment with Russia have isolated it from Western financial and aviation networks. Most Western payment cards do not work reliably, direct EU flights are halted, and Western embassies have sharply limited consular capacity.",
+      "visaInfo": "Belarus unilaterally extended visa-free stays (30 days; 90 days for Polish/Lithuanian/Latvian citizens) for 38 European nations through Dec 31, 2027, and offers e-visas for others. However, Western governments strongly advise against all travel due to arbitrary detention risks (especially over past social media or border phone inspections), and EU land crossings face sudden closures and multi-day queues.",
+      "pros": [
+        "Low street crime and clean, orderly urban spaces in Minsk.",
+        "Low local living costs for cash-based daily expenses.",
+        "Extensive forests and lakes across the countryside."
+      ],
+      "cons": [
+        "US/UK/EU Level 4 Do Not Travel advisories and arbitrary detention risks for foreigners.",
+        "Severe Western financial sanctions; foreign cards mostly fail (pristine cash required).",
+        "No direct flights to the EU/UK; frequent EU land-border closures and delays.",
+        "Strict authoritarian political environment, censorship, and border device checks."
+      ],
+      "metrics": {
+        "warm_weather": 3,
+        "seasonal_variety": 9,
+        "nature_mountains": 1,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 7,
+        "cost_of_living": 2,
+        "housing_affordability": 8,
+        "tax_burden": 8,
+        "visa_difficulty": 8,
+        "pace_of_life": 4,
+        "social_tolerance": 2,
+        "safety": 3,
+        "healthcare_quality": 6,
+        "english_barrier": 4,
+        "walkability_transit": 7,
+        "internet_speed": 10,
+        "work_culture": 4,
+        "humidity_level": 9,
+        "air_quality": 8,
+        "sunshine_hours": 2,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 7,
+        "bureaucracy_difficulty": 7,
+        "foreigner_friendliness": 6,
+        "road_quality": 4,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 6,
+        "ease_of_doing_business": 2,
+        "childcare_quality": 7
+      },
+      "advisory": {
+        "level": "Do Not Travel (Sanctions & Detention Risk)",
+        "note": "Sanctions & arbitrary detention risk: US/UK/EU maintain Level 4 'Do Not Travel' advisories. Western payment cards rarely work, direct EU/UK flights are suspended, and border device checks carry detention risks.",
+        "source": "U.S. Department of State Travel Advisories",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
+      }
     },
     {
       "id": "moldova",
@@ -3386,7 +4947,7 @@
       "mapId": "400",
       "iso3": "JOR",
       "quality": "template",
-      "template": "desert_gulf",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Amman",
         "currency": "Jordanian Dinar (JOD)",
@@ -3409,7 +4970,7 @@
       "mapId": "422",
       "iso3": "LBN",
       "quality": "template",
-      "template": "warm_europe",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Beirut",
         "currency": "Lebanese Pound (LBP)",
@@ -3424,7 +4985,13 @@
         "Jounieh",
         "Byblos",
         "Baalbek"
-      ]
+      ],
+      "advisory": {
+        "level": "Do Not Travel",
+        "note": "US State Dept Level 4 (Do Not Travel): armed conflict, regional hostilities, terrorism, civil unrest, and severe economic/banking crisis. Previous 'warm_europe' template falsely portrayed it as a calm Mediterranean lifestyle destination.",
+        "source": "U.S. Department of State Travel Advisories — Lebanon",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/lebanon-travel-advisory.html"
+      }
     },
     {
       "id": "oman",
@@ -3501,7 +5068,7 @@
       "mapId": "031",
       "iso3": "AZE",
       "quality": "template",
-      "template": "temperate_europe",
+      "template": "caucasus_central_asia",
       "facts": {
         "capital": "Baku",
         "currency": "Azerbaijani Manat (AZN)",
@@ -3524,10 +5091,10 @@
       "mapId": "860",
       "iso3": "UZB",
       "quality": "template",
-      "template": "temperate_europe",
+      "template": "caucasus_central_asia",
       "facts": {
         "capital": "Tashkent",
-        "currency": "Uzbekistani Som (UZS)",
+        "currency": "Uzbekistan Sum (UZS)",
         "languages": "Uzbek"
       },
       "cities": [
@@ -3593,7 +5160,7 @@
       "mapId": "795",
       "iso3": "TKM",
       "quality": "template",
-      "template": "desert_gulf",
+      "template": "caucasus_central_asia",
       "facts": {
         "capital": "Ashgabat",
         "currency": "Turkmenistani Manat (TMT)",
@@ -3608,15 +5175,20 @@
         "Turkmenbasy",
         "Bayramaly",
         "Anau"
-      ]
+      ],
+      "advisory": {
+        "level": "Closed State / Entry Restrictions",
+        "note": "Although rated Level 1 for general street safety, Turkmenistan is one of the world's most closed states: entry requires a government-approved Letter of Invitation, global internet/social media are heavily censored, and the previous 'desert_gulf' template was completely inaccurate.",
+        "source": "U.S. Department of State Travel Information — Turkmenistan",
+        "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Turkmenistan.html"
+      }
     },
     {
       "id": "china",
       "name": "China",
       "mapId": "156",
       "iso3": "CHN",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Beijing",
         "currency": "Renminbi (CNY)",
@@ -3631,7 +5203,56 @@
         "Hangzhou",
         "Wuhan",
         "Xian"
-      ]
+      ],
+      "summary": "A continental economic giant with futuristic megacities, unmatched high-speed rail, and ultra-convenient digital life, balanced by strict internet controls and visa rules.",
+      "overview": "China offers astonishing urban scale, safe streets, vast geographic variety, and a remarkably affordable, hyper-digitized daily lifestyle (WeChat/Alipay, rapid delivery, massive high-speed rail network). Foreign residents must navigate the Great Firewall (internet censorship), strict political and regulatory controls, a steep Mandarin language barrier, and employer-tied residency rules.",
+      "visaInfo": "While China expanded 30-day visa-free short stays for dozens of countries, working or living long-term is strictly forbidden on visa-free entry. Legal residence requires a Chinese employer-sponsored Foreigner's Work Permit Notice, an entry Z-visa obtained abroad, and conversion to a Working Residence Permit within 30 days of arrival. No digital nomad visa.",
+      "pros": [
+        "Unmatched high-speed rail network and ultra-modern megacity infrastructure.",
+        "Very low street crime and high everyday physical safety.",
+        "Remarkably affordable food, transit, and hyper-convenient digital apps.",
+        "Vast geographic and culinary diversity across every climate zone."
+      ],
+      "cons": [
+        "Strict internet censorship (Great Firewall) and limited political freedoms.",
+        "High Mandarin language barrier outside small international enclaves.",
+        "Strict, employer-tied work visa rules with no digital nomad route.",
+        "Air pollution in northern/industrial cities and intense local work hours."
+      ],
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 8,
+        "nature_mountains": 9,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 5,
+        "cost_of_living": 4,
+        "housing_affordability": 5,
+        "tax_burden": 6,
+        "visa_difficulty": 8,
+        "pace_of_life": 9,
+        "social_tolerance": 4,
+        "safety": 9,
+        "healthcare_quality": 7,
+        "english_barrier": 8,
+        "walkability_transit": 9,
+        "internet_speed": 8,
+        "work_culture": 9,
+        "humidity_level": 6,
+        "air_quality": 4,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 8,
+        "bureaucracy_difficulty": 8,
+        "foreigner_friendliness": 6,
+        "road_quality": 9,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "nepal",
@@ -3662,7 +5283,7 @@
       "mapId": "050",
       "iso3": "BGD",
       "quality": "template",
-      "template": "asia_tropical",
+      "template": "south_asia_developing",
       "facts": {
         "capital": "Dhaka",
         "currency": "Bangladeshi Taka (BDT)",
@@ -3677,7 +5298,13 @@
         "Barisal",
         "Rangpur",
         "Mymensingh"
-      ]
+      ],
+      "advisory": {
+        "level": "Increased Caution / Regional Level 4",
+        "note": "US State Dept Level 2 (Exercise Increased Caution) nationwide, with Level 4 (Do Not Travel) warnings for the Chittagong Hill Tracts, Myanmar border areas, and Cox's Bazar refugee camps due to unrest, crime, and kidnapping.",
+        "source": "U.S. Department of State Travel Advisories — Bangladesh",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bangladesh-travel-advisory.html"
+      }
     },
     {
       "id": "pakistan",
@@ -3685,7 +5312,7 @@
       "mapId": "586",
       "iso3": "PAK",
       "quality": "template",
-      "template": "asia_tropical",
+      "template": "south_asia_developing",
       "facts": {
         "capital": "Islamabad",
         "currency": "Pakistani Rupee (PKR)",
@@ -3700,7 +5327,13 @@
         "Peshawar",
         "Multan",
         "Hyderabad"
-      ]
+      ],
+      "advisory": {
+        "level": "Reconsider Travel / Regional Level 4",
+        "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) zones in Balochistan, Khyber Pakhtunkhwa, and areas near the Line of Control due to terrorism and armed conflict.",
+        "source": "U.S. Department of State Travel Advisories — Pakistan",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/pakistan-travel-advisory.html"
+      }
     },
     {
       "id": "maldives",
@@ -3815,7 +5448,13 @@
         "Pathein",
         "Monywa",
         "Taunggyi"
-      ]
+      ],
+      "advisory": {
+        "level": "Do Not Travel",
+        "note": "US State Dept Level 4 (Do Not Travel): widespread civil war and armed conflict following the military coup, arbitrary detention, landmines, and severely degraded infrastructure. Previous 'asia_tropical' template falsely portrayed it as a peaceful budget paradise.",
+        "source": "U.S. Department of State Travel Advisories — Burma (Myanmar)",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burma-travel-advisory.html"
+      }
     },
     {
       "id": "tunisia",
@@ -3823,7 +5462,7 @@
       "mapId": "788",
       "iso3": "TUN",
       "quality": "template",
-      "template": "warm_europe",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Tunis",
         "currency": "Tunisian Dinar (TND)",
@@ -3846,7 +5485,7 @@
       "mapId": "012",
       "iso3": "DZA",
       "quality": "template",
-      "template": "desert_gulf",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Algiers",
         "currency": "Algerian Dinar (DZD)",
@@ -3869,7 +5508,7 @@
       "mapId": "434",
       "iso3": "LBY",
       "quality": "template",
-      "template": "desert_gulf",
+      "template": "mena_non_gulf",
       "facts": {
         "capital": "Tripoli",
         "currency": "Libyan Dinar (LYD)",
@@ -3884,7 +5523,13 @@
         "Zawiya",
         "Zliten",
         "Ajdabiya"
-      ]
+      ],
+      "advisory": {
+        "level": "Do Not Travel",
+        "note": "US State Dept Level 4 (Do Not Travel): active armed conflict, terrorism, civil unrest, kidnapping, unexploded landmines, and no active US embassy presence. Previous 'desert_gulf' template falsely claimed high safety and zero tax.",
+        "source": "U.S. Department of State Travel Advisories — Libya",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/libya-travel-advisory.html"
+      }
     },
     {
       "id": "senegal",
@@ -3892,7 +5537,7 @@
       "mapId": "686",
       "iso3": "SEN",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Dakar",
         "currency": "West African CFA Franc (XOF)",
@@ -3915,7 +5560,7 @@
       "mapId": "288",
       "iso3": "GHA",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Accra",
         "currency": "Ghanaian Cedi (GHS)",
@@ -3938,7 +5583,7 @@
       "mapId": "566",
       "iso3": "NGA",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Abuja",
         "currency": "Nigerian Naira (NGN)",
@@ -3953,7 +5598,13 @@
         "Benin City",
         "Kaduna",
         "Enugu"
-      ]
+      ],
+      "advisory": {
+        "level": "Reconsider Travel / Regional Level 4",
+        "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) warnings across multiple northern and central states due to violent crime, kidnapping-for-ransom, terrorism, and civil unrest.",
+        "source": "U.S. Department of State Travel Advisories — Nigeria",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nigeria-travel-advisory.html"
+      }
     },
     {
       "id": "ethiopia",
@@ -3961,11 +5612,11 @@
       "mapId": "231",
       "iso3": "ETH",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Addis Ababa",
         "currency": "Ethiopian Birr (ETB)",
-        "languages": "Amharic"
+        "languages": "Amharic, Oromo, Somali, Tigrinya, Afar"
       },
       "cities": [
         "Addis Ababa",
@@ -3976,7 +5627,13 @@
         "Awasa",
         "Adama",
         "Jimma"
-      ]
+      ],
+      "advisory": {
+        "level": "Reconsider Travel / Regional Level 4",
+        "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) zones in Amhara, Tigray, Afar, and border regions due to armed conflict, civil unrest, kidnapping, and communications disruptions.",
+        "source": "U.S. Department of State Travel Advisories — Ethiopia",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ethiopia-travel-advisory.html"
+      }
     },
     {
       "id": "tanzania",
@@ -3984,7 +5641,7 @@
       "mapId": "834",
       "iso3": "TZA",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Dodoma",
         "currency": "Tanzanian Shilling (TZS)",
@@ -4007,7 +5664,7 @@
       "mapId": "800",
       "iso3": "UGA",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Kampala",
         "currency": "Ugandan Shilling (UGX)",
@@ -4022,7 +5679,13 @@
         "Mbale",
         "Masaka",
         "Lira"
-      ]
+      ],
+      "advisory": {
+        "level": "Do Not Travel",
+        "note": "US State Dept Level 4 (Do Not Travel): violent crime, terrorism risks in public spaces, civil unrest, localized health outbreak risks, and severe legal risks under the Anti-Homosexuality Act.",
+        "source": "U.S. Department of State Travel Advisories — Uganda",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/uganda-travel-advisory.html"
+      }
     },
     {
       "id": "rwanda",
@@ -4030,11 +5693,11 @@
       "mapId": "646",
       "iso3": "RWA",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Kigali",
         "currency": "Rwandan Franc (RWF)",
-        "languages": "Kinyarwanda, English, French"
+        "languages": "Kinyarwanda, English, French, Swahili"
       },
       "cities": [
         "Kigali",
@@ -4057,7 +5720,7 @@
       "facts": {
         "capital": "Port Louis",
         "currency": "Mauritian Rupee (MUR)",
-        "languages": "English, French"
+        "languages": "English, French (de facto; Mauritian Creole most widely spoken)"
       },
       "cities": [
         "Port Louis",
@@ -4099,7 +5762,7 @@
       "mapId": "450",
       "iso3": "MDG",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "sub_saharan_africa",
       "facts": {
         "capital": "Antananarivo",
         "currency": "Malagasy Ariary (MGA)",
@@ -4122,7 +5785,7 @@
       "mapId": "242",
       "iso3": "FJI",
       "quality": "template",
-      "template": "warm_island",
+      "template": "pacific_islands",
       "facts": {
         "capital": "Suva",
         "currency": "Fijian Dollar (FJD)",
@@ -4145,7 +5808,7 @@
       "mapId": "882",
       "iso3": "WSM",
       "quality": "template",
-      "template": "warm_island",
+      "template": "pacific_islands",
       "facts": {
         "capital": "Apia",
         "currency": "Samoan Tālā (WST)",
@@ -4168,7 +5831,7 @@
       "mapId": "776",
       "iso3": "TON",
       "quality": "template",
-      "template": "warm_island",
+      "template": "pacific_islands",
       "facts": {
         "capital": "Nukuʻalofa",
         "currency": "Tongan Paʻanga (TOP)",
@@ -4191,11 +5854,11 @@
       "mapId": "598",
       "iso3": "PNG",
       "quality": "template",
-      "template": "latam_tropical",
+      "template": "melanesia_developing",
       "facts": {
         "capital": "Port Moresby",
         "currency": "Papua New Guinean Kina (PGK)",
-        "languages": "Tok Pisin, English, Hiri Motu"
+        "languages": "Tok Pisin, English, Hiri Motu, Papua New Guinean Sign Language"
       },
       "cities": [
         "Port Moresby",
@@ -4206,7 +5869,13 @@
         "Goroka",
         "Rabaul",
         "Kokopo"
-      ]
+      ],
+      "advisory": {
+        "level": "Reconsider Travel",
+        "note": "US State Dept Level 3 (Reconsider Travel) due to high violent crime, armed robbery, tribal violence in the Highlands, civil unrest, and maritime piracy.",
+        "source": "U.S. Department of State Travel Advisories — Papua New Guinea",
+        "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/papua-new-guinea-travel-advisory.html"
+      }
     },
     {
       "id": "vanuatu",
@@ -4214,7 +5883,7 @@
       "mapId": "548",
       "iso3": "VUT",
       "quality": "template",
-      "template": "warm_island",
+      "template": "pacific_islands",
       "facts": {
         "capital": "Port Vila",
         "currency": "Vanuatu Vatu (VUV)",

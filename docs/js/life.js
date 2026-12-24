@@ -1,10 +1,10 @@
 /**
  * Country Compass - UI controller.
  * Reads sliders/importance pills, ranks countries with the shared engine, renders cards + details,
- * and runs the persona quiz. Data comes from data/countries.json (hand-made estimates) with World Bank values merged in.
+ * and runs the persona quiz. Data comes from data/countries.json with open datasets merged from data/indicators.json.
  */
 import {
-  rank, escapeHTML, matchClass, debounce,
+  rank, escapeHTML, matchClass, scoreText, debounce,
   readHashState, writeHashState, setupCopyLink, reloadOnExternalHashChange,
 } from "./engine.js";
 import { METRICS, countryMetrics, loadCountryData, describeSource, formatNumber } from "./metrics.js";
@@ -50,7 +50,7 @@ const PERSONA_PRESETS = {
     },
   },
   family: {
-    toggles: { "toggle-society_lifestyle": true, "toggle-cost_visas": true },
+    toggles: { "toggle-society_lifestyle": true, "toggle-cost_visas": true, "toggle-climate_nature": true },
     metrics: {
       safety: { importance: 10 },
       healthcare_quality: { importance: 10 },
@@ -90,7 +90,7 @@ const PERSONA_PRESETS = {
 // ---------- State & DOM ----------
 let allCountries = [];
 let meta = {};
-let worldBank = null;       // World Bank metadata (units, transforms), or null if it failed to load
+let indicators = null;      // Open indicator metadata (sources, units, transforms), or null if it failed to load
 let rankings = [];          // [{item, score, breakdown}] for the current pool
 let activeId = null;
 let visibleCount = PAGE_SIZE;
@@ -152,8 +152,13 @@ function getPreferences() {
 
 function applyPreset(persona) {
   activePersona = persona;
+  if (persona === "custom") return; // keep the user's current settings when switching back to Custom
   const preset = PERSONA_PRESETS[persona];
-  for (const id of ALL_TOGGLES) setToggle(id, !!preset.toggles[id]);
+  const toggles = { ...preset.toggles };
+  for (const [key, p] of Object.entries(preset.metrics)) {
+    if ((p.importance ?? 0) > 0 && ADVANCED_METRIC_SECTIONS[key]) toggles[ADVANCED_METRIC_SECTIONS[key]] = true;
+  }
+  for (const id of ALL_TOGGLES) setToggle(id, !!toggles[id]);
   for (const key of Object.keys(METRICS)) {
     const p = preset.metrics[key] || {};
     setSliderValue(key, p.value ?? 5);
@@ -176,10 +181,11 @@ function syncHash() {
     p: activePersona === "custom" ? null : activePersona,
     all: includeTemplates.checked,
     sel: activeId,
+    v: detailsView.hidden ? null : "details",
   });
 }
 
-// Restores a shared link's settings. Returns true when the URL carried state.
+// Restores a shared link's settings. Returns true when the URL requested the Details tab.
 function applySharedState() {
   const shared = readHashState(METRICS);
   if (!shared) return false;
@@ -190,7 +196,7 @@ function applySharedState() {
   setActivePersonaButton(activePersona);
   includeTemplates.checked = shared.params.get("all") === "1";
   activeId = shared.params.get("sel");
-  return Boolean(activeId);
+  return shared.params.get("v") === "details";
 }
 
 const REPO = "https://github.com/kazulak/country-compatibility";
@@ -234,7 +240,8 @@ function syncSelection() {
 function getFilteredRankings() {
   const term = searchInput.value.toLowerCase().trim();
   const minScore = Number(scoreFilter.value) || 0;
-  return rankings.filter(r => r.score >= minScore && (!term || r.item.name.toLowerCase().includes(term)));
+  return rankings.filter(r => (minScore === 0 || (r.score != null && r.score >= minScore))
+    && (!term || r.item.name.toLowerCase().includes(term)));
 }
 
 function onFilterChange() {
@@ -279,10 +286,10 @@ function renderRankingsList() {
           <h3 class="card-name">${escapeHTML(country.name)}</h3>
           ${qualityBadge(country)}
         </div>
-        <span class="card-match-badge ${cls}">${score}%</span>
+        <span class="card-match-badge ${cls}">${scoreText(score)}</span>
       </div>
       <p class="card-summary">${escapeHTML(country.summary)}</p>
-      <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score}%;"></div></div>
+      <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score ?? 0}%;"></div></div>
     `;
     onActivate(card, () => selectCountry(country.id));
     resultsList.appendChild(card);
@@ -334,6 +341,7 @@ function showTab(name) {
     $(id).classList.toggle("active", on);
     $(id).setAttribute("aria-selected", String(on));
   }
+  syncHash();
 }
 
 function updateMap() {
@@ -360,16 +368,18 @@ function listHTML(items) {
 }
 
 function dataNoteHTML(c) {
-  const n = Object.values(c.sources || {}).filter(src => src.kind === "worldbank").length;
+  const n = Object.values(c.sources || {}).filter(src => src.kind === "data").length;
   const total = Object.keys(METRICS).length;
+  const advisory = c.advisory
+    ? `<div class="advisory-banner" role="alert"><strong>Travel &amp; Safety Advisory (${escapeHTML(c.advisory.level)}):</strong> ${escapeHTML(c.advisory.note)} <a href="${escapeHTML(c.advisory.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.advisory.source)}</a></div>`
+    : "";
   if (c.quality === "template") {
-    return `<div class="data-note"><strong>Template data.</strong> The text on this page and most scores come from the generic
-      "${escapeHTML(c.templateLabel)}" template. They are identical for every country using that template and were not
-      researched for ${escapeHTML(c.name)}. They may not reflect current events (conflict, travel advisories, sanctions).
-      ${n} of ${total} scores are real World Bank data; the other scores and all text come from the template.</div>`;
+    return `${advisory}<div class="data-note"><strong>Template profile.</strong> The text on this page and the remaining ${total - n} subjective scores come from the generic
+      "${escapeHTML(c.templateLabel)}" template and were not written individually for ${escapeHTML(c.name)}.
+      ${n} of ${total} scores come from public datasets (source and year shown on each).</div>`;
   }
-  return `<div class="data-note">${n} of ${total} scores come from World Bank data (year shown on each). The rest are subjective
-    hand-made estimates (~2025); visa details may be outdated. Check official sources.</div>`;
+  return `${advisory}<div class="data-note">${n} of ${total} scores come from public datasets (source and year shown on each). The remaining ${total - n} are subjective
+    hand-made estimates (~2026); visa rules change frequently — check official government portals.</div>`;
 }
 
 function renderDetails() {
@@ -388,9 +398,10 @@ function renderDetails() {
   const breakdownHTML = breakdown.map(b => {
     const bc = matchClass(b.metricScore);
     const src = c.sources?.[b.key];
-    const isWB = src?.kind === "worldbank";
-    const transform = worldBank?.metrics?.[b.key]?.transform || "";
-    const sourceLine = `<div class="metric-source${isWB ? " metric-source-wb" : ""}"${isWB && transform ? ` title="${escapeHTML(transform)}"` : ""}>${isWB ? `<span class="wb-pill">WB</span> ` : ""}${escapeHTML(describeSource(c, b.key, worldBank))}</div>`;
+    const isReal = src?.kind === "data";
+    const transform = indicators?.metrics?.[b.key]?.transform || "";
+    const pill = isReal ? `<span class="wb-pill">${escapeHTML(src.shortSource || "DATA")}</span> ` : "";
+    const sourceLine = `<div class="metric-source${isReal ? " metric-source-wb" : ""}"${isReal && transform ? ` title="${escapeHTML(transform)}"` : ""}>${pill}${escapeHTML(describeSource(c, b.key, indicators))}</div>`;
     const rating = b.type === "preference" ? `Target: ${b.target} | Rating: ${b.value}` : `Rating: ${b.value}/10`;
     return `
       <div class="breakdown-card">
@@ -405,13 +416,13 @@ function renderDetails() {
       </div>`;
   }).join("");
 
-  const wbf = c.worldBankFacts || {};
+  const indFacts = c.indicatorFacts || {};
   const factItems = [
     ["Capital City", c.facts?.capital, ""],
     ["Official Language(s)", c.facts?.languages, ""],
     ["Currency", c.facts?.currency, ""],
-    ["Population", wbf.population && formatNumber(wbf.population.value), wbf.population && `World Bank ${wbf.population.year}`],
-    ["GDP per capita (PPP)", wbf.gdpPerCapitaPPP && `$${formatNumber(wbf.gdpPerCapitaPPP.value)}`, wbf.gdpPerCapitaPPP && `World Bank ${wbf.gdpPerCapitaPPP.year}`],
+    ["Population", indFacts.population && formatNumber(indFacts.population.value), indFacts.population && `${indFacts.population.source || "World Bank"} ${indFacts.population.year}`],
+    ["GDP per capita (PPP)", indFacts.gdpPerCapitaPPP && `$${formatNumber(indFacts.gdpPerCapitaPPP.value)}`, indFacts.gdpPerCapitaPPP && `${indFacts.gdpPerCapitaPPP.source || "World Bank"} ${indFacts.gdpPerCapitaPPP.year}`],
   ];
   const facts = factItems
     .filter(([, v]) => v)
@@ -434,7 +445,7 @@ function renderDetails() {
         <p class="subtitle">${escapeHTML(summary)}</p>
       </div>
       <div class="details-score-box">
-        <span class="details-percentage ${cls}">${score}%</span>
+        <span class="details-percentage ${cls}">${scoreText(score)}</span>
         <span class="details-score-label">Compatibility Match</span>
       </div>
     </header>
@@ -474,13 +485,13 @@ function renderDetails() {
 
     <section class="detail-section" aria-labelledby="detail-title-breakdown">
       <h3 class="detail-section-title" id="detail-title-breakdown">Metric-by-Metric Compatibility</h3>
-      <div class="breakdown-grid">${breakdownHTML}</div>
+      ${breakdownHTML ? `<div class="breakdown-grid">${breakdownHTML}</div>` : `<p class="card-summary">All metrics are currently turned off. Enable at least one metric to see a breakdown.</p>`}
     </section>
 
     <p class="detail-links">
       <a href="${escapeHTML(reportErrorURL(c))}" target="_blank" rel="noopener noreferrer">Report an error for ${escapeHTML(c.name)}</a>
       · <a href="about.html">How the score works</a>
-      · <a href="about.html#world-bank">Where the real data comes from</a>
+      · <a href="about.html#open-data">Where the real data comes from</a>
     </p>
   `;
 }
@@ -622,9 +633,17 @@ function renderPrioritiesList() {
   });
 }
 
+let lastSlide4CountryKey = null;
+
 function populateAdaptiveSlide4() {
   const checked = quizForm.querySelector('input[name="q-current-country"]:checked');
   const country = checked ? allCountries.find(c => c.name === checked.value) : null;
+  const key = country?.id || "__none__";
+  const slide4 = $("quiz-slide-4");
+  // Preserve user answers when returning to Slide 4 without changing the home country.
+  if (lastSlide4CountryKey === key && slide4.childElementCount > 0) return;
+  lastSlide4CountryKey = key;
+
   const name = country?.name;
   const cost = country?.metrics?.cost_of_living ?? 5;
   const warm = country?.metrics?.warm_weather ?? 5;
@@ -636,7 +655,7 @@ function populateAdaptiveSlide4() {
     : warm >= 7 ? `${name} is rated as a warm climate. What weather profile are you looking for next?`
     : `${name} is rated as a cool or seasonal climate. What weather profile do you prefer next?`;
 
-  $("quiz-slide-4").innerHTML = `
+  slide4.innerHTML = `
     ${quizQuestion(costQuestion)}
     <div class="quiz-options">${optionCards("q-adaptive-financial", cost >= 7 ? QUIZ_COST_HIGH : QUIZ_COST_LOW)}</div>
     ${quizQuestion(climateQuestion, "margin-top: 20px;")}
@@ -662,8 +681,8 @@ const QUIZ_ADJUSTMENTS = {
   balanced_life: [["cost_of_living", 5, 6], ["healthcare_quality", null, 10]],
   keep_warm: [["warm_weather", 9, 10]],
   escape_cold: [["warm_weather", 9, 10]],
-  escape_heat: [["warm_weather", 2, 10], ["seasonal_variety", null, 10]],
-  keep_cool: [["warm_weather", 2, 10], ["seasonal_variety", null, 10]],
+  escape_heat: [["warm_weather", 2, 10], ["seasonal_variety", 9, 10]],
+  keep_cool: [["warm_weather", 2, 10], ["seasonal_variety", 9, 10]],
   english_barrier: [["english_barrier", null, 10]],
   willing_basic: [["english_barrier", null, 3]],
   immersion: [["english_barrier", null, 0]],
@@ -694,6 +713,7 @@ function finishQuiz() {
 
 // The quiz is a modal dialog: focus moves in, Tab stays inside, focus returns on close.
 function openQuiz() {
+  lastSlide4CountryKey = null;
   buildQuizSlides();
   currentQuizSlide = 1;
   showQuizSlide(1);
@@ -711,9 +731,13 @@ function trapQuizFocus(e) {
   if (e.key !== "Tab" || quizModal.hidden) return;
   const focusable = [...quizModal.querySelectorAll("button, input, [tabindex]")]
     .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focusable.length) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
+  if (!focusable.includes(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && document.activeElement === first) {
     e.preventDefault();
     last.focus();
   } else if (!e.shiftKey && document.activeElement === last) {
@@ -784,7 +808,7 @@ reloadOnExternalHashChange();
 loadCountryData()
   .then(data => {
     meta = data.meta;
-    worldBank = data.worldBank;
+    indicators = data.indicators;
     allCountries = data.countries;
     const openShared = applySharedState();
     initMap();

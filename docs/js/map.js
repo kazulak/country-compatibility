@@ -16,15 +16,14 @@ const D3_MODULES = [
   "d3-selection@3.0.0", "d3-transition@3.0.1", "d3-zoom@3.0.0",
   "d3-geo@3.1.1", "d3-array@3.2.4", "d3-scale@4.0.2", "d3-scale-chromatic@3.1.0",
 ].map(m => `https://cdn.jsdelivr.net/npm/${m}/+esm`);
-const TOPOJSON_URL = "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm";
-const ATLAS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+const TOPOJSON_URL = "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm";
+const ATLAS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
 
 const SCORE_MIN = 30;
 const SCORE_MAX = 100;
 const MICROSTATE_AREA_PX = 20;
 const FILL_NOT_INCLUDED = "#4a4a56";
 const FILL_NO_DATA = "#222226";
-const ACTIVE_STROKE = "#ffffff";
 
 // Cached across map instances: { d3, topojson, features }.
 let libsPromise = null;
@@ -104,7 +103,9 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
     const fillOf = (f) => {
       const c = countryOf(f);
       if (!c) return FILL_NO_DATA;
-      return scores.has(c.id) ? color(scores.get(c.id)) : FILL_NOT_INCLUDED;
+      if (!scores.has(c.id)) return FILL_NOT_INCLUDED;
+      const sc = scores.get(c.id);
+      return sc == null ? FILL_NO_DATA : color(sc);
     };
 
     const paths = landG.selectAll("path").data(features).join("path")
@@ -119,13 +120,13 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
     // ---- tooltip / events ----
     function tooltipHTML(f) {
       const c = countryOf(f);
-      const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-      if (!c) return `<strong>${esc(f.properties?.name ?? "Unknown")}</strong><span>No data</span>`;
+      if (!c) return `<strong>${escapeHTML(f.properties?.name ?? "Unknown")}</strong><span>No data</span>`;
       const label = c.quality === "template" ? "Template" : "Curated";
+      const sc = scores.get(c.id);
       const match = scores.has(c.id)
-        ? `Match: ${scores.get(c.id)}%`
+        ? (sc == null ? "Match: n/a" : `Match: ${sc}%`)
         : "Not included, enable template countries";
-      return `<strong>${esc(c.name)}</strong><span>${match}</span><em>${label}</em>`;
+      return `<strong>${escapeHTML(c.name)}</strong><span>${match}</span><em>${label}</em>`;
     }
     function showTip(event, f) {
       tooltip.html(tooltipHTML(f)).attr("hidden", null);
@@ -161,10 +162,11 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
     const dotRadius = () => Math.max(1.5, 4 / k);
 
     // ---- layout (re)computation ----
+    const svgNode = svg.node();
     let width = 0, height = 0;
     function layout() {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
+      const w = svgNode.clientWidth || container.clientWidth;
+      const h = svgNode.clientHeight || container.clientHeight;
       if (w < 10 || h < 10) return false;
       // Re-projecting every path is expensive; skip resize callbacks that don't change the size.
       if (w === width && h === height) return true;
@@ -206,7 +208,9 @@ export function createWorldMap(container, { countries = [], onSelect = () => {} 
       dotSel.classed("is-active", d => d.c.id === activeId);
     }
 
-    new ResizeObserver(() => layout()).observe(container);
+    const resizeObserver = new ResizeObserver(() => layout());
+    resizeObserver.observe(svgNode);
+    resizeObserver.observe(container);
     layout();
 
     // ---- controls & legend ----

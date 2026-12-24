@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Country Compass</title>
-  <meta name="description" content="A just-for-fun country matcher: set your priorities and see which of 20 hand-written country profiles fit. Most scores are subjective estimates; 7 of 32 metrics use World Bank data.">
+  <meta name="description" content="A just-for-fun country matcher: set your priorities and rank 120 countries using 26 public-dataset indicators and 6 subjective estimates.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Country Compass">
-  <meta property="og:description" content="A just-for-fun country matcher: set your priorities and see which of 20 hand-written country profiles fit. Most scores are subjective estimates; 7 of 32 metrics use World Bank data.">
+  <meta property="og:description" content="A just-for-fun country matcher: set your priorities and rank 120 countries using 26 public-dataset indicators and 6 subjective estimates.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <div class="app-container">
@@ -24,7 +24,7 @@
         </div>
         <h1>🌏 Country Compass</h1>
         <p>Adjust the core metrics or enable each section's advanced toggle for extra ones.</p>
-        <div class="disclaimer-banner" role="note"><strong>Just for fun — mostly estimates.</strong> 7 of 32 metrics (safety, air, internet access, income, life expectancy, price level, forest cover) use real World Bank data; the rest are subjective 0–10 estimates made by hand. Only 20 countries were written individually; the other 100 use generic regional templates. Check official sources before making real decisions. <a href="about.html">Read the limitations</a></div>
+        <div class="disclaimer-banner" role="note"><strong>Just for fun — proxies &amp; estimates.</strong> 26 of 32 metrics come from public datasets (World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA Factbook, World Happiness Report, V-Dem, ILOSTAT, UNU-WIDER, EF EPI); the other 6 are subjective estimates. 47 countries have individually researched profiles; 73 use regional templates for text and estimates. Check official sources before making real decisions. <a href="about.html">Read the limitations</a></div>
         <nav class="page-links" aria-label="About this site">
           <a href="about.html">How it works &amp; limitations</a>
           <a href="table.html">All data</a>
@@ -67,7 +67,7 @@
               <span class="pref-desc">0 = Cold, 10 = Hot</span>
             </div>
             <div class="metric-info-box" id="info-warm_weather" hidden>
-              Specifies your ideal temperature profile. Higher scores correspond to tropical climates (like Thailand), while lower scores correspond to cold/arctic climates (like Norway/Finland).
+              Open-Meteo ERA5 5-year mean annual temperature at the country's capital (0°C = 0, 28°C+ = 10). Regional climates within large countries vary widely.
             </div>
             <div class="pref-controls">
               <div class="slider-container">
@@ -97,7 +97,7 @@
               <span class="pref-desc">0 = Constant, 10 = 4 Seasons</span>
             </div>
             <div class="metric-info-box" id="info-seasonal_variety" hidden>
-              Whether you prefer distinct winter, spring, summer, and autumn seasons (high score, like Germany) or stable temperatures year-round (low score, like Singapore).
+              Open-Meteo ERA5 temperature swing between warmest and coldest month at the capital (2°C = 0, 28°C+ = 10).
             </div>
             <div class="pref-controls">
               <div class="slider-container">
@@ -121,13 +121,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-nature_mountains">
-                Mountains &amp; Skiing
+                Mountains &amp; Elevation
                 <button type="button" class="info-btn" data-info="nature_mountains" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">Alpine hiking, slopes</span>
+              <span class="pref-desc">Highest &amp; mean elevation</span>
             </div>
             <div class="metric-info-box" id="info-nature_mountains" hidden>
-              Importance of having alpine topography, mountain landscapes, hiking peaks, or skiing resorts nearby (like Switzerland/Norway).
+              CIA World Factbook highest and mean elevation blend (highest scores in Nepal, Chile, Switzerland, Austria; 0 in flat island/desert states).
             </div>
             <div class="pref-controls">
               <div class="importance-select" style="width: 100%;">
@@ -147,13 +147,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-nature_lakes_rivers">
-                Lakes &amp; Rivers
+                Freshwater Resources (internal)
                 <button type="button" class="info-btn" data-info="nature_lakes_rivers" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">Sweet water recreation</span>
+              <span class="pref-desc">Renewable water per capita</span>
             </div>
             <div class="metric-info-box" id="info-nature_lakes_rivers" hidden>
-              Importance of freshwater bodies, lakes, and rivers for scenery, swimming, or water activities like kayaking (like Finland/Canada).
+              World Bank renewable internal freshwater resources per capita (m³/person). Counts internal flows only, undercounting transboundary rivers like the Rhine or Nile.
             </div>
             <div class="pref-controls">
               <div class="importance-select" style="width: 100%;">
@@ -173,13 +173,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-nature_sea_beaches">
-                Sea &amp; Beaches
+                Coastline &amp; Sea Access
                 <button type="button" class="info-btn" data-info="nature_sea_beaches" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">Coastlines, surfing</span>
+              <span class="pref-desc">Maritime coastline &amp; density</span>
             </div>
             <div class="metric-info-box" id="info-nature_sea_beaches" hidden>
-              Importance of ocean coastlines, beaches, coastal climate, or surfing opportunities (like Australia/Portugal).
+              CIA World Factbook maritime coastline length and coastal density (0 for landlocked countries). Measures sea access, not warm swimming beaches.
             </div>
             <div class="pref-controls">
               <div class="importance-select" style="width: 100%;">
@@ -234,7 +234,7 @@
                 <span class="pref-desc">0 = Very Dry, 10 = Tropical/Wet</span>
               </div>
               <div class="metric-info-box" id="info-humidity_level" hidden>
-                Preferred humidity index. 0 matches dry arid regions (UAE), while 10 matches high humidity tropical rainforests (Malaysia/Thailand).
+                Open-Meteo ERA5 5-year mean annual relative humidity at the capital (30% = 0, 85%+ = 10).
               </div>
               <div class="pref-controls">
                 <div class="slider-container">
@@ -290,7 +290,7 @@
                 <span class="pref-desc">Sunlight, blue skies</span>
               </div>
               <div class="metric-info-box" id="info-sunshine_hours" hidden>
-                Importance of clear blue skies and abundant sunshine throughout the year (highest matches in UAE, Spain, Mexico, Portugal).
+                Open-Meteo ERA5 5-year mean annual sunshine duration at the capital (ERA5-calibrated scale: 2,200 h/yr = 0, 4,000 h/yr = 10).
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -354,13 +354,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-housing_affordability">
-                Housing Affordability
+                Housing &amp; Utilities Cost (ICP)
                 <button type="button" class="info-btn" data-info="housing_affordability" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">Rental markets, pricing</span>
+              <span class="pref-desc">Lower USD housing price level</span>
             </div>
             <div class="metric-info-box" id="info-housing_affordability" hidden>
-              How easy/affordable it is to secure housing. High score indicates a stable rental/buyer market; low score indicates severe housing shortage or bubble pricing (e.g. Amsterdam/Sydney).
+              World Bank ICP 2021 housing and utilities price level index (market USD). Higher score = cheaper in USD; does not measure local rent-to-income ratios.
             </div>
             <div class="pref-controls">
               <div class="importance-select" style="width: 100%;">
@@ -380,13 +380,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-tax_burden">
-                Preferred Tax Rate
+                Tax Revenue (% GDP)
                 <button type="button" class="info-btn" data-info="tax_burden" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">0 = Tax haven, 10 = High taxes</span>
+              <span class="pref-desc">0 = Low tax, 10 = High tax</span>
             </div>
             <div class="metric-info-box" id="info-tax_burden" hidden>
-              Your tax tolerance. Set to a low score if you want to avoid income tax (Singapore). Set to high if you are comfortable with high taxes in exchange for excellent public welfare (Germany/Finland).
+              UNU-WIDER Government Revenue Dataset (via OWID): total tax plus social contributions as % of GDP (0% = 0, 45%+ = 10). Macro average, not individual tax brackets.
             </div>
             <div class="pref-controls">
               <div class="slider-container">
@@ -439,13 +439,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-childcare_education_cost">
-                  School &amp; Childcare Cost
+                  Public Education Spending (% GDP)
                   <button type="button" class="info-btn" data-info="childcare_education_cost" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Affordable public services</span>
+                <span class="pref-desc">Gov. education spending / GDP</span>
               </div>
               <div class="metric-info-box" id="info-childcare_education_cost" hidden>
-                Importance of affordable childcare and free or heavily subsidized public schools. Highest scoring in social democracies (Finland/Norway/Germany).
+                World Bank government expenditure on education (% of GDP, 1% = 0, 7%+ = 10). Measures public funding share, not out-of-pocket private childcare or tuition fees.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -465,13 +465,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-dining_food_cost">
-                  Food &amp; Dining Affordability
+                  Dining &amp; Restaurant Cost (ICP)
                   <button type="button" class="info-btn" data-info="dining_food_cost" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Cheap groceries &amp; restaurants</span>
+                <span class="pref-desc">Lower USD dining price level</span>
               </div>
               <div class="metric-info-box" id="info-dining_food_cost" hidden>
-                Importance of cheap groceries, street markets, and restaurants (high scores in Thailand/Vietnam/Mexico).
+                World Bank ICP 2021 Restaurants &amp; Hotels price level index (market USD). Higher score = cheaper dining out in USD (highest in Vietnam, Thailand, Nigeria).
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -491,13 +491,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-childcare_quality">
-                  Childcare &amp; Schooling Quality
+                  Child Health &amp; Schooling (HCI)
                   <button type="button" class="info-btn" data-info="childcare_quality" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Pre-schools, safety, satisfaction</span>
+                <span class="pref-desc">World Bank Human Capital Index</span>
               </div>
               <div class="metric-info-box" id="info-childcare_quality" hidden>
-                Overall quality and availability of public/private schools and childcare systems. Ranks highest in Finland/Norway.
+                World Bank Human Capital Index (0.35 = 0, 0.85+ = 10), combining early childhood health survival and learning-adjusted years of schooling.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -613,13 +613,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-english_barrier">
-                English-Friendly
+                English Proficiency (EF EPI)
                 <button type="button" class="info-btn" data-info="english_barrier" aria-label="Show description">i</button>
               </span>
               <span class="pref-desc">Getting by with only English</span>
             </div>
             <div class="metric-info-box" id="info-english_barrier" hidden>
-              Importance of living comfortably without speaking the local tongue. Inverts language barriers (highest match in English-official or high proficiency places like Australia/Netherlands/Singapore).
+              EF English Proficiency Index 2026 (plus native English-speaking countries at 10/10). Falls back to hand-made estimate where EF EPI has no data.
             </div>
             <div class="pref-controls">
               <div class="importance-select" style="width: 100%;">
@@ -642,13 +642,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-social_tolerance">
-                  Social Tolerance
+                  Civil Liberties &amp; Rights (V-Dem)
                   <button type="button" class="info-btn" data-info="social_tolerance" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Progressiveness, acceptance</span>
+                <span class="pref-desc">Freedoms &amp; civil rights index</span>
               </div>
               <div class="metric-info-box" id="info-social_tolerance" hidden>
-                Importance of progressive values, openness, diversity support, and general social tolerance (like Netherlands/Canada/Finland/Spain).
+                V-Dem Human Rights / Civil Liberties Index (via OWID, 0–1 scaled to 0–10). Measures institutional freedoms and rights rather than everyday cultural attitudes.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -668,13 +668,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-bureaucracy_difficulty">
-                  Bureaucracy Ease
+                  Government Effectiveness (WGI)
                   <button type="button" class="info-btn" data-info="bureaucracy_difficulty" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Digital, fast paper processes</span>
+                <span class="pref-desc">Public service &amp; admin quality</span>
               </div>
               <div class="metric-info-box" id="info-bureaucracy_difficulty" hidden>
-                Importance of simple, digital, and streamlined administrative processes (e.g. Estonia). Lower scores correspond to frustrating, slow, paper-reliant bureaucracies (Portugal/Spain/Germany).
+                World Bank Worldwide Governance Indicators — Government Effectiveness (-2.5 to +2.5 scaled to 0–10 ease). Measures public administration quality, not specific expat paperwork.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -720,13 +720,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-happiness_index">
-                  Happiness (subjective estimate)
+                  Happiness (World Happiness Report)
                   <button type="button" class="info-btn" data-info="happiness_index" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Subjective well-being &amp; trust</span>
+                <span class="pref-desc">Gallup Cantril life evaluation</span>
               </div>
               <div class="metric-info-box" id="info-happiness_index" hidden>
-                A subjective 0-10 estimate of general well-being and social trust. Not the actual World Happiness Report figure.
+                World Happiness Report 2026 (Gallup World Poll Cantril Ladder, 0–10 scale) via Our World in Data.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -812,13 +812,13 @@
           <div class="preference-item">
             <div class="pref-label-row">
               <span class="pref-name" id="label-work_culture">
-                Work Culture
+                Work Hours (ILO weekly avg)
                 <button type="button" class="info-btn" data-info="work_culture" aria-label="Show description">i</button>
               </span>
-              <span class="pref-desc">0 = Relaxed, 10 = High pressure</span>
+              <span class="pref-desc">0 = Shorter hrs, 10 = Long hrs</span>
             </div>
             <div class="metric-info-box" id="info-work_culture" hidden>
-              Corporate environment. Lower scores focus on strong work-life balance, mandatory vacations, and low overtime pressure (Norway/Netherlands/Portugal). Higher scores indicate overtime and higher competition (Japan/Singapore).
+              ILOSTAT mean weekly hours worked per employed person (25 h/wk = 0, 50 h/wk = 10). Includes part-time workers, so countries with high part-time rates score lower.
             </div>
             <div class="pref-controls">
               <div class="slider-container">
@@ -845,13 +845,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-road_quality">
-                  Road Quality
+                  Transport Infrastructure (LPI)
                   <button type="button" class="info-btn" data-info="road_quality" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Perfect highways, road safety</span>
+                <span class="pref-desc">World Bank LPI infrastructure</span>
               </div>
               <div class="metric-info-box" id="info-road_quality" hidden>
-                Importance of high road infrastructure scores, smooth highway networks, and high road safety (like Switzerland/Singapore/Japan).
+                World Bank Logistics Performance Index trade and transport infrastructure score (1.5 = 0, 4.5+ = 10).
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -897,13 +897,13 @@
             <div class="preference-item">
               <div class="pref-label-row">
                 <span class="pref-name" id="label-ease_of_doing_business">
-                  Ease of Doing Business
+                  Regulatory Quality (WGI)
                   <button type="button" class="info-btn" data-info="ease_of_doing_business" aria-label="Show description">i</button>
                 </span>
-                <span class="pref-desc">Business setup ease, regulations</span>
+                <span class="pref-desc">World Bank WGI regulatory score</span>
               </div>
               <div class="metric-info-box" id="info-ease_of_doing_business" hidden>
-                Subjective estimate of how easy it is to start a company, regulatory clarity, and contract enforcement (not an official index).
+                World Bank Worldwide Governance Indicators — Regulatory Quality (-2.5 to +2.5 scaled to 0–10), measuring government ability to formulate sound private-sector regulations.
               </div>
               <div class="pref-controls">
                 <div class="importance-select" style="width: 100%;">
@@ -1016,7 +1016,7 @@
           </div>
           <label class="template-toggle">
             <input type="checkbox" id="include-templates">
-            Include 100 template-based countries (rough, not individually researched)
+            Include 73 template-based countries (public indicators + generic regional text)
           </label>
         </header>
         <div id="results-list" class="results-list">
@@ -1074,6 +1074,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/life.js?v=9"></script>
+  <script type="module" src="js/life.js?v=10"></script>
 </body>
 </html>

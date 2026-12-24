@@ -6,38 +6,38 @@
 import { loadJSON, resolveCountry } from "./engine.js";
 
 export const METRICS = {
-  warm_weather: { label: "Warm Weather", type: "preference" },
-  seasonal_variety: { label: "Seasonal Variety", type: "preference" },
-  nature_mountains: { label: "Mountains & Alpine hiking", type: "maximize" },
-  nature_lakes_rivers: { label: "Lakes & Rivers", type: "maximize" },
-  nature_sea_beaches: { label: "Sea & Beaches", type: "maximize" },
+  warm_weather: { label: "Warm Weather (mean temp)", type: "preference" },
+  seasonal_variety: { label: "Seasonal Variety (temp swing)", type: "preference" },
+  nature_mountains: { label: "Mountains & Elevation", type: "maximize" },
+  nature_lakes_rivers: { label: "Freshwater Resources (internal)", type: "maximize" },
+  nature_sea_beaches: { label: "Coastline & Sea Access", type: "maximize" },
   nature_forests_greenery: { label: "Forest Cover", type: "maximize" },
   humidity_level: { label: "Humidity Level", type: "preference" },
   air_quality: { label: "Air Quality (PM2.5)", type: "maximize" },
-  sunshine_hours: { label: "Sunshine Hours", type: "maximize" },
+  sunshine_hours: { label: "Sunshine Hours (ERA5)", type: "maximize" },
   cost_of_living: { label: "Cost of Living (price level)", type: "preference" },
-  housing_affordability: { label: "Housing Affordability", type: "maximize" },
-  tax_burden: { label: "Tax Burden", type: "preference" },
+  housing_affordability: { label: "Housing & Utilities Cost (ICP)", type: "maximize" },
+  tax_burden: { label: "Tax Revenue (% GDP)", type: "preference" },
   visa_difficulty: { label: "Visa & Residency Ease", type: "maximize" },
-  childcare_education_cost: { label: "Childcare & School Affordability", type: "maximize" },
-  dining_food_cost: { label: "Cheap Food & Dining Costs", type: "maximize" },
+  childcare_education_cost: { label: "Public Education Spending (% GDP)", type: "maximize" },
+  dining_food_cost: { label: "Dining & Restaurant Cost (ICP)", type: "maximize" },
   pace_of_life: { label: "Pace of Life", type: "preference" },
   safety: { label: "Safety (low homicide rate)", type: "maximize" },
   healthcare_quality: { label: "Health (life expectancy)", type: "maximize" },
-  english_barrier: { label: "English-Friendly (No local language needed)", type: "maximize" },
-  social_tolerance: { label: "Social Tolerance & Progressiveness", type: "maximize" },
-  bureaucracy_difficulty: { label: "Bureaucracy Ease (Digital/Simple)", type: "maximize" },
+  english_barrier: { label: "English Proficiency (EF EPI)", type: "maximize" },
+  social_tolerance: { label: "Civil Liberties & Rights (V-Dem)", type: "maximize" },
+  bureaucracy_difficulty: { label: "Government Effectiveness (WGI)", type: "maximize" },
   foreigner_friendliness: { label: "Friendliness to Foreigners", type: "maximize" },
   walkability_transit: { label: "Walkability & Public Transit", type: "maximize" },
   internet_speed: { label: "Internet Access", type: "maximize" },
-  work_culture: { label: "Work Culture", type: "preference" },
-  road_quality: { label: "Road & Infrastructure Quality", type: "maximize" },
+  work_culture: { label: "Work Hours (ILO weekly avg)", type: "preference" },
+  road_quality: { label: "Transport Infrastructure (LPI)", type: "maximize" },
   local_job_market: { label: "Income Level (GDP per capita)", type: "maximize" },
   phd_stipend_ppp: { label: "PhD Stipend Value (PPP)", type: "maximize" },
   academic_satisfaction: { label: "Academic & Research Satisfaction", type: "maximize" },
-  happiness_index: { label: "Happiness (subjective estimate)", type: "maximize" },
-  ease_of_doing_business: { label: "Ease of Doing Business (estimate)", type: "maximize" },
-  childcare_quality: { label: "Childcare & Schooling Quality", type: "maximize" },
+  happiness_index: { label: "Happiness (World Happiness Report)", type: "maximize" },
+  ease_of_doing_business: { label: "Regulatory Quality (WGI)", type: "maximize" },
+  childcare_quality: { label: "Child Health & Schooling (HCI)", type: "maximize" },
 };
 
 // The data stores these as DIFFICULTY (high = worse) but the UI labels/maximizes them as EASE.
@@ -49,44 +49,58 @@ export function countryMetrics(country) {
   return m;
 }
 
-// Loads countries.json and overlays the real World Bank scores from worldbank.json.
+// Loads countries.json and overlays real public indicators from indicators.json.
 // Every country gets `sources[key]`:
-//   { kind: "worldbank", year, raw, estimate } for real data (estimate = the old hand/template value), or
-//   { kind: "estimate" | "template" } for hand-made numbers.
-// If worldbank.json fails to load, the site still works on estimates alone.
+//   { kind: "data", source, shortSource, year, raw, note?, sourceUrl?, estimate } for real data, or
+//   { kind: "estimate" | "template" } for hand-made/template numbers.
+// If indicators.json fails to load, the site still works on fallback estimates alone.
 export async function loadCountryData() {
-  const [data, wb] = await Promise.all([
+  const [data, ind] = await Promise.all([
     loadJSON("data/countries.json"),
-    loadJSON("data/worldbank.json").catch(err => {
-      console.warn("World Bank data unavailable, using estimates only:", err);
+    loadJSON("data/indicators.json").catch(err => {
+      console.warn("Open indicator data unavailable, using estimates only:", err);
       return null;
     }),
   ]);
-  const countries = data.countries.map(raw => withWorldBank(resolveCountry(raw, data.templates), wb));
-  return { meta: data.meta, templates: data.templates, worldBank: wb ? wb.meta : null, countries };
+  const countries = data.countries.map(raw => withIndicators(resolveCountry(raw, data.templates), ind));
+  return { meta: data.meta, templates: data.templates, indicators: ind ? ind.meta : null, countries };
 }
 
-function withWorldBank(country, wb) {
-  const real = wb?.countries[country.id];
+function withIndicators(country, ind) {
+  const real = ind?.countries[country.id];
+  const metaMetrics = ind?.meta?.metrics || {};
   const kind = country.quality === "template" ? "template" : "estimate";
   const metrics = { ...country.metrics };
   const sources = Object.fromEntries(Object.keys(metrics).map(key => [key, { kind }]));
   for (const [key, v] of Object.entries(real?.metrics || {})) {
-    sources[key] = { kind: "worldbank", year: v.year, raw: v.raw, estimate: metrics[key] };
+    const m = metaMetrics[key] || {};
+    sources[key] = {
+      kind: "data",
+      source: v.source || m.source || "Open data",
+      shortSource: v.shortSource || m.shortSource || "DATA",
+      sourceUrl: v.sourceUrl || m.sourceUrl || "",
+      year: v.year,
+      raw: v.raw,
+      note: v.note || "",
+      estimate: metrics[key],
+    };
     metrics[key] = v.score;
   }
-  return { ...country, metrics, sources, worldBankFacts: real?.facts || {} };
+  return { ...country, metrics, sources, indicatorFacts: real?.facts || {} };
 }
 
-// Short provenance text for one metric of one country, e.g. "World Bank 2023: 0.72 per 100k".
-export function describeSource(country, key, worldBankMeta) {
+// Short provenance text for one metric of one country, e.g. "World Bank, WDI 2023: 0.72 per 100k".
+export function describeSource(country, key, indicatorsMeta) {
   const src = country.sources?.[key];
   if (!src) return "No data";
-  if (src.kind === "worldbank") {
-    const unit = worldBankMeta?.metrics[key]?.unit || "";
-    return `World Bank ${src.year}: ${formatNumber(src.raw)} ${unit}`.trim();
+  if (src.kind === "data") {
+    if (src.raw == null) {
+      return src.note ? `${src.source} (${src.year}): ${src.note}` : `${src.source} (${src.year})`;
+    }
+    const unit = indicatorsMeta?.metrics?.[key]?.unit || "";
+    return `${src.source} ${src.year}: ${formatNumber(src.raw)} ${unit}`.trim();
   }
-  return src.kind === "template" ? `Template estimate ("${country.templateLabel}")` : "Hand-made estimate (~2025)";
+  return src.kind === "template" ? `Template estimate ("${country.templateLabel}")` : "Hand-made estimate (~2026)";
 }
 
 export function formatNumber(n) {
