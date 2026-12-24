@@ -10,13 +10,12 @@
   <meta property="og:title" content="Data Table">
   <meta property="og:description" content="Every number Country Compass uses: 26 public-dataset indicators and 6 subjective estimates, sortable, with CSV download.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/table.html">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
   <link rel="stylesheet" href="pages.css?v=2">
 </head>
 <body class="page">
   <nav class="page-nav" aria-label="Site">
     <a href="index.html">&larr; Country Compass</a>
-    <a href="academic.html">University Compass</a>
     <a href="table.html" aria-current="page">Data table</a>
     <a href="about.html">How it works</a>
   </nav>
@@ -26,16 +25,11 @@
     <p>Every number the site uses. 26 of 32 metrics come from public datasets (World Bank WDI/WGI/ICP, Open-Meteo ERA5, CIA World Factbook, World Happiness Report, V-Dem, UNU-WIDER GRD, ILOSTAT, EF EPI, plus official ROC Taiwan / IMF statistics); the other 6 metrics and any gaps use subjective 0&ndash;10 estimates. See <a href="about.html#open-data">sources and conversions</a>.</p>
     <p>Metrics are shown exactly as the site scores them (visa, English and government effectiveness as ease). Cell shading only shows the size of the number, not whether it is good: for "preference" metrics such as cost of living or warm weather, higher is not better.</p>
     <p class="legend"><span class="wb-key">1.0</span> Bold with a yellow dot = real public dataset value (hover for source, raw value and year); all other cells are subjective estimates.</p>
-    <p class="downloads">Raw files: <a href="data/countries.json">countries.json</a> &middot; <a href="data/indicators.json">indicators.json</a> &middot; <a href="data/universities.json">universities.json</a></p>
-
-    <div class="tabs" role="tablist" aria-label="Table">
-      <button type="button" class="tab-btn" role="tab" id="tab-countries" aria-controls="panel-countries" aria-selected="true">Countries</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-universities" aria-controls="panel-universities" aria-selected="false">Universities</button>
-    </div>
+    <p class="downloads">Raw files: <a href="data/countries.json">countries.json</a> &middot; <a href="data/indicators.json">indicators.json</a></p>
 
     <div id="load-error" class="data-note" hidden></div>
 
-    <section id="panel-countries" role="tabpanel" aria-labelledby="tab-countries">
+    <section id="panel-countries" aria-label="Countries data table">
       <div class="controls">
         <input type="search" id="country-search" placeholder="Search countries" aria-label="Search countries">
         <select id="country-filter" aria-label="Quality filter">
@@ -52,23 +46,8 @@
         </table>
       </div>
     </section>
-
-    <section id="panel-universities" role="tabpanel" aria-labelledby="tab-universities" hidden>
-      <div class="controls">
-        <input type="search" id="uni-search" placeholder="Search universities" aria-label="Search universities">
-        <button type="button" id="uni-csv">Download CSV</button>
-        <span class="row-count" id="uni-count" aria-live="polite"></span>
-      </div>
-      <p class="muted">ARWU ranks are approximate, recalled from about the 2023 edition and not re-verified.</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr id="uni-head"></tr></thead>
-          <tbody id="uni-body"></tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
-  <script type="module" src="js/table.js?v=3"></script>
+  <script type="module" src="js/table.js?v=4"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /*
  * Single source of truth for country metric definitions, form sections, and data loading.
- * Shared by the country page, map, data table, about page, and university page.
+ * Shared by the country page, map, data table, and about page.
  * type: "preference" = closest to your target wins, "maximize" = higher is better.
  */
 import { loadJSON, resolveCountry } from "./engine.js";

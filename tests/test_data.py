@@ -107,37 +107,6 @@ class CountriesTest(unittest.TestCase):
                 self.assertTrue(c["officialPortal"].get("url", "").startswith("https://"), c["id"])
 
 
-class UniversitiesTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.universities = load("universities.json")["universities"]
-        cls.country_ids = {c["id"] for c in load("countries.json")["countries"]}
-
-    def test_only_universities_no_generated_entities(self):
-        allowed = {"id", "name", "city", "country", "countryId", "arwuRank", "arwuBand", "url"}
-        for u in self.universities:
-            self.assertEqual(set(u), allowed, u["id"])
-            self.assertTrue(u["url"].startswith("https://"), f"{u['id']}.url")
-            self.assertNotRegex(u["name"], r"State University|Research Group|Laboratory of|Institute for ", u["id"])
-
-    def test_unique_ids(self):
-        ids = [u["id"] for u in self.universities]
-        self.assertEqual(len(ids), len(set(ids)))
-
-    def test_country_links_resolve(self):
-        for u in self.universities:
-            self.assertIsNotNone(u["countryId"], f"{u['id']} missing countryId")
-            self.assertIn(u["countryId"], self.country_ids, u["id"])
-
-    def test_rank_band_matches_rank(self):
-        for u in self.universities:
-            if u["arwuRank"] <= 100:
-                self.assertEqual(u["arwuBand"], f"#{u['arwuRank']}", u["id"])
-            else:
-                lo, hi = (int(x) for x in u["arwuBand"].split("–"))
-                self.assertTrue(lo <= u["arwuRank"] <= hi, u["id"])
-
-
 class IndicatorsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

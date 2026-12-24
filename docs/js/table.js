@@ -1,4 +1,4 @@
-import { loadJSON, escapeHTML } from "./engine.js";
+import { escapeHTML } from "./engine.js";
 import { METRICS, INVERTED, countryMetrics, loadCountryData, describeSource, formatNumber } from "./metrics.js";
 
 const $ = id => document.getElementById(id);
@@ -187,77 +187,10 @@ function setupCountries(data) {
   $("country-csv").addEventListener("click", () => download("countries.csv", table.csv()));
 }
 
-// ---- universities ----
-function setupUniversities(uniData, countries) {
-  const byId = new Map(countries.map(c => [c.id, c]));
-  const rows = uniData.universities.map(u => {
-    const host = u.countryId ? byId.get(u.countryId) : null;
-    const isNum = /^#\d+$/.test(u.arwuBand || "");
-    return {
-      name: u.name,
-      city: u.city,
-      country: u.country,
-      rank: u.arwuRank,
-      band: isNum ? `≈ ${u.arwuBand}` : (u.arwuBand || ""),
-      hostQuality: host ? host.quality : null,
-      quality: host ? (QUALITY_LABEL[host.quality] || host.quality) : "None",
-    };
-  });
-
-  const textCol = (id, label, key) => ({
-    id, label, get: r => r[key],
-    cell: r => `<td>${escapeHTML(r[key])}</td>`,
-  });
-  const columns = [
-    { id: "name", label: "Name", sticky: true, get: r => r.name,
-      cell: r => `<td class="sticky-col">${escapeHTML(r.name)}</td>` },
-    textCol("city", "City", "city"),
-    textCol("country", "Country", "country"),
-    { id: "band", label: "ARWU band", title: "Approximate Shanghai (ARWU) rank; sorts by rank",
-      numeric: true, get: r => r.rank,
-      cell: r => `<td>${escapeHTML(r.band)}</td>`, csv: r => r.band },
-    { id: "quality", label: "Host-country data", title: "Quality of the host country's data used for this university",
-      get: r => r.quality,
-      cell: r => r.hostQuality ? badgeCell({ quality: r.hostQuality }) : '<td class="na">None</td>' },
-  ];
-
-  const search = $("uni-search");
-  const table = createTable({
-    headEl: $("uni-head"),
-    bodyEl: $("uni-body"),
-    countEl: $("uni-count"),
-    columns,
-    rows,
-    defaultSort: "band",
-    filter: r => matches(search.value, r.name, r.city, r.country),
-  });
-  search.addEventListener("input", table.render);
-  $("uni-csv").addEventListener("click", () => download("universities.csv", table.csv()));
-}
-
-// ---- tabs ----
-function setupTabs() {
-  const tabs = { countries: $("tab-countries"), universities: $("tab-universities") };
-  const panels = { countries: $("panel-countries"), universities: $("panel-universities") };
-  function show(name) {
-    for (const key of Object.keys(tabs)) {
-      tabs[key].setAttribute("aria-selected", key === name ? "true" : "false");
-      panels[key].hidden = key !== name;
-    }
-  }
-  for (const [name, btn] of Object.entries(tabs)) btn.addEventListener("click", () => show(name));
-  if (location.hash === "#universities") show("universities");
-}
-
 async function init() {
-  setupTabs();
   try {
-    const [countryData, uniData] = await Promise.all([
-      loadCountryData(),
-      loadJSON("data/universities.json"),
-    ]);
+    const countryData = await loadCountryData();
     setupCountries(countryData);
-    setupUniversities(uniData, countryData.countries);
   } catch (err) {
     const box = $("load-error");
     box.textContent = `Could not load data: ${err.message}. Serve the docs folder over HTTP (for example python -m http.server) instead of opening the file directly.`;
