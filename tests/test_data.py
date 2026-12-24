@@ -59,6 +59,7 @@ class CountriesTest(unittest.TestCase):
             self.assertNotIn("template", c, f"curated country {c['id']} must not have template")
             for field in ("summary", "overview", "visaInfo", "pros", "cons"):
                 self.assertTrue(c[field], f"{c['id']}.{field}")
+            self.assertTrue(c.get("officialPortal", {}).get("url", "").startswith("https://"), f"{c['id']}.officialPortal")
             self.assert_metrics(c["id"], c["metrics"])
             if "personas" in c:
                 for pkey, pval in c["personas"].items():
@@ -113,9 +114,10 @@ class UniversitiesTest(unittest.TestCase):
         cls.country_ids = {c["id"] for c in load("countries.json")["countries"]}
 
     def test_only_universities_no_generated_entities(self):
-        allowed = {"id", "name", "city", "country", "countryId", "arwuRank", "arwuBand"}
+        allowed = {"id", "name", "city", "country", "countryId", "arwuRank", "arwuBand", "url"}
         for u in self.universities:
             self.assertEqual(set(u), allowed, u["id"])
+            self.assertTrue(u["url"].startswith("https://"), f"{u['id']}.url")
             self.assertNotRegex(u["name"], r"State University|Research Group|Laboratory of|Institute for ", u["id"])
 
     def test_unique_ids(self):
@@ -124,8 +126,8 @@ class UniversitiesTest(unittest.TestCase):
 
     def test_country_links_resolve(self):
         for u in self.universities:
-            if u["countryId"] is not None:
-                self.assertIn(u["countryId"], self.country_ids, u["id"])
+            self.assertIsNotNone(u["countryId"], f"{u['id']} missing countryId")
+            self.assertIn(u["countryId"], self.country_ids, u["id"])
 
     def test_rank_band_matches_rank(self):
         for u in self.universities:

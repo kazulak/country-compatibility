@@ -1,8 +1,8 @@
 {
   "meta": {
     "description": "Country profiles and fallback subjective 0-10 scores. Real data for 26 of 32 metrics is overlaid at load time from data/indicators.json.",
-    "curated": "47 countries have individually researched profiles, visa notes (verified 2026), pros/cons, and calibrated subjective estimates.",
-    "template": "73 countries use a regional template for text and the 6 subjective metrics (plus any open-data gaps).",
+    "curated": "70 countries have individually researched profiles, verified 2026 visa notes, official immigration portal links, pros/cons, and calibrated subjective estimates.",
+    "template": "51 countries use 14 regional templates for text and the 6 subjective metrics (plus any open-data gaps).",
     "facts": "Capital, currency and languages are reference facts verified in 2026; city lists are major cities.",
     "mapId": "world-atlas 50m feature id (ISO 3166-1 numeric), or the feature name where the map has no id (Kosovo).",
     "iso3": "ISO 3166-1 alpha-3 code, used to match international datasets in data/indicators.json."
@@ -861,7 +861,11 @@
           ]
         }
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "AIMA — Agency for Integration, Migration and Asylum",
+        "url": "https://aima.gov.pt/"
+      }
     },
     {
       "id": "spain",
@@ -933,7 +937,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 7
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Ministry of Inclusion, Social Security and Migration",
+        "url": "https://www.inclusion.gob.es/web/migraciones/inicio"
+      }
     },
     {
       "id": "germany",
@@ -1059,7 +1067,11 @@
           ]
         }
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Make it in Germany (Federal Government Portal)",
+        "url": "https://www.make-it-in-germany.com/en/"
+      }
     },
     {
       "id": "japan",
@@ -1131,7 +1143,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 6
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Immigration Services Agency of Japan (ISA)",
+        "url": "https://www.moj.go.jp/isa/index.html?hl=en"
+      }
     },
     {
       "id": "canada",
@@ -1203,7 +1219,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 7
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Immigration, Refugees and Citizenship Canada (IRCC)",
+        "url": "https://www.canada.ca/en/services/immigration-citizenship.html"
+      }
     },
     {
       "id": "australia",
@@ -1275,7 +1295,11 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 7
       },
-      "region": "Oceania"
+      "region": "Oceania",
+      "officialPortal": {
+        "label": "Department of Home Affairs — Immigration and Citizenship",
+        "url": "https://immi.homeaffairs.gov.au/"
+      }
     },
     {
       "id": "thailand",
@@ -1347,7 +1371,11 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 5
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Thailand Official e-Visa Portal (MFA)",
+        "url": "https://www.thaievisa.go.th/"
+      }
     },
     {
       "id": "costa_rica",
@@ -1419,7 +1447,11 @@
         "ease_of_doing_business": 5,
         "childcare_quality": 6
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Dirección General de Migración y Extranjería (DGME)",
+        "url": "https://www.migracion.go.cr/"
+      }
     },
     {
       "id": "finland",
@@ -1491,7 +1523,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 10
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Finnish Immigration Service (Migri)",
+        "url": "https://migri.fi/en"
+      }
     },
     {
       "id": "switzerland",
@@ -1563,7 +1599,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 7
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "State Secretariat for Migration (SEM)",
+        "url": "https://www.sem.admin.ch/en"
+      }
     },
     {
       "id": "united_states",
@@ -1635,7 +1675,11 @@
         "ease_of_doing_business": 9,
         "childcare_quality": 5
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "U.S. Citizenship and Immigration Services (USCIS)",
+        "url": "https://www.uscis.gov/"
+      }
     },
     {
       "id": "united_kingdom",
@@ -1707,7 +1751,11 @@
         "ease_of_doing_business": 9,
         "childcare_quality": 6
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "GOV.UK — Visas and Immigration",
+        "url": "https://www.gov.uk/browse/visas-immigration"
+      }
     },
     {
       "id": "netherlands",
@@ -1779,7 +1827,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Immigration and Naturalisation Service (IND)",
+        "url": "https://ind.nl/en"
+      }
     },
     {
       "id": "singapore",
@@ -1851,7 +1903,11 @@
         "ease_of_doing_business": 10,
         "childcare_quality": 8
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Ministry of Manpower (MOM) — Work Passes & Permits",
+        "url": "https://www.mom.gov.sg/passes-and-permits"
+      }
     },
     {
       "id": "new_zealand",
@@ -1923,7 +1979,11 @@
         "ease_of_doing_business": 9,
         "childcare_quality": 8
       },
-      "region": "Oceania"
+      "region": "Oceania",
+      "officialPortal": {
+        "label": "Immigration New Zealand",
+        "url": "https://www.immigration.govt.nz/"
+      }
     },
     {
       "id": "mexico",
@@ -1995,7 +2055,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Instituto Nacional de Migración (INM)",
+        "url": "https://www.gob.mx/inm"
+      }
     },
     {
       "id": "italy",
@@ -2067,7 +2131,11 @@
         "ease_of_doing_business": 5,
         "childcare_quality": 7
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Visto per l'Italia (Ministry of Foreign Affairs)",
+        "url": "https://vistoperitalia.esteri.it/"
+      }
     },
     {
       "id": "france",
@@ -2139,7 +2207,11 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "France-Visas (Official Visa Portal)",
+        "url": "https://france-visas.gouv.fr/en/"
+      }
     },
     {
       "id": "vietnam",
@@ -2211,7 +2283,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Vietnam National e-Visa Portal (Immigration Department)",
+        "url": "https://evisa.gov.vn/"
+      }
     },
     {
       "id": "norway",
@@ -2283,7 +2359,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 9
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Norwegian Directorate of Immigration (UDI)",
+        "url": "https://www.udi.no/en/"
+      }
     },
     {
       "id": "austria",
@@ -2353,15 +2433,18 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Migration.gv.at (Austrian Federal Government)",
+        "url": "https://www.migration.gv.at/en/"
+      }
     },
     {
       "id": "belgium",
       "name": "Belgium",
       "mapId": "056",
       "iso3": "BEL",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Brussels",
         "currency": "Euro (EUR)",
@@ -2377,7 +2460,60 @@
         "Namur",
         "Leuven"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A multilingual Western European crossroads offering top-tier healthcare, dense rail connectivity, historic cities, and a major EU and international job hub.",
+      "overview": "Anchored by Brussels' EU and NATO institutions and picturesque Flemish and Walloon cities like Ghent, Antwerp, and Bruges, Belgium delivers strong social protections, rich culinary traditions, and effortless high-speed rail access to Paris, London, and Amsterdam. High personal income taxes, complex regional bureaucracy across Flanders, Wallonia, and Brussels, and frequently overcast weather are the main trade-offs.",
+      "visaInfo": "Belgium has no dedicated digital nomad visa; non-EU employees rely on the combined Single Permit (work authorization approved by the regional government plus federal residency via DOFI) or the EU Blue Card, while self-employed founders must secure a regional Professional Card proving economic value. Continuous legal residence for 5 years generally qualifies for Long-Term Resident status.",
+      "pros": [
+        "Superb high-speed rail network and walkable historic cities at the heart of Western Europe.",
+        "High-quality universal healthcare, strong labor protections, and generous PhD fellowships.",
+        "Cosmopolitan, multilingual job market driven by EU institutions, pharma, and logistics.",
+        "Rich café, culinary, and cultural life with high English fluency in major cities."
+      ],
+      "cons": [
+        "Among the highest personal income tax burdens in Europe.",
+        "Fragmented regional administration across Flanders, Wallonia, and Brussels complicates paperwork.",
+        "Frequently grey, rainy weather and high housing costs in Brussels and Antwerp.",
+        "No digital nomad visa; self-employed Professional Card approvals are stringent."
+      ],
+      "officialPortal": {
+        "label": "Belgium Immigration Office (DOFI)",
+        "url": "https://dofi.ibz.be/en"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 5,
+        "nature_mountains": 2,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 3,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 8,
+        "housing_affordability": 2,
+        "tax_burden": 10,
+        "visa_difficulty": 6,
+        "pace_of_life": 5,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 9,
+        "internet_speed": 10,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 9,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 9,
+        "dining_food_cost": 2,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 7,
+        "road_quality": 9,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 8,
+        "academic_satisfaction": 8,
+        "happiness_index": 7,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "sweden",
@@ -2447,7 +2583,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 9
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Swedish Migration Agency (Migrationsverket)",
+        "url": "https://www.migrationsverket.se/en.html"
+      }
     },
     {
       "id": "denmark",
@@ -2517,7 +2657,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "New to Denmark (Danish Immigration Service & SIRI)",
+        "url": "https://www.nyidanmark.dk/en-GB"
+      }
     },
     {
       "id": "ireland",
@@ -2587,15 +2731,18 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 9
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Immigration Service Delivery (Department of Justice)",
+        "url": "https://www.irishimmigration.ie/"
+      }
     },
     {
       "id": "iceland",
       "name": "Iceland",
       "mapId": "352",
       "iso3": "ISL",
-      "quality": "template",
-      "template": "cold_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Reykjavík",
         "currency": "Icelandic Króna (ISK)",
@@ -2611,7 +2758,60 @@
         "Mosfellsbaer",
         "Arborg"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A fiercely scenic, ultra-clean North Atlantic EEA nation boasting near-universal English, geothermal energy, and top happiness rankings, offset by steep living costs and stricter 2026 visa rules.",
+      "overview": "Iceland offers dramatic volcanic and glacial landscapes, spotless air, egalitarian work culture, and near-universal English proficiency centered on creative, cozy Reykjavik. However, it is one of the world's most expensive countries for housing and groceries, endures harsh windy winters with minimal daylight, and significantly narrowed non-EEA remote stay options in 2026.",
+      "visaInfo": "Under Visa Act No. 37/2026, Iceland officially repealed and closed its Long-Term Visa for Remote Workers in mid-2026. Non-EEA/EFTA nationals now have no digital nomad pathway and are limited to standard 90-day Schengen stays unless they obtain a locally sponsored work permit (specialist, shortage occupation, or athlete/researcher) or student/family residence permit via the Directorate of Immigration.",
+      "pros": [
+        "Unrivaled volcanic, glacial, and geothermal landscapes with virtually zero air pollution.",
+        "Top-tier happiness, gender equality, healthcare outcomes, and digital connectivity.",
+        "Near-universal English fluency and flat, healthy workplace culture.",
+        "High public trust and close-knit, creative community life in Reykjavik."
+      ],
+      "cons": [
+        "Extremely high cost of living, groceries, dining, and Reykjavik housing.",
+        "Remote-worker long-term visa repealed in mid-2026, leaving very few non-EEA residency routes.",
+        "Long, dark, windswept subarctic winters and frequent severe weather disruptions.",
+        "No rail system; a car is essential outside central Reykjavik."
+      ],
+      "officialPortal": {
+        "label": "Directorate of Immigration Iceland (Útlendingastofnun)",
+        "url": "https://www.utl.is/"
+      },
+      "metrics": {
+        "warm_weather": 2,
+        "seasonal_variety": 4,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 10,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 0,
+        "cost_of_living": 10,
+        "housing_affordability": 1,
+        "tax_burden": 8,
+        "visa_difficulty": 8,
+        "pace_of_life": 4,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 1,
+        "walkability_transit": 5,
+        "internet_speed": 10,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 10,
+        "sunshine_hours": 0,
+        "childcare_education_cost": 10,
+        "dining_food_cost": 1,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 7,
+        "road_quality": 7,
+        "local_job_market": 10,
+        "phd_stipend_ppp": 7,
+        "academic_satisfaction": 8,
+        "happiness_index": 8,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "greece",
@@ -2681,7 +2881,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 7
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Ministry of Migration and Asylum",
+        "url": "https://migration.gov.gr/en/"
+      }
     },
     {
       "id": "croatia",
@@ -2751,7 +2955,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 7
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Ministry of the Interior (MUP) — Foreigners",
+        "url": "https://mup.gov.hr/aliens-281621/281621"
+      }
     },
     {
       "id": "czechia",
@@ -2821,7 +3029,11 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Information Portal for Foreigners (Ministry of the Interior)",
+        "url": "https://ipc.gov.cz/en/"
+      }
     },
     {
       "id": "poland",
@@ -2891,15 +3103,18 @@
         "ease_of_doing_business": 7,
         "childcare_quality": 8
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Office for Foreigners (UdSC)",
+        "url": "https://www.gov.pl/web/udsc-en"
+      }
     },
     {
       "id": "hungary",
       "name": "Hungary",
       "mapId": "348",
       "iso3": "HUN",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Budapest",
         "currency": "Hungarian Forint (HUF)",
@@ -2915,15 +3130,67 @@
         "Nyiregyhaza",
         "Kecskemet"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A Central European EU and Schengen hub centered on grand, transit-rich Budapest, offering moderate living costs, thermal baths, and dedicated remote-work and investor permits.",
+      "overview": "Hungary pairs Budapest's striking architecture, reliable metro and tram networks, and lively international scene with lower day-to-day costs than Western Europe. However, elevated inflation in recent years, relatively low local salaries, a difficult non-Indo-European language outside Budapest, and tense domestic politics and EU funding disputes weigh on long-term settlement decisions.",
+      "visaInfo": "Hungary's White Card digital nomad permit allows non-EU remote employees or foreign company owners earning at least €3,000 net/month to live in Hungary for 1 year, renewable once (2 years maximum; no local work or Hungarian company shares allowed). For long-term residency, the Guest Investor Program grants a 10-year renewable permit with no minimum stay via a €250,000 MNB-registered real estate fund investment or €1,000,000 higher-education donation.",
+      "pros": [
+        "Grand, walkable Budapest with excellent public transit, thermal baths, and vibrant cultural life.",
+        "High public safety and faster broadband at lower cost than Western European capitals.",
+        "Dedicated White Card for remote workers and 10-year Guest Investor residency option.",
+        "Central Schengen location with easy train and flight connections across Europe."
+      ],
+      "cons": [
+        "Hungarian is exceptionally difficult to learn and essential outside central Budapest.",
+        "High cumulative inflation and 27% standard VAT have squeezed everyday affordability.",
+        "Political polarization and EU disputes affecting university Horizon/Erasmus funding.",
+        "White Card is capped at 2 years total and does not count toward permanent residency."
+      ],
+      "officialPortal": {
+        "label": "National Directorate-General for Aliens Policing (OIF)",
+        "url": "https://oif.gov.hu/"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 8,
+        "nature_mountains": 2,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 5,
+        "housing_affordability": 4,
+        "tax_burden": 8,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 8,
+        "safety": 9,
+        "healthcare_quality": 7,
+        "english_barrier": 2,
+        "walkability_transit": 8,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 6,
+        "road_quality": 5,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "romania",
       "name": "Romania",
       "mapId": "642",
       "iso3": "ROU",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Bucharest",
         "currency": "Romanian Leu (RON)",
@@ -2939,15 +3206,67 @@
         "Brasov",
         "Galati"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A fast-growing Eastern European EU and full Schengen nation pairing blazing-fast fiber internet, Carpathian scenery, and low flat income tax with moderate living costs.",
+      "overview": "Following full Schengen integration in January 2025, Romania combines affordable urban living in Bucharest, Cluj-Napoca, and Brașov with strong IT ecosystems, high English fluency among younger generations, and dramatic Carpathian mountains. Trade-offs include uneven road and rail infrastructure outside major corridors, bureaucratic friction, and a surprisingly steep income threshold on its digital nomad visa.",
+      "visaInfo": "Romania's Digital Nomad Visa (Type D/AS long-stay visa converted to a temporary residence permit at IGI) targets non-EU remote employees or owners of foreign companies operating 3+ years, requiring proof of gross income at least 3× the Romanian average gross monthly salary (~27,576 RON / ~€5,500/month) and €30,000 health insurance. Standard local work, startup, and EU Blue Card permits are also available, with full Schengen mobility.",
+      "pros": [
+        "Full EU and Schengen mobility paired with affordable urban rents and a 10% flat personal income tax.",
+        "Consistently fast fiber broadband and booming IT hubs in Bucharest, Cluj, and Timișoara.",
+        "Diverse nature spanning the Carpathian Mountains, Danube Delta, and Black Sea coast.",
+        "Warm local hospitality and high English proficiency among younger urban residents."
+      ],
+      "cons": [
+        "Digital Nomad Visa income requirement (~3× average gross salary) is steep for the region.",
+        "Aging rail network, highway gaps, and heavy traffic congestion in Bucharest.",
+        "Public healthcare quality lags Western European standards, making private coverage advisable.",
+        "Paper-heavy immigration renewals and uneven municipal bureaucracy."
+      ],
+      "officialPortal": {
+        "label": "General Inspectorate for Immigration Romania (IGI)",
+        "url": "https://igi.mai.gov.ro/"
+      },
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 8,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 4,
+        "nature_forests_greenery": 5,
+        "cost_of_living": 4,
+        "housing_affordability": 5,
+        "tax_burden": 6,
+        "visa_difficulty": 5,
+        "pace_of_life": 5,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 7,
+        "english_barrier": 2,
+        "walkability_transit": 7,
+        "internet_speed": 9,
+        "work_culture": 5,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 8,
+        "road_quality": 5,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 7,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "estonia",
       "name": "Estonia",
       "mapId": "233",
       "iso3": "EST",
-      "quality": "template",
-      "template": "cold_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Tallinn",
         "currency": "Euro (EUR)",
@@ -2963,7 +3282,60 @@
         "Rakvere",
         "Maardu"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A hyper-digitized Baltic EU, Schengen, and Eurozone pioneer known for effortless e-governance, dense forests, clean air, and a vibrant startup ecosystem.",
+      "overview": "Estonia blends Nordic efficiency and near-paperless public services with medieval Tallinn charm and abundant wild forests. Living costs have risen noticeably toward Western European levels in recent years, and long, dark winters plus reserved social norms require adjustment, though high English proficiency and low bureaucracy make daily life remarkably smooth.",
+      "visaInfo": "Estonia offers a 1-year Digital Nomad Visa (Type D) for foreign remote employees, freelancers, or overseas business owners earning roughly €3,960–€4,500 gross/month over the prior 6 months, alongside Startup Visa and EU Blue Card tracks. Crucially, Estonia's famous e-Residency program is only a digital ID for running an EU company online and does NOT grant physical entry or residence rights.",
+      "pros": [
+        "World-leading digital government, fast online bureaucracy, and seamless business administration.",
+        "Clean air, extensive forests and bogs, high public safety, and strong English proficiency.",
+        "Active tech and startup hub in Tallinn with full EU, Schengen, and Eurozone access.",
+        "Walkable, compact capital with free public transit for registered local residents."
+      ],
+      "cons": [
+        "Long, dark, cold winters with very limited daylight from November through February.",
+        "Rising rents and food prices in Tallinn have eroded its former budget-friendly advantage.",
+        "Reserved social culture can make building close local friendships slow.",
+        "High Digital Nomad Visa income bar and non-renewable 12-month cap."
+      ],
+      "officialPortal": {
+        "label": "Estonian Police and Border Guard Board (PPA)",
+        "url": "https://www.politsei.ee/en"
+      },
+      "metrics": {
+        "warm_weather": 3,
+        "seasonal_variety": 8,
+        "nature_mountains": 1,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 9,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 7,
+        "housing_affordability": 3,
+        "tax_burden": 7,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 2,
+        "walkability_transit": 8,
+        "internet_speed": 9,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 10,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 8,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 6,
+        "road_quality": 7,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 7,
+        "happiness_index": 6,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "latvia",
@@ -3018,8 +3390,7 @@
       "name": "Cyprus",
       "mapId": "196",
       "iso3": "CYP",
-      "quality": "template",
-      "template": "warm_island",
+      "quality": "curated",
       "facts": {
         "capital": "Nicosia",
         "currency": "Euro (EUR)",
@@ -3035,15 +3406,67 @@
         "Protaras",
         "Ayia Napa"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A sun-drenched Eastern Mediterranean EU island prized for widespread English, very high safety, non-dom tax incentives, and flexible residency tracks.",
+      "overview": "Cyprus offers long beach seasons, Troodos mountain escapes, strong safety, and an established international community spread across Limassol, Paphos, Larnaca, and Nicosia. While its 60-day tax residency and non-dom dividend/interest exemptions attract remote founders and retirees, surging Limassol rents, car dependency with no rail network, very hot summers, and the island's ongoing political division are key trade-offs (note: Cyprus is EU and Eurozone, not yet Schengen).",
+      "visaInfo": "Cyprus offers a Digital Nomad Visa (1 year, renewable for 2 more years) for non-EU remote workers earning at least €3,500 net/month (+20% spouse, +15% per child), Fast-Track Permanent Residence (Regulation 6.2) via a €300,000 qualifying property/investment plus €50,000/year foreign income, and the slower Category F passive-income PR track. EU citizens register simply via the Yellow Slip.",
+      "pros": [
+        "Abundant Mediterranean sunshine, clear beaches, and very high public safety.",
+        "Widespread English fluency across business, legal, medical, and everyday services.",
+        "Attractive non-dom tax regime (0% tax on dividends and interest for eligible residents) and multiple residency paths.",
+        "Strong healthcare access (GESY) and established expat communities in Limassol and Paphos."
+      ],
+      "cons": [
+        "No trains and sparse bus networks make owning a car practically essential.",
+        "Rapidly rising rents and property prices, especially in Limassol.",
+        "Long, fiercely hot summers and high electricity/air-conditioning bills.",
+        "Not yet in the Schengen Area, and the northern part of the island remains politically divided."
+      ],
+      "officialPortal": {
+        "label": "Republic of Cyprus Official Portal (Migration)",
+        "url": "https://www.gov.cy/en/"
+      },
+      "metrics": {
+        "warm_weather": 7,
+        "seasonal_variety": 7,
+        "nature_mountains": 3,
+        "nature_lakes_rivers": 5,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 7,
+        "housing_affordability": 3,
+        "tax_burden": 6,
+        "visa_difficulty": 3,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 4,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 6,
+        "air_quality": 8,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 8,
+        "road_quality": 4,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "malta",
       "name": "Malta",
       "mapId": "470",
       "iso3": "MLT",
-      "quality": "template",
-      "template": "warm_island",
+      "quality": "curated",
       "facts": {
         "capital": "Valletta",
         "currency": "Euro (EUR)",
@@ -3059,7 +3482,60 @@
         "St. Julian's",
         "Zabbar"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A sunny, English-speaking Mediterranean EU microstate offering Schengen access, strong healthcare, and well-defined nomad and permanent residency programs.",
+      "overview": "Malta combines 300+ days of sunshine, historic limestone towns like Valletta, high public safety, and official English-language administration with a thriving fintech, iGaming, and international business scene. Its tiny size is a double-edged sword: everything is close, yet rapid population growth has brought dense construction, heavy car congestion, summer heat, and elevated rents.",
+      "visaInfo": "Malta's Nomad Residence Permit (Residency Malta Agency) grants 1-year residency renewable up to 4 years for non-EU remote workers serving foreign employers or clients with at least €42,000 gross annual income (€3,500/month) and local accommodation. For long-term EU residency with no minimum stay, the Malta Permanent Residence Programme (MPRP, updated 2025) requires €500k–€650k in assets, €60k admin fee, €37k government contribution, €2k NGO donation, and a 5-year property purchase (€375k+) or lease (€14k+/year).",
+      "pros": [
+        "English is an official language across government, healthcare, banking, and daily life.",
+        "Warm Mediterranean climate, high public safety, and strong healthcare outcomes.",
+        "Clear, well-administered Nomad Residence Permit and permanent residency tracks with Schengen access.",
+        "Active international finance, iGaming, and tech job market with favorable non-dom tax planning."
+      ],
+      "cons": [
+        "High population density, constant construction noise, and scarce green forest space.",
+        "No rail system; heavy road traffic and crowded bus routes across the main island.",
+        "Rising rents in Sliema, St. Julian's, and Valletta plus high prices for imported goods.",
+        "Intense summer heat and humidity coupled with peak-season tourist crowding."
+      ],
+      "officialPortal": {
+        "label": "Residency Malta Agency",
+        "url": "https://residencymalta.gov.mt/"
+      },
+      "metrics": {
+        "warm_weather": 7,
+        "seasonal_variety": 5,
+        "nature_mountains": 1,
+        "nature_lakes_rivers": 3,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 0,
+        "cost_of_living": 7,
+        "housing_affordability": 4,
+        "tax_burden": 6,
+        "visa_difficulty": 4,
+        "pace_of_life": 4,
+        "social_tolerance": 9,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 1,
+        "walkability_transit": 5,
+        "internet_speed": 9,
+        "work_culture": 4,
+        "humidity_level": 8,
+        "air_quality": 9,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 8,
+        "road_quality": 7,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "south_korea",
@@ -3131,7 +3607,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 7
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Korea Visa Portal (Ministry of Justice)",
+        "url": "https://www.visa.go.kr/"
+      }
     },
     {
       "id": "taiwan",
@@ -3203,7 +3683,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 7
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "National Immigration Agency (NIA)",
+        "url": "https://www.immigration.gov.tw/5475/"
+      }
     },
     {
       "id": "malaysia",
@@ -3275,7 +3759,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 6
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Immigration Department of Malaysia (Passes & Permits)",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/pass/"
+      }
     },
     {
       "id": "indonesia",
@@ -3347,15 +3835,18 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Directorate General of Immigration (e-Visa Portal)",
+        "url": "https://evisa.imigrasi.go.id/"
+      }
     },
     {
       "id": "philippines",
       "name": "Philippines",
       "mapId": "608",
       "iso3": "PHL",
-      "quality": "template",
-      "template": "asia_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Manila",
         "currency": "Philippine Peso (PHP)",
@@ -3371,7 +3862,60 @@
         "Pasig",
         "Taguig"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "summary": "A warm, English-speaking Southeast Asian archipelago of 7,600+ islands offering low living costs, world-class hospitality, and accessible retirement residency.",
+      "overview": "The Philippines stands out in Asia for widespread English fluency, deeply welcoming communities, stunning diving and island scenery (Palawan, Cebu, Siargao, Bohol), and budget-friendly daily costs. Expats must weigh these strengths against notorious Metro Manila traffic congestion, tropical typhoons and humidity, variable healthcare outside premier private hospitals in Manila and Cebu, and uneven internet reliability on outer islands.",
+      "visaInfo": "The Special Resident Retiree's Visa (SRRV, managed by PRA) grants indefinite multiple-entry residency and is open from age 40 ($15k–$30k bank deposit for age 50+ depending on pension; $25k–$50k for age 40–49). A Digital Nomad Visa was authorized under Executive Order No. 86 (subject to nationality reciprocity), though full operational rollout remained pending through late 2026; meanwhile, many nationalities legally extend tourist visas in-country for up to 36 months.",
+      "pros": [
+        "Widespread English fluency makes daily life, contracts, and friendships uniquely accessible in Asia.",
+        "Exceptionally warm, hospitable culture and low everyday cost of living.",
+        "World-class beaches, coral reefs, and tropical island escapes across thousands of islands.",
+        "Accessible SRRV permanent retirement residency (from age 40) and long extendable tourist stays."
+      ],
+      "cons": [
+        "Severe traffic congestion and strained public transit in Metro Manila and Cebu.",
+        "Frequent typhoons, tropical heat, and year-round high humidity.",
+        "Uneven public healthcare and slower internet speeds outside urban business districts.",
+        "Digital Nomad Visa (EO 86) operational rollout and reciprocity rules remain pending."
+      ],
+      "officialPortal": {
+        "label": "Bureau of Immigration Philippines",
+        "url": "https://immigration.gov.ph/"
+      },
+      "metrics": {
+        "warm_weather": 10,
+        "seasonal_variety": 1,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 10,
+        "nature_forests_greenery": 4,
+        "cost_of_living": 3,
+        "housing_affordability": 6,
+        "tax_burden": 3,
+        "visa_difficulty": 3,
+        "pace_of_life": 4,
+        "social_tolerance": 6,
+        "safety": 6,
+        "healthcare_quality": 5,
+        "english_barrier": 3,
+        "walkability_transit": 4,
+        "internet_speed": 7,
+        "work_culture": 6,
+        "humidity_level": 9,
+        "air_quality": 6,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 7,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 10,
+        "road_quality": 6,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 3
+      }
     },
     {
       "id": "india",
@@ -3443,7 +3987,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "Indian Visa Online (Ministry of Home Affairs)",
+        "url": "https://indianvisaonline.gov.in/"
+      }
     },
     {
       "id": "turkey",
@@ -3515,7 +4063,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 6
       },
-      "region": "Middle East"
+      "region": "Middle East",
+      "officialPortal": {
+        "label": "Presidency of Migration Management (Göç İdaresi)",
+        "url": "https://en.goc.gov.tr/"
+      }
     },
     {
       "id": "uae",
@@ -3587,7 +4139,11 @@
         "ease_of_doing_business": 9,
         "childcare_quality": 7
       },
-      "region": "Middle East"
+      "region": "Middle East",
+      "officialPortal": {
+        "label": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
+        "url": "https://icp.gov.ae/en/"
+      }
     },
     {
       "id": "south_africa",
@@ -3659,7 +4215,11 @@
         "ease_of_doing_business": 5,
         "childcare_quality": 5
       },
-      "region": "Africa"
+      "region": "Africa",
+      "officialPortal": {
+        "label": "Department of Home Affairs (DHA)",
+        "url": "https://www.dha.gov.za/"
+      }
     },
     {
       "id": "kenya",
@@ -3761,7 +4321,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Africa"
+      "region": "Africa",
+      "officialPortal": {
+        "label": "Accès Maroc (Official e-Visa Portal)",
+        "url": "https://www.acces-maroc.ma/"
+      }
     },
     {
       "id": "egypt",
@@ -3861,7 +4425,11 @@
         "ease_of_doing_business": 4,
         "childcare_quality": 4
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Polícia Federal — Immigration in Brazil",
+        "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao"
+      }
     },
     {
       "id": "argentina",
@@ -3931,7 +4499,11 @@
         "ease_of_doing_business": 5,
         "childcare_quality": 5
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Dirección Nacional de Migraciones",
+        "url": "https://www.argentina.gob.ar/migraciones"
+      }
     },
     {
       "id": "chile",
@@ -4001,7 +4573,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 6
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Servicio Nacional de Migraciones (SERMIG)",
+        "url": "https://serviciomigraciones.cl/"
+      }
     },
     {
       "id": "colombia",
@@ -4071,15 +4647,18 @@
         "ease_of_doing_business": 5,
         "childcare_quality": 5
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Cancillería — Visas (Ministry of Foreign Affairs)",
+        "url": "https://www.cancilleria.gov.co/tramites_servicios/visa"
+      }
     },
     {
       "id": "peru",
       "name": "Peru",
       "mapId": "604",
       "iso3": "PER",
-      "quality": "template",
-      "template": "latam_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Lima",
         "currency": "Peruvian Sol (PEN)",
@@ -4095,7 +4674,60 @@
         "Cusco",
         "Huancayo"
       ],
-      "region": "Americas"
+      "region": "Americas",
+      "summary": "A culturally iconic Andean nation pairing world-renowned gastronomy, dramatic mountain and coastal landscapes, and an accessible $1,000/month passive-income residency track.",
+      "overview": "Peru draws expats to Lima's oceanfront Miraflores and Barranco districts, historic Andean Cusco, and sunny Arequipa with celebrated cuisine, rich heritage, and moderate living costs. Realities to navigate include urban street crime and traffic chaos in Lima, recurring political volatility and protests, coastal winter fog (*garúa*) and air pollution, and slow administrative implementation of its planned nomad visa.",
+      "visaInfo": "Peru's active Rentista Residency grants indefinite residency (no annual renewal, though absences over 6 months/year forfeit status) to applicants proving $1,000/month in permanent foreign pension or passive income (+$500/dependent), without local work rights. Although a 1-year Digital Nomad Visa (Legislative Decree 1582) was legislated, Migraciones had still not incorporated it into the active TUPA application system as of late 2026; work, investor, and family permits remain operational.",
+      "pros": [
+        "Globally celebrated culinary scene and affordable fresh markets and dining.",
+        "Extraordinary geographic diversity from the Andes and Machu Picchu to Pacific surf and Amazon basin.",
+        "Low-threshold $1,000/month Rentista pathway granting indefinite residency status.",
+        "Walkable, lively expat-friendly neighborhoods in Lima (Miraflores/Barranco), Cusco, and Arequipa."
+      ],
+      "cons": [
+        "Urban street crime, petty theft, and periodic political protests require vigilance.",
+        "Heavy traffic congestion, chaotic informal transit, and poor air quality in Lima.",
+        "Digital Nomad Visa remains stalled in administrative TUPA rollout; Spanish is essential.",
+        "Long stretches of damp grey coastal fog in Lima and high-altitude adjustment in the Andes."
+      ],
+      "officialPortal": {
+        "label": "Superintendencia Nacional de Migraciones (GOB.PE)",
+        "url": "https://www.gob.pe/migraciones"
+      },
+      "metrics": {
+        "warm_weather": 7,
+        "seasonal_variety": 2,
+        "nature_mountains": 10,
+        "nature_lakes_rivers": 10,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 9,
+        "cost_of_living": 5,
+        "housing_affordability": 3,
+        "tax_burden": 4,
+        "visa_difficulty": 4,
+        "pace_of_life": 5,
+        "social_tolerance": 8,
+        "safety": 4,
+        "healthcare_quality": 8,
+        "english_barrier": 4,
+        "walkability_transit": 5,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 9,
+        "air_quality": 4,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 8,
+        "road_quality": 3,
+        "local_job_market": 6,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "uruguay",
@@ -4165,15 +4797,18 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 5
       },
-      "region": "Americas"
+      "region": "Americas",
+      "officialPortal": {
+        "label": "Dirección Nacional de Migración (GUB.UY)",
+        "url": "https://www.gub.uy/ministerio-interior/direccion-nacional-migracion"
+      }
     },
     {
       "id": "panama",
       "name": "Panama",
       "mapId": "591",
       "iso3": "PAN",
-      "quality": "template",
-      "template": "latam_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Panama City",
         "currency": "Panamanian Balboa (PAB) / US Dollar (USD)",
@@ -4189,15 +4824,67 @@
         "Pacora",
         "Colon"
       ],
-      "region": "Americas"
+      "region": "Americas",
+      "summary": "A US-dollarized Central American financial and logistics hub renowned for territorial taxation, modern private healthcare, and some of the Americas' strongest retirement and residency programs.",
+      "overview": "Panama contrasts a glittering, skyscraping Panama City—home to major banks, Tocumen's global flight hub, and a clean Metro—with cool coffee highlands like Boquete and Caribbean and Pacific beaches. Territorial taxation (0% tax on foreign-sourced income) and the US dollar simplify expat finances, though humid tropical heat, bureaucratic attorney-only visa filings, higher prices than neighboring countries, and pockets of urban crime require awareness.",
+      "visaInfo": "Panama offers the flagship Pensionado Visa (instant permanent residency for adults with a $1,000/month lifetime pension, or $750/month with $100k property, plus generous Law 6 retiree discounts), the Friendly Nations Visa (51 nationalities; 2-year provisional leading to PR via $200k real estate, $200k 3-year CD, or local job), and a Short-Stay Remote Worker Visa (9+9 months max, $36,000/year foreign income). All residency filings legally require a licensed Panamanian attorney.",
+      "pros": [
+        "Territorial tax system (0% tax on foreign-sourced income) and US dollar economy.",
+        "Premier Pensionado retirement visa with instant permanent residency and statutory discounts.",
+        "Modern private hospitals in Panama City and unmatched direct flight connectivity across the Americas.",
+        "Choice of cosmopolitan city living, cool Boquete highlands, or tropical beaches."
+      ],
+      "cons": [
+        "Mandatory use of local immigration attorneys adds legal fees and procedural friction.",
+        "Hot, very humid tropical climate and heavy rainy seasons across most of the country.",
+        "Elevated crime indicators in certain urban districts and Colón require neighborhood selectivity.",
+        "Higher everyday and housing costs than much of Central and South America."
+      ],
+      "officialPortal": {
+        "label": "Servicio Nacional de Migración de Panamá",
+        "url": "https://www.migracion.gob.pa/"
+      },
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 0,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 4,
+        "housing_affordability": 5,
+        "tax_burden": 3,
+        "visa_difficulty": 3,
+        "pace_of_life": 5,
+        "social_tolerance": 9,
+        "safety": 4,
+        "healthcare_quality": 8,
+        "english_barrier": 6,
+        "walkability_transit": 5,
+        "internet_speed": 7,
+        "work_culture": 4,
+        "humidity_level": 10,
+        "air_quality": 8,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 3,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 8,
+        "road_quality": 6,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 3
+      }
     },
     {
       "id": "ecuador",
       "name": "Ecuador",
       "mapId": "218",
       "iso3": "ECU",
-      "quality": "template",
-      "template": "latam_tropical",
+      "quality": "curated",
       "facts": {
         "capital": "Quito",
         "currency": "US Dollar (USD)",
@@ -4213,7 +4900,60 @@
         "Portoviejo",
         "Loja"
       ],
-      "region": "Americas"
+      "region": "Americas",
+      "summary": "A US-dollarized Andean nation offering spring-like highland climates, affordable living, and low-threshold residency visas, sharply split between peaceful Cuenca and severe coastal gang violence.",
+      "overview": "Ecuador offers remarkable biodiversity, US-dollar convenience, affordable private healthcare, and low-threshold visas—making colonial, walkable Cuenca one of Latin America's favorite highland retiree hubs. However, national security deteriorated severely in recent years due to transnational cartel violence centered on coastal ports like Guayaquil and Esmeraldas; expats must sharply distinguish quiet southern Andean enclaves from high-risk coastal provinces and cautious areas of Quito.",
+      "visaInfo": "Ecuador ties its Digital Nomad (Rentista para Trabajo Remoto), Rentista (passive income), and Jubilado (retiree) temporary residence visas to 3× the basic monthly wage (SBU, $482 in 2026), requiring $1,446/month (+$250 per dependent) in verifiable foreign income. Temporary visas generally run 2 years and can transition to permanent residency after 21 months of physical stay, applied online through the Cancillería e-VISAS portal.",
+      "pros": [
+        "US dollar currency, low cost of living, and very affordable private medical and dental care.",
+        "Low, transparent $1,446/month income bar across Digital Nomad, Rentista, and Retiree visas.",
+        "Spring-like year-round climate, modern tram, and calm expat community in highland Cuenca.",
+        "Unmatched biodiversity spanning the Andes, Amazon rainforest, and Galápagos Islands."
+      ],
+      "cons": [
+        "Severe cartel and gang security crisis in Guayaquil and coastal provinces (and caution zones in Quito).",
+        "Limited English proficiency outside niche expat circles; Spanish is essential.",
+        "Periodic infrastructure strain (including past hydro-power rationing) and political uncertainty.",
+        "High-altitude adjustment required in Quito (2,850 m) and Cuenca (2,560 m)."
+      ],
+      "officialPortal": {
+        "label": "Cancillería Ecuador e-VISAS Digital Services",
+        "url": "https://serviciosdigitales.cancilleria.gob.ec/"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 0,
+        "nature_mountains": 9,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 8,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 3,
+        "visa_difficulty": 3,
+        "pace_of_life": 3,
+        "social_tolerance": 7,
+        "safety": 0,
+        "healthcare_quality": 8,
+        "english_barrier": 7,
+        "walkability_transit": 6,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 9,
+        "air_quality": 7,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 8,
+        "road_quality": 4,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 4,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "dominican_republic",
@@ -4309,7 +5049,11 @@
         "ease_of_doing_business": 8,
         "childcare_quality": 5
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Public Service Development Agency (PSDA)",
+        "url": "https://sda.gov.ge/en/?lang=en"
+      }
     },
     {
       "id": "armenia",
@@ -4435,15 +5179,18 @@
         "source": "U.S. Department of State Travel Advisories — Israel, the West Bank, and Gaza",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/israel-west-bank-and-gaza-travel-advisory.html"
       },
-      "region": "Middle East"
+      "region": "Middle East",
+      "officialPortal": {
+        "label": "Population and Immigration Authority (PIBA)",
+        "url": "https://www.gov.il/en/departments/population_and_immigration_authority"
+      }
     },
     {
       "id": "saudi_arabia",
       "name": "Saudi Arabia",
       "mapId": "682",
       "iso3": "SAU",
-      "quality": "template",
-      "template": "desert_gulf",
+      "quality": "curated",
       "facts": {
         "capital": "Riyadh",
         "currency": "Saudi Riyal (SAR)",
@@ -4459,15 +5206,67 @@
         "Taif",
         "Tabuk"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "summary": "A rapidly transforming Gulf powerhouse offering 0% personal income tax, high corporate and academic salaries, and new self-sponsored Premium Residency tracks amid conservative social laws and intense desert heat.",
+      "overview": "Driven by Vision 2030, Saudi Arabia has rapidly expanded entertainment, dining, tourism, and multinational regional hubs across Riyadh and Jeddah while maintaining 0% personal income tax, high public safety, and world-class research salaries at institutions like KAUST. Still, expats face extreme summer heat, poor desert air quality, car-centric urban sprawl, strict conservative legal norms (including an alcohol ban and narrow civil liberties), and high fees for independent residency.",
+      "visaInfo": "Most expats reside on employer-sponsored work visas (Iqama), though Saudi Arabia's Premium Residency Center offers sponsor-free tracks: Limited Annual (SAR 100,000/yr), Unlimited Permanent (SAR 800,000 one-time), and five SAR 4,000-fee tracks for Real Estate Owners (SAR 4M+ residential property), Investors, Entrepreneurs, Special Talents, and Gifted individuals. There is no general digital nomad visa.",
+      "pros": [
+        "0% personal income tax and highly competitive expat compensation in tech, finance, energy, and megaprojects.",
+        "High street safety, ultra-fast 5G/fiber connectivity, and generous tax-free fellowships at KAUST/KFUPM.",
+        "Expanding Premium Residency tracks allow sponsor-free living, family inclusion, and property ownership.",
+        "Rapidly growing dining, cultural, and Red Sea leisure scene under Vision 2030."
+      ],
+      "cons": [
+        "Strict conservative legal and social framework with severely restricted civil liberties and alcohol prohibition.",
+        "Extreme summer heat exceeding 45°C and heavy desert dust/PM2.5 air pollution.",
+        "Car-dependent urban sprawl (even with the new Riyadh Metro) and limited everyday English outside business.",
+        "Self-sponsored Premium Residency carries high capital, property, or annual fee thresholds."
+      ],
+      "officialPortal": {
+        "label": "Saudi Premium Residency Center",
+        "url": "https://pr.gov.sa/"
+      },
+      "metrics": {
+        "warm_weather": 10,
+        "seasonal_variety": 8,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 2,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 0,
+        "cost_of_living": 5,
+        "housing_affordability": 6,
+        "tax_burden": 2,
+        "visa_difficulty": 6,
+        "pace_of_life": 6,
+        "social_tolerance": 2,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 8,
+        "walkability_transit": 4,
+        "internet_speed": 10,
+        "work_culture": 6,
+        "humidity_level": 0,
+        "air_quality": 0,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 6,
+        "road_quality": 7,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 9,
+        "academic_satisfaction": 7,
+        "happiness_index": 7,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 4
+      }
     },
     {
       "id": "qatar",
       "name": "Qatar",
       "mapId": "634",
       "iso3": "QAT",
-      "quality": "template",
-      "template": "desert_gulf",
+      "quality": "curated",
       "facts": {
         "capital": "Doha",
         "currency": "Qatari Riyal (QAR)",
@@ -4483,15 +5282,67 @@
         "Madinat ash Shamal",
         "Mesaieed"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "summary": "An ultra-safe, affluent Gulf hub centered on sleek Doha, pairing 0% personal income tax, top-tier healthcare, and global aviation links with extreme summer heat and high housing costs.",
+      "overview": "Home to a majority-expat population, Qatar delivers spotless modern infrastructure, one of the world's lowest violent crime rates, tax-free salaries, a gleaming Doha Metro, and elite international universities in Education City. Trade-offs include brutal summer heat and desert dust, expensive housing and international schooling, long corporate work hours, and culturally conservative laws.",
+      "visaInfo": "Most foreign residents hold employer-sponsored work visas processed through the Ministry of Interior. Self-sponsored options include Real Estate Residency (starting at QAR 730,000 / ~$200k for renewable residency, or QAR 3.65M / ~$1M for permanent-style privileges including healthcare and education benefits) and the 5-year Mustaqel Entrepreneur and Talent visas (requiring Qatari incubator or authority endorsement). No standalone digital nomad visa exists.",
+      "pros": [
+        "0% personal income tax, high corporate salaries, and well-funded tax-free university fellowships.",
+        "Exceptionally high public safety, top-tier healthcare outcomes, and modern Doha Metro infrastructure.",
+        "Major global flight hub (Hamad International) connecting Europe, Asia, and Africa effortlessly.",
+        "Self-sponsored residency available via freehold property ($200k+) or Mustaqel talent/startup tracks."
+      ],
+      "cons": [
+        "Extreme summer heat, high coastal humidity, and very high desert PM2.5 particulate levels.",
+        "Expensive rental housing and private international school tuition in Doha.",
+        "Long average working hours and culturally conservative legal norms with limited civil liberties.",
+        "Small geographic footprint can feel insular over long multi-year stays."
+      ],
+      "officialPortal": {
+        "label": "Qatar Ministry of Interior Portal",
+        "url": "https://portal.moi.gov.qa/"
+      },
+      "metrics": {
+        "warm_weather": 10,
+        "seasonal_variety": 6,
+        "nature_mountains": 0,
+        "nature_lakes_rivers": 1,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 0,
+        "cost_of_living": 6,
+        "housing_affordability": 2,
+        "tax_burden": 1,
+        "visa_difficulty": 6,
+        "pace_of_life": 6,
+        "social_tolerance": 4,
+        "safety": 10,
+        "healthcare_quality": 9,
+        "english_barrier": 7,
+        "walkability_transit": 5,
+        "internet_speed": 10,
+        "work_culture": 8,
+        "humidity_level": 5,
+        "air_quality": 0,
+        "sunshine_hours": 9,
+        "childcare_education_cost": 2,
+        "dining_food_cost": 4,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 7,
+        "road_quality": 8,
+        "local_job_market": 10,
+        "phd_stipend_ppp": 8,
+        "academic_satisfaction": 7,
+        "happiness_index": 6,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "bulgaria",
       "name": "Bulgaria",
       "mapId": "100",
       "iso3": "BGR",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Sofia",
         "currency": "Euro (EUR, since 2026)",
@@ -4507,7 +5358,60 @@
         "Pleven",
         "Sliven"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "One of Europe's most affordable EU, Schengen, and newly minted Eurozone nations, pairing a 10% flat tax, mountain and Black Sea access, and a fresh Digital Nomad permit.",
+      "overview": "After entering full Schengen in January 2025 and adopting the euro on January 1, 2026 (21st Eurozone member), Bulgaria offers seamless European integration alongside some of the EU's lowest living costs and a flat 10% personal and corporate income tax. Expats gravitate to Sofia, Plovdiv, Varna, and Bansko's nomad hub, though winter air pollution in valley cities, modest public healthcare, and Cyrillic/Bulgarian language barriers remain real considerations.",
+      "visaInfo": "Bulgaria's Digital Nomad Residence Permit (Article 24k of the Foreigners Act) allows non-EU remote employees, freelancers, or >25% owners of non-EU companies to stay 1 year (renewable for 1 more year) via a Type D consular visa and local Migration Directorate registration, requiring gross annual income of at least 50× Bulgaria's minimum monthly wage (~€27,500+/year) and €30,000 health insurance. Retiree, Trade Representative, and EU Blue Card routes also exist.",
+      "pros": [
+        "Among the EU's lowest living costs and flat 10% personal and corporate income tax rate.",
+        "Full EU, Schengen (2025), and Eurozone (Jan 2026) integration removes currency friction.",
+        "Accessible Digital Nomad permit plus established expat hubs in Sofia, Plovdiv, and Bansko.",
+        "Four-season outdoors from Rila and Pirin ski peaks to Black Sea beaches."
+      ],
+      "cons": [
+        "Public healthcare lags EU averages, requiring private insurance for reliable care.",
+        "Winter air pollution spikes in Sofia and mountain-basin towns.",
+        "Cyrillic alphabet and limited English among older residents and local offices.",
+        "Aging intercity rail infrastructure and slower administrative processes."
+      ],
+      "officialPortal": {
+        "label": "Ministry of Foreign Affairs of Bulgaria (Visas)",
+        "url": "https://www.mfa.bg/en/"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 8,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 7,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 1,
+        "housing_affordability": 6,
+        "tax_burden": 7,
+        "visa_difficulty": 4,
+        "pace_of_life": 4,
+        "social_tolerance": 8,
+        "safety": 8,
+        "healthcare_quality": 7,
+        "english_barrier": 2,
+        "walkability_transit": 7,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 7,
+        "air_quality": 7,
+        "sunshine_hours": 7,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 7,
+        "road_quality": 5,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "slovakia",
@@ -4538,8 +5442,7 @@
       "name": "Slovenia",
       "mapId": "705",
       "iso3": "SVN",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Ljubljana",
         "currency": "Euro (EUR)",
@@ -4555,15 +5458,67 @@
         "Novo Mesto",
         "Ptuj"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A remarkably safe, green Alpine-Adriatic EU nation combining pristine outdoor access, high healthcare quality, and a compact, livable capital.",
+      "overview": "Slovenia offers one of Europe's best blends of nature and livability, placing the Julian Alps, emerald rivers, and a short Adriatic coast within a two-hour drive of pedestrian-friendly Ljubljana. While living standards, English proficiency, and safety rival wealthier neighbors, high payroll taxes, a small local job market, and a tight rental supply in Ljubljana keep budgets stretched.",
+      "visaInfo": "Slovenia introduced a Temporary Residence Permit for Digital Nomads (Article 51.a of the Foreigners Act) for non-EU remote workers serving foreign employers or clients, requiring monthly income of at least twice Slovenia's average net salary (~€3,200–€3,400+/month); it is valid up to 1 year, non-extendable, and requires a 6-month cooling-off gap before reapplying. Longer stays rely on the Single Work and Residence Permit or EU Blue Card.",
+      "pros": [
+        "Exceptional public safety, clean air, and world-class Alpine, lake, and karst nature.",
+        "Livable, bike-friendly Ljubljana with strong healthcare and very high English proficiency.",
+        "Full EU, Schengen, and Eurozone access bordering Italy, Austria, Croatia, and Hungary.",
+        "Dedicated 1-year Digital Nomad residence permit with streamlined family reunification."
+      ],
+      "cons": [
+        "Tight housing market and rising rents in Ljubljana relative to local salaries.",
+        "Digital Nomad permit cannot be consecutively renewed (mandatory 6-month break).",
+        "High income and social-security tax burden on local employment.",
+        "Small domestic corporate market and relatively slow intercity train network."
+      ],
+      "officialPortal": {
+        "label": "GOV.SI Entry and Residence in Slovenia",
+        "url": "https://www.gov.si/en/topics/entry-and-residence/"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 8,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 3,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 6,
+        "housing_affordability": 3,
+        "tax_burden": 8,
+        "visa_difficulty": 5,
+        "pace_of_life": 4,
+        "social_tolerance": 9,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 7,
+        "internet_speed": 9,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 8,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 3,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 7,
+        "road_quality": 7,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 7,
+        "happiness_index": 7,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 8
+      }
     },
     {
       "id": "montenegro",
       "name": "Montenegro",
       "mapId": "499",
       "iso3": "MNE",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Podgorica",
         "currency": "Euro (EUR, adopted unilaterally)",
@@ -4579,15 +5534,67 @@
         "Bijelo Polje",
         "Cetinje"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A compact Adriatic EU-candidate nation using the euro, pairing dramatic fjord-like bays and alpine peaks with a 2+2-year Digital Nomad permit and property-based residency.",
+      "overview": "Montenegro packs UNESCO-listed Bay of Kotor, rugged Durmitor mountains, and sunny Adriatic beaches into a tiny, safe, euro-using country outside the Schengen 90-day clock. Life is relaxed and scenic—and popular with remote workers and boaters—yet coastal towns swing between intense summer crowding and sleepy off-seasons, infrastructure and public healthcare remain developing, and coastal rents have climbed noticeably.",
+      "visaInfo": "Montenegro offers a Digital Nomad Temporary Residence Permit valid up to 2 years and renewable for 2 more years (followed by a 6-month break; non-PR track) for remote workers serving non-Montenegrin entities, benchmarked around 3× the local minimum wage (~€1,800+/month) and filed in person at the local MUP office. Alternatively, foreigners can obtain renewable temporary residency via company formation (executive director) or owning residential real estate.",
+      "pros": [
+        "Breathtaking Adriatic coast (Bay of Kotor), Lake Skadar, and Durmitor mountain parks within short drives.",
+        "Unilateral use of the euro, high public safety, and non-Schengen 90-day stay flexibility.",
+        "Accessible 2+2-year Digital Nomad permit, company-director residency, and property-ownership residency.",
+        "Low personal income tax rates and established coastal expat communities in Tivat, Kotor, and Budva."
+      ],
+      "cons": [
+        "Extreme summer coastal traffic and tourist congestion contrasted with very quiet winters.",
+        "Limited public transit (no extensive rail) and narrow, winding mountain and coastal roads.",
+        "Modest public healthcare capacity; complex medical cases often require travel to Belgrade or abroad.",
+        "Digital Nomad permit years do not count toward permanent residency."
+      ],
+      "officialPortal": {
+        "label": "Government of Montenegro (Ministry of Interior)",
+        "url": "https://www.gov.me/en"
+      },
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 8,
+        "nature_mountains": 7,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 8,
+        "visa_difficulty": 3,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 4,
+        "walkability_transit": 5,
+        "internet_speed": 9,
+        "work_culture": 7,
+        "humidity_level": 6,
+        "air_quality": 7,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 8,
+        "road_quality": 3,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 4,
+        "happiness_index": 6,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "albania",
       "name": "Albania",
       "mapId": "008",
       "iso3": "ALB",
-      "quality": "template",
-      "template": "warm_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Tirana",
         "currency": "Albanian Lek (ALL)",
@@ -4603,7 +5610,60 @@
         "Korce",
         "Berat"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "An affordable, sun-soaked Mediterranean EU-candidate nation celebrated for legendary hospitality, Ionian beaches, a 1-year visa-free US stay, and a streamlined Unique Permit for remote workers.",
+      "overview": "Albania has surged in popularity thanks to colorful, walkable Tirana, turquoise Ionian beaches along the Albanian Riviera, rugged Albanian Alps, and some of Southern Europe's lowest living costs. While fast-improving roads and lively café culture attract growing expat circles, cash-heavy habits, uneven public healthcare, limited intercity public transit, and informal local bureaucracy require patience and flexibility.",
+      "visaInfo": "Albania integrates remote-worker status into its 1-year renewable Unique Permit (*Leje Unike*) under the Digital Mobile Worker category, filed online via e-Albania (for visa-exempt entrants) or e-Visa (for nationalities needing pre-entry Type D visas) with foreign remote contracts, local lease, health insurance, and an Albanian bank account. Notably, US citizens enjoy a bilateral 1-year visa-free stay upon arrival, allowing ample time to settle or apply in-country.",
+      "pros": [
+        "Exceptionally welcoming local culture (*besa* hospitality) and low cost of living on the Mediterranean.",
+        "Unique 1-year visa-free stay for US citizens plus renewable Unique Permit for remote workers.",
+        "Stunning Ionian Riviera beaches, dramatic Accursed Mountains, and 2,500+ hours of sunshine.",
+        "Non-Schengen status makes it an easy, safe European base with improving fiber internet in Tirana."
+      ],
+      "cons": [
+        "Virtually no passenger rail network; intercity travel relies on informal buses (*furgons*) or driving.",
+        "Public healthcare quality is limited, making private clinics in Tirana or regional travel necessary.",
+        "Still heavily cash-oriented in smaller towns, with variable English outside Tirana and coastal hubs.",
+        "Rapid, loosely regulated coastal construction and rising summer tourist prices."
+      ],
+      "officialPortal": {
+        "label": "e-Albania Official Government Portal",
+        "url": "https://e-albania.al/"
+      },
+      "metrics": {
+        "warm_weather": 6,
+        "seasonal_variety": 7,
+        "nature_mountains": 6,
+        "nature_lakes_rivers": 8,
+        "nature_sea_beaches": 5,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 5,
+        "housing_affordability": 5,
+        "tax_burden": 6,
+        "visa_difficulty": 2,
+        "pace_of_life": 4,
+        "social_tolerance": 9,
+        "safety": 8,
+        "healthcare_quality": 8,
+        "english_barrier": 5,
+        "walkability_transit": 5,
+        "internet_speed": 9,
+        "work_culture": 6,
+        "humidity_level": 6,
+        "air_quality": 8,
+        "sunshine_hours": 8,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 9,
+        "road_quality": 4,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 2,
+        "academic_satisfaction": 4,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "sri_lanka",
@@ -4634,8 +5694,7 @@
       "name": "Luxembourg",
       "mapId": "442",
       "iso3": "LUX",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Luxembourg",
         "currency": "Euro (EUR)",
@@ -4651,7 +5710,60 @@
         "Wiltz",
         "Echternach"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A wealthy, ultra-cosmopolitan European grand duchy offering the world's highest GDP per capita, nationwide free public transit, and top-tier salaries, offset by steep housing prices.",
+      "overview": "With nearly half its residents foreign-born, Luxembourg blends multilingual ease (French, German, Luxembourgish, and widespread English), exceptional healthcare, pristine Ardennes forests, and completely free nationwide trains, trams, and buses. The main hurdle is severe housing unaffordability—pushing many workers to commute from France, Belgium, or Germany—alongside quiet nightlife and high-bar non-EU immigration rules.",
+      "visaInfo": "Luxembourg has no digital nomad visa. Non-EU skilled professionals typically enter via the EU Blue Card (requiring a 6+ month contract and statutory gross salary of at least €65,652/year, plus degree or senior experience) or standard salaried worker permits, with applications initiated before arrival. The Residence Permit for Private Reasons is narrowly restricted to EU/Schengen pensions, cross-border EU employment, or compelling personal ties.",
+      "pros": [
+        "Nationwide free public transportation (trains, trams, and buses) and clean, green surroundings.",
+        "Europe's highest salaries, strong PhD stipends, and major hubs in finance, space, and EU institutions.",
+        "Highly international society with multilingual openness and top-tier public healthcare.",
+        "Efficient digital administration and central Schengen access to France, Germany, and Belgium."
+      ],
+      "cons": [
+        "Severely expensive rental and purchase housing across Luxembourg City and suburbs.",
+        "Strict non-EU immigration pathways with no remote-worker or digital nomad visa.",
+        "Quiet, sleepy evenings and weekends compared with larger European capitals.",
+        "High personal taxes and frequently overcast, rainy northern climate."
+      ],
+      "officialPortal": {
+        "label": "Guichet.lu Immigration Portal",
+        "url": "https://guichet.public.lu/en.html"
+      },
+      "metrics": {
+        "warm_weather": 4,
+        "seasonal_variety": 6,
+        "nature_mountains": 2,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 9,
+        "housing_affordability": 0,
+        "tax_burden": 9,
+        "visa_difficulty": 7,
+        "pace_of_life": 6,
+        "social_tolerance": 10,
+        "safety": 8,
+        "healthcare_quality": 9,
+        "english_barrier": 2,
+        "walkability_transit": 9,
+        "internet_speed": 10,
+        "work_culture": 3,
+        "humidity_level": 9,
+        "air_quality": 10,
+        "sunshine_hours": 3,
+        "childcare_education_cost": 5,
+        "dining_food_cost": 2,
+        "bureaucracy_difficulty": 1,
+        "foreigner_friendliness": 8,
+        "road_quality": 7,
+        "local_job_market": 10,
+        "phd_stipend_ppp": 9,
+        "academic_satisfaction": 8,
+        "happiness_index": 7,
+        "ease_of_doing_business": 8,
+        "childcare_quality": 7
+      }
     },
     {
       "id": "liechtenstein",
@@ -4754,8 +5866,7 @@
       "name": "Serbia",
       "mapId": "688",
       "iso3": "SRB",
-      "quality": "template",
-      "template": "temperate_europe",
+      "quality": "curated",
       "facts": {
         "capital": "Belgrade",
         "currency": "Serbian Dinar (RSD)",
@@ -4771,7 +5882,60 @@
         "Pancevo",
         "Cacak"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "summary": "A lively, non-Schengen Balkan hub centered on energetic Belgrade and Novi Sad, combining affordable living, fast internet, warm hospitality, and straightforward business or property residency.",
+      "overview": "Serbia attracts remote workers, founders, and regional expats with buzzing café and nightlife culture, strong English among younger generations, fast broadband, and a non-Schengen reset base outside EU 90/180 limits. Challenges include severe winter urban air pollution from coal and wood heating, heavy indoor smoking culture, uneven public healthcare, and periodic political tensions.",
+      "visaInfo": "Serbia has no standalone Digital Nomad Visa application track, but offers accessible temporary residency (handled via welcometoserbia.gov.rs) through registering a sole proprietorship (*preduzetnik*, often on lump-sum tax) or LLC (*DOO*), securing a local Single Work and Residence Permit, or owning residential real estate of any value. Many Western nationalities also enjoy 90-day visa-free stays.",
+      "pros": [
+        "Affordable urban living outside the Schengen 90/180-day clock with fast fiber internet.",
+        "Straightforward residency via sole proprietorship, company formation, or any-value property ownership.",
+        "Warm Balkan hospitality, vibrant café and dining scene, and strong English in Belgrade and Novi Sad.",
+        "High-speed rail linking Belgrade and Novi Sad plus lively international tech community."
+      ],
+      "cons": [
+        "Severe winter air pollution and smog in Belgrade and other major cities.",
+        "Widespread indoor smoking in cafés and restaurants remains common.",
+        "Public healthcare and administrative bureaucracy lag EU standards.",
+        "Not an EU or Schengen member; no dedicated passive-income or standalone nomad visa."
+      ],
+      "officialPortal": {
+        "label": "Welcome to Serbia Official Immigration Portal",
+        "url": "https://welcometoserbia.gov.rs/"
+      },
+      "metrics": {
+        "warm_weather": 5,
+        "seasonal_variety": 8,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 0,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 8,
+        "visa_difficulty": 3,
+        "pace_of_life": 5,
+        "social_tolerance": 7,
+        "safety": 8,
+        "healthcare_quality": 7,
+        "english_barrier": 2,
+        "walkability_transit": 7,
+        "internet_speed": 9,
+        "work_culture": 5,
+        "humidity_level": 8,
+        "air_quality": 7,
+        "sunshine_hours": 6,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 5,
+        "foreigner_friendliness": 8,
+        "road_quality": 3,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 5,
+        "happiness_index": 7,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 6
+      }
     },
     {
       "id": "bosnia_herzegovina",
@@ -4920,7 +6084,11 @@
         "source": "U.S. Department of State Travel Advisories",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "State Migration Service of Ukraine",
+        "url": "https://dmsu.gov.ua/en-home.html"
+      }
     },
     {
       "id": "belarus",
@@ -4997,7 +6165,11 @@
         "source": "U.S. Department of State Travel Advisories",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
       },
-      "region": "Europe"
+      "region": "Europe",
+      "officialPortal": {
+        "label": "Ministry of Foreign Affairs — Visas to Belarus",
+        "url": "https://mfa.gov.by/en/visa/"
+      }
     },
     {
       "id": "moldova",
@@ -5082,8 +6254,7 @@
       "name": "Oman",
       "mapId": "512",
       "iso3": "OMN",
-      "quality": "template",
-      "template": "desert_gulf",
+      "quality": "curated",
       "facts": {
         "capital": "Muscat",
         "currency": "Omani Rial (OMR)",
@@ -5099,7 +6270,60 @@
         "Bawshar",
         "Muttrah"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "summary": "A peaceful, scenically dramatic Gulf sultanate prized for extraordinary hospitality, ultra-high safety, 0% personal income tax, and rugged mountains and coastline without Dubai's hyper-pace.",
+      "overview": "Oman offers a calmer, more authentic Arabian lifestyle than neighboring Gulf hubs, blending low-rise Muscat, dramatic Al Hajar mountains, wadis, and Indian Ocean beaches with warm local hospitality and exceptional public safety. Expats should expect scorching summers, dust-laden desert air, near-total car dependency, a smaller corporate job market shaped by Omanization hiring rules, and steep investment thresholds for long-term self-sponsored residency.",
+      "visaInfo": "Standard residency requires local employer sponsorship, while Oman's Investor Residency Programme (Golden/Silver Visa via omanresidence.gov.om) offers 10-year renewable residency for OMR 500,000 (~$1.3M) in property/business/bonds (or employing 50 Omanis) and 5-year renewable residency for OMR 250,000 (~$650k) or for retirees aged 60+ proving OMR 4,000/month fixed income. There is no standalone digital nomad visa.",
+      "pros": [
+        "Widely regarded as the Gulf's warmest, most welcoming local culture with exceptional street safety.",
+        "0% personal income tax and noticeably calmer, less frenetic lifestyle than Dubai or Doha.",
+        "Dramatic outdoor landscapes including the Hajar Mountains, emerald wadis, fjords, and desert dunes.",
+        "Lower housing and everyday costs than the UAE or Qatar, with strong healthcare outcomes."
+      ],
+      "cons": [
+        "Very car-dependent across Muscat and regions with minimal public transit.",
+        "Intense summer heat, high coastal humidity, and poor dust/PM2.5 air quality.",
+        "High capital thresholds (OMR 250k–500k) or age 60+ OMR 4,000/mo requirement for independent residency.",
+        "Smaller local job market due to Omanization policies prioritizing local citizens."
+      ],
+      "officialPortal": {
+        "label": "Oman Golden Residency Portal",
+        "url": "https://omanresidence.gov.om/"
+      },
+      "metrics": {
+        "warm_weather": 10,
+        "seasonal_variety": 5,
+        "nature_mountains": 5,
+        "nature_lakes_rivers": 4,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 0,
+        "cost_of_living": 5,
+        "housing_affordability": 5,
+        "tax_burden": 1,
+        "visa_difficulty": 5,
+        "pace_of_life": 4,
+        "social_tolerance": 4,
+        "safety": 10,
+        "healthcare_quality": 8,
+        "english_barrier": 8,
+        "walkability_transit": 3,
+        "internet_speed": 10,
+        "work_culture": 8,
+        "humidity_level": 4,
+        "air_quality": 1,
+        "sunshine_hours": 10,
+        "childcare_education_cost": 7,
+        "dining_food_cost": 6,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 9,
+        "road_quality": 6,
+        "local_job_market": 8,
+        "phd_stipend_ppp": 5,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 6,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "bahrain",
@@ -5345,7 +6569,11 @@
         "ease_of_doing_business": 6,
         "childcare_quality": 6
       },
-      "region": "Asia"
+      "region": "Asia",
+      "officialPortal": {
+        "label": "National Immigration Administration (NIA)",
+        "url": "https://en.nia.gov.cn/"
+      }
     },
     {
       "id": "nepal",
@@ -5826,8 +7054,7 @@
       "name": "Mauritius",
       "mapId": "480",
       "iso3": "MUS",
-      "quality": "template",
-      "template": "warm_island",
+      "quality": "curated",
       "facts": {
         "capital": "Port Louis",
         "currency": "Mauritian Rupee (MUR)",
@@ -5843,7 +7070,60 @@
         "Flic-en-Flac",
         "Mahebourg"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "summary": "A stable, bilingual Indian Ocean island democracy pairing turquoise lagoons, favorable territorial-leaning taxes, and free 1-year Premium Visas with strong governance for the region.",
+      "overview": "Mauritius stands out in Africa and the Indian Ocean for political stability, multilingual ease (English is official alongside French and Mauritian Creole), year-round tropical warmth, and accessible residency tracks for remote workers, investors, and retirees. Trade-offs include long-haul geographic isolation from Europe and North America, summer cyclone season and humidity, higher prices for imported consumer goods, and car dependency outside the Metro Express urban spine.",
+      "visaInfo": "Mauritius offers a free, 1-year renewable Premium Visa for remote workers, long-stay visitors, and retirees earning foreign-sourced income (online via EDB/PIO). Longer 10-year residency options via the Economic Development Board include the Retired Non-Citizen Permit (age 50+, transferring $2,000/month or $24,000/year), Self-Employed Occupation Permit ($35,000 initial transfer), Investor Occupation Permit ($50,000), and real estate residency schemes.",
+      "pros": [
+        "Free, streamlined 1-year renewable Premium Visa for remote workers and 10-year Retired Permit (age 50+).",
+        "Bilingual English and French environment with warm multicultural society and strong democratic stability.",
+        "Beautiful coral-reef lagoons, lush volcanic peaks, and relatively low personal tax burden.",
+        "Affordable local housing and produce compared with European or Caribbean islands."
+      ],
+      "cons": [
+        "Geographically remote with long, costly flights to North America, Europe, and East Asia.",
+        "Tropical humidity and seasonal cyclone risk from January through March.",
+        "High retail prices for imported electronics, cars, and specialty goods; car needed for coastal living.",
+        "Modest local job market outside finance, tourism, and BPO; specialized hospital care is limited."
+      ],
+      "officialPortal": {
+        "label": "Economic Development Board Mauritius",
+        "url": "https://edbmauritius.org/"
+      },
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 2,
+        "nature_lakes_rivers": 6,
+        "nature_sea_beaches": 6,
+        "nature_forests_greenery": 3,
+        "cost_of_living": 4,
+        "housing_affordability": 7,
+        "tax_burden": 5,
+        "visa_difficulty": 3,
+        "pace_of_life": 3,
+        "social_tolerance": 9,
+        "safety": 7,
+        "healthcare_quality": 6,
+        "english_barrier": 2,
+        "walkability_transit": 5,
+        "internet_speed": 7,
+        "work_culture": 5,
+        "humidity_level": 8,
+        "air_quality": 8,
+        "sunshine_hours": 10,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 3,
+        "foreigner_friendliness": 9,
+        "road_quality": 3,
+        "local_job_market": 7,
+        "phd_stipend_ppp": 4,
+        "academic_satisfaction": 6,
+        "happiness_index": 6,
+        "ease_of_doing_business": 7,
+        "childcare_quality": 5
+      }
     },
     {
       "id": "seychelles",
@@ -5898,8 +7178,7 @@
       "name": "Fiji",
       "mapId": "242",
       "iso3": "FJI",
-      "quality": "template",
-      "template": "pacific_islands",
+      "quality": "curated",
       "facts": {
         "capital": "Suva",
         "currency": "Fijian Dollar (FJD)",
@@ -5915,7 +7194,60 @@
         "Sigatoka",
         "Levuka"
       ],
-      "region": "Oceania"
+      "region": "Oceania",
+      "summary": "An English-speaking South Pacific archipelago famed for unmatched Bula hospitality, clean air, and lush coral islands, best suited to unhurried retirees and lifestyle seekers.",
+      "overview": "Fiji delivers pristine air quality, emerald rainforests, world-class diving, widespread English fluency, and a famously warm, community-centered pace of life ('Fiji time'). Long-term residents must plan around modest local healthcare infrastructure (often requiring medical evacuation to New Zealand or Australia for serious care), tropical cyclone season, high humidity, remote shipping costs, and the absence of a dedicated digital nomad visa.",
+      "visaInfo": "Fiji has no dedicated digital nomad visa, though many nationalities receive 4-month visitor permits on arrival. Long-term foreign retirees aged 45+ can apply via Fiji Immigration's ImmiHub portal for the Residence Permit on Assured Income (requiring overseas passive/pension income plus a FJ$100,000 local bank deposit, waivable upon qualifying Fiji property purchase; no local work allowed). Investor and employer-sponsored Work Permits are also available.",
+      "pros": [
+        "World-famous warmth and hospitality ('Bula' culture) with English as an official language.",
+        "Exceptionally clean air, lush rainforests, coral reefs, and an unhurried island lifestyle.",
+        "Accessible Residence Permit on Assured Income for retirees aged 45+ with overseas income.",
+        "Direct flight hub for the South Pacific with easy links to Australia and New Zealand."
+      ],
+      "cons": [
+        "Limited local hospital infrastructure; serious medical conditions require evacuation to Australia or NZ.",
+        "High year-round humidity, heavy tropical rains, and cyclone risk from November to April.",
+        "No digital nomad visa; small local job market and expensive imported goods.",
+        "Basic road infrastructure outside main corridors and limited urban walkability."
+      ],
+      "officialPortal": {
+        "label": "Fiji Department of Immigration",
+        "url": "https://www.immigration.gov.fj/"
+      },
+      "metrics": {
+        "warm_weather": 9,
+        "seasonal_variety": 1,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 9,
+        "nature_sea_beaches": 7,
+        "nature_forests_greenery": 10,
+        "cost_of_living": 4,
+        "housing_affordability": 6,
+        "tax_burden": 5,
+        "visa_difficulty": 5,
+        "pace_of_life": 2,
+        "social_tolerance": 8,
+        "safety": 7,
+        "healthcare_quality": 4,
+        "english_barrier": 1,
+        "walkability_transit": 3,
+        "internet_speed": 8,
+        "work_culture": 5,
+        "humidity_level": 10,
+        "air_quality": 10,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 6,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 4,
+        "foreigner_friendliness": 10,
+        "road_quality": 2,
+        "local_job_market": 5,
+        "phd_stipend_ppp": 3,
+        "academic_satisfaction": 5,
+        "happiness_index": 7,
+        "ease_of_doing_business": 5,
+        "childcare_quality": 3
+      }
     },
     {
       "id": "samoa",
@@ -6042,6 +7374,82 @@
         "Ulaangom"
       ],
       "region": "Asia"
+    },
+    {
+      "id": "hong_kong",
+      "name": "Hong Kong",
+      "mapId": "344",
+      "iso3": "HKG",
+      "quality": "curated",
+      "region": "Asia",
+      "facts": {
+        "capital": "Hong Kong (Special Administrative Region)",
+        "currency": "Hong Kong Dollar (HKD)",
+        "languages": "Cantonese, English (official); Mandarin widely spoken"
+      },
+      "cities": [
+        "Hong Kong Island",
+        "Kowloon",
+        "Sha Tin",
+        "Tsuen Wan",
+        "Tuen Mun",
+        "Yuen Long",
+        "Tai Po",
+        "Sai Kung"
+      ],
+      "summary": "A hyper-dense, low-tax global financial hub pairing world-class MTR transit and dramatic harbour-and-mountain hiking with tiny, expensive apartments.",
+      "overview": "Hong Kong blends glittering skyscrapers, ultra-efficient public transit, and territorial low taxation with an extraordinary network of green country parks, islands, and coastal trails minutes from downtown. Residents enjoy exceptional public safety, world-leading life expectancy, and deep Cantonese and international dining, offset by cramped, costly housing, humid typhoon summers, fast-paced corporate hours, and tightened post-2020 political and civil-liberty constraints.",
+      "visaInfo": "No digital nomad visa, but Hong Kong actively recruits global talent via the Immigration Department (immd.gov.hk). The Top Talent Pass Scheme (TTPS) grants 24–36 months without a prior job offer to high earners (HK$2.5M+/yr, Category A) or graduates of designated top global universities (Categories B/C, with Category C subject to an annual quota). Employer-sponsored professionals use the General Employment Policy (GEP), while points-based migrants and investors can apply via the Quality Migrant Admission Scheme (QMAS) or New Capital Investment Entrant Scheme (New CIES); permanent residency (Right of Abode) is available after 7 years of ordinary residence.",
+      "pros": [
+        "Simple, low territorial taxes (max 15–16% salaries tax; zero VAT or capital gains tax).",
+        "World-class MTR metro, ferries, buses, and near-zero violent street crime.",
+        "Lush country parks, beaches, and mountain trails accessible within 30 minutes of downtown.",
+        "Accessible Top Talent Pass Scheme (TTPS) without needing a prior job offer."
+      ],
+      "cons": [
+        "Among the smallest and most expensive residential apartments in the world.",
+        "Hot, very humid subtropical summers with frequent typhoons.",
+        "Intense, fast-paced work culture and high daily stress.",
+        "Significantly narrowed political and civic freedoms since 2020."
+      ],
+      "officialPortal": {
+        "label": "Immigration Department of Hong Kong (ImmD)",
+        "url": "https://www.immd.gov.hk/eng/"
+      },
+      "metrics": {
+        "warm_weather": 8,
+        "seasonal_variety": 4,
+        "nature_mountains": 4,
+        "nature_lakes_rivers": 3,
+        "nature_sea_beaches": 8,
+        "nature_forests_greenery": 6,
+        "cost_of_living": 8,
+        "housing_affordability": 2,
+        "tax_burden": 2,
+        "visa_difficulty": 5,
+        "pace_of_life": 9,
+        "social_tolerance": 6,
+        "safety": 9,
+        "healthcare_quality": 9,
+        "english_barrier": 4,
+        "walkability_transit": 10,
+        "internet_speed": 10,
+        "work_culture": 8,
+        "humidity_level": 9,
+        "air_quality": 7,
+        "sunshine_hours": 5,
+        "childcare_education_cost": 4,
+        "dining_food_cost": 5,
+        "bureaucracy_difficulty": 2,
+        "foreigner_friendliness": 7,
+        "road_quality": 8,
+        "local_job_market": 9,
+        "phd_stipend_ppp": 6,
+        "academic_satisfaction": 7,
+        "happiness_index": 6,
+        "ease_of_doing_business": 9,
+        "childcare_quality": 9
+      }
     }
   ]
 }
