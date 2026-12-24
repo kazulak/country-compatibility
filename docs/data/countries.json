@@ -895,7 +895,11 @@
       "officialPortal": {
         "label": "AIMA — Agency for Integration, Migration and Asylum",
         "url": "https://aima.gov.pt/"
-      }
+      },
+      "coords": [
+        38.73,
+        -9.15
+      ]
     },
     {
       "id": "spain",
@@ -973,7 +977,11 @@
       "officialPortal": {
         "label": "Ministry of Inclusion, Social Security and Migration",
         "url": "https://www.inclusion.gob.es/web/migraciones/inicio"
-      }
+      },
+      "coords": [
+        40.42,
+        -3.7
+      ]
     },
     {
       "id": "germany",
@@ -1105,7 +1113,11 @@
       "officialPortal": {
         "label": "Make it in Germany (Federal Government Portal)",
         "url": "https://www.make-it-in-germany.com/en/"
-      }
+      },
+      "coords": [
+        52.52,
+        13.41
+      ]
     },
     {
       "id": "japan",
@@ -1183,7 +1195,11 @@
       "officialPortal": {
         "label": "Immigration Services Agency of Japan (ISA)",
         "url": "https://www.moj.go.jp/isa/index.html?hl=en"
-      }
+      },
+      "coords": [
+        35.69,
+        139.69
+      ]
     },
     {
       "id": "canada",
@@ -1261,7 +1277,11 @@
       "officialPortal": {
         "label": "Immigration, Refugees and Citizenship Canada (IRCC)",
         "url": "https://www.canada.ca/en/services/immigration-citizenship.html"
-      }
+      },
+      "coords": [
+        45.41,
+        -75.7
+      ]
     },
     {
       "id": "australia",
@@ -1339,7 +1359,11 @@
       "officialPortal": {
         "label": "Department of Home Affairs — Immigration and Citizenship",
         "url": "https://immi.homeaffairs.gov.au/"
-      }
+      },
+      "coords": [
+        -35.28,
+        149.13
+      ]
     },
     {
       "id": "thailand",
@@ -1417,7 +1441,11 @@
       "officialPortal": {
         "label": "Thailand Official e-Visa Portal (MFA)",
         "url": "https://www.thaievisa.go.th/"
-      }
+      },
+      "coords": [
+        13.75,
+        100.5
+      ]
     },
     {
       "id": "costa_rica",
@@ -1495,7 +1523,11 @@
       "officialPortal": {
         "label": "Dirección General de Migración y Extranjería (DGME)",
         "url": "https://www.migracion.go.cr/"
-      }
+      },
+      "coords": [
+        9.93,
+        -84.08
+      ]
     },
     {
       "id": "finland",
@@ -1573,7 +1605,11 @@
       "officialPortal": {
         "label": "Finnish Immigration Service (Migri)",
         "url": "https://migri.fi/en"
-      }
+      },
+      "coords": [
+        60.17,
+        24.94
+      ]
     },
     {
       "id": "switzerland",
@@ -1651,7 +1687,11 @@
       "officialPortal": {
         "label": "State Secretariat for Migration (SEM)",
         "url": "https://www.sem.admin.ch/en"
-      }
+      },
+      "coords": [
+        46.95,
+        7.45
+      ]
     },
     {
       "id": "united_states",
@@ -1729,7 +1769,11 @@
       "officialPortal": {
         "label": "U.S. Citizenship and Immigration Services (USCIS)",
         "url": "https://www.uscis.gov/"
-      }
+      },
+      "coords": [
+        38.9,
+        -77.04
+      ]
     },
     {
       "id": "united_kingdom",
@@ -1807,7 +1851,11 @@
       "officialPortal": {
         "label": "GOV.UK — Visas and Immigration",
         "url": "https://www.gov.uk/browse/visas-immigration"
-      }
+      },
+      "coords": [
+        51.51,
+        -0.13
+      ]
     },
     {
       "id": "netherlands",
@@ -1885,7 +1933,11 @@
       "officialPortal": {
         "label": "Immigration and Naturalisation Service (IND)",
         "url": "https://ind.nl/en"
-      }
+      },
+      "coords": [
+        52.37,
+        4.89
+      ]
     },
     {
       "id": "singapore",
@@ -1963,7 +2015,11 @@
       "officialPortal": {
         "label": "Ministry of Manpower (MOM) — Work Passes & Permits",
         "url": "https://www.mom.gov.sg/passes-and-permits"
-      }
+      },
+      "coords": [
+        1.29,
+        103.85
+      ]
     },
     {
       "id": "new_zealand",
@@ -2041,7 +2097,11 @@
       "officialPortal": {
         "label": "Immigration New Zealand",
         "url": "https://www.immigration.govt.nz/"
-      }
+      },
+      "coords": [
+        -41.29,
+        174.78
+      ]
     },
     {
       "id": "mexico",
@@ -2119,7 +2179,11 @@
       "officialPortal": {
         "label": "Instituto Nacional de Migración (INM)",
         "url": "https://www.gob.mx/inm"
-      }
+      },
+      "coords": [
+        19.43,
+        -99.13
+      ]
     },
     {
       "id": "italy",
@@ -2197,7 +2261,11 @@
       "officialPortal": {
         "label": "Visto per l'Italia (Ministry of Foreign Affairs)",
         "url": "https://vistoperitalia.esteri.it/"
-      }
+      },
+      "coords": [
+        41.89,
+        12.51
+      ]
     },
     {
       "id": "france",
@@ -2275,7 +2343,11 @@
       "officialPortal": {
         "label": "France-Visas (Official Visa Portal)",
         "url": "https://france-visas.gouv.fr/en/"
-      }
+      },
+      "coords": [
+        48.85,
+        2.35
+      ]
     },
     {
       "id": "vietnam",
@@ -2353,7 +2425,11 @@
       "officialPortal": {
         "label": "Vietnam National e-Visa Portal (Immigration Department)",
         "url": "https://evisa.gov.vn/"
-      }
+      },
+      "coords": [
+        21.02,
+        105.84
+      ]
     },
     {
       "id": "norway",
@@ -2431,7 +2507,11 @@
       "officialPortal": {
         "label": "Norwegian Directorate of Immigration (UDI)",
         "url": "https://www.udi.no/en/"
-      }
+      },
+      "coords": [
+        59.91,
+        10.75
+      ]
     },
     {
       "id": "austria",
@@ -2507,7 +2587,11 @@
       "officialPortal": {
         "label": "Migration.gv.at (Austrian Federal Government)",
         "url": "https://www.migration.gv.at/en/"
-      }
+      },
+      "coords": [
+        48.21,
+        16.37
+      ]
     },
     {
       "id": "belgium",
@@ -2585,7 +2669,11 @@
         "childcare_quality": 8,
         "largest_city_scale": 7,
         "countryside_space": 3
-      }
+      },
+      "coords": [
+        50.85,
+        4.35
+      ]
     },
     {
       "id": "sweden",
@@ -2661,7 +2749,11 @@
       "officialPortal": {
         "label": "Swedish Migration Agency (Migrationsverket)",
         "url": "https://www.migrationsverket.se/en.html"
-      }
+      },
+      "coords": [
+        59.33,
+        18.07
+      ]
     },
     {
       "id": "denmark",
@@ -2737,7 +2829,11 @@
       "officialPortal": {
         "label": "New to Denmark (Danish Immigration Service & SIRI)",
         "url": "https://www.nyidanmark.dk/en-GB"
-      }
+      },
+      "coords": [
+        55.68,
+        12.57
+      ]
     },
     {
       "id": "ireland",
@@ -2813,7 +2909,11 @@
       "officialPortal": {
         "label": "Immigration Service Delivery (Department of Justice)",
         "url": "https://www.irishimmigration.ie/"
-      }
+      },
+      "coords": [
+        53.33,
+        -6.25
+      ]
     },
     {
       "id": "iceland",
@@ -2891,7 +2991,11 @@
         "childcare_quality": 8,
         "largest_city_scale": 2,
         "countryside_space": 10
-      }
+      },
+      "coords": [
+        64.14,
+        -21.9
+      ]
     },
     {
       "id": "greece",
@@ -2967,7 +3071,11 @@
       "officialPortal": {
         "label": "Ministry of Migration and Asylum",
         "url": "https://migration.gov.gr/en/"
-      }
+      },
+      "coords": [
+        37.98,
+        23.73
+      ]
     },
     {
       "id": "croatia",
@@ -3043,7 +3151,11 @@
       "officialPortal": {
         "label": "Ministry of the Interior (MUP) — Foreigners",
         "url": "https://mup.gov.hr/aliens-281621/281621"
-      }
+      },
+      "coords": [
+        45.81,
+        15.98
+      ]
     },
     {
       "id": "czechia",
@@ -3119,7 +3231,11 @@
       "officialPortal": {
         "label": "Information Portal for Foreigners (Ministry of the Interior)",
         "url": "https://ipc.gov.cz/en/"
-      }
+      },
+      "coords": [
+        50.09,
+        14.42
+      ]
     },
     {
       "id": "poland",
@@ -3195,7 +3311,11 @@
       "officialPortal": {
         "label": "Office for Foreigners (UdSC)",
         "url": "https://www.gov.pl/web/udsc-en"
-      }
+      },
+      "coords": [
+        52.23,
+        21.01
+      ]
     },
     {
       "id": "hungary",
@@ -3273,7 +3393,11 @@
         "childcare_quality": 7,
         "largest_city_scale": 6,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        47.5,
+        19.04
+      ]
     },
     {
       "id": "romania",
@@ -3351,7 +3475,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 6,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        44.43,
+        26.11
+      ]
     },
     {
       "id": "estonia",
@@ -3429,7 +3557,11 @@
         "childcare_quality": 8,
         "largest_city_scale": 3,
         "countryside_space": 7
-      }
+      },
+      "coords": [
+        59.44,
+        24.75
+      ]
     },
     {
       "id": "latvia",
@@ -3453,7 +3585,11 @@
         "Rezekne",
         "Valmiera"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        56.95,
+        24.11
+      ]
     },
     {
       "id": "lithuania",
@@ -3477,7 +3613,11 @@
         "Marijampole",
         "Mazeikiai"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        54.69,
+        25.28
+      ]
     },
     {
       "id": "cyprus",
@@ -3555,7 +3695,11 @@
         "childcare_quality": 8,
         "largest_city_scale": 2,
         "countryside_space": 4
-      }
+      },
+      "coords": [
+        35.17,
+        33.35
+      ]
     },
     {
       "id": "malta",
@@ -3633,7 +3777,11 @@
         "childcare_quality": 7,
         "largest_city_scale": 2,
         "countryside_space": 1
-      }
+      },
+      "coords": [
+        35.9,
+        14.51
+      ]
     },
     {
       "id": "south_korea",
@@ -3711,7 +3859,11 @@
       "officialPortal": {
         "label": "Korea Visa Portal (Ministry of Justice)",
         "url": "https://www.visa.go.kr/"
-      }
+      },
+      "coords": [
+        37.57,
+        126.98
+      ]
     },
     {
       "id": "taiwan",
@@ -3789,7 +3941,11 @@
       "officialPortal": {
         "label": "National Immigration Agency (NIA)",
         "url": "https://www.immigration.gov.tw/5475/"
-      }
+      },
+      "coords": [
+        25.05,
+        121.53
+      ]
     },
     {
       "id": "malaysia",
@@ -3867,7 +4023,11 @@
       "officialPortal": {
         "label": "Immigration Department of Malaysia (Passes & Permits)",
         "url": "https://www.imi.gov.my/index.php/en/main-services/pass/"
-      }
+      },
+      "coords": [
+        3.14,
+        101.69
+      ]
     },
     {
       "id": "indonesia",
@@ -3945,7 +4105,11 @@
       "officialPortal": {
         "label": "Directorate General of Immigration (e-Visa Portal)",
         "url": "https://evisa.imigrasi.go.id/"
-      }
+      },
+      "coords": [
+        -6.21,
+        106.85
+      ]
     },
     {
       "id": "philippines",
@@ -4023,7 +4187,11 @@
         "childcare_quality": 3,
         "largest_city_scale": 10,
         "countryside_space": 3
-      }
+      },
+      "coords": [
+        14.6,
+        120.98
+      ]
     },
     {
       "id": "india",
@@ -4101,7 +4269,11 @@
       "officialPortal": {
         "label": "Indian Visa Online (Ministry of Home Affairs)",
         "url": "https://indianvisaonline.gov.in/"
-      }
+      },
+      "coords": [
+        28.62,
+        77.21
+      ]
     },
     {
       "id": "turkey",
@@ -4179,7 +4351,11 @@
       "officialPortal": {
         "label": "Presidency of Migration Management (Göç İdaresi)",
         "url": "https://en.goc.gov.tr/"
-      }
+      },
+      "coords": [
+        39.92,
+        32.85
+      ]
     },
     {
       "id": "uae",
@@ -4257,7 +4433,11 @@
       "officialPortal": {
         "label": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)",
         "url": "https://icp.gov.ae/en/"
-      }
+      },
+      "coords": [
+        24.45,
+        54.4
+      ]
     },
     {
       "id": "south_africa",
@@ -4335,7 +4515,11 @@
       "officialPortal": {
         "label": "Department of Home Affairs (DHA)",
         "url": "https://www.dha.gov.za/"
-      }
+      },
+      "coords": [
+        -25.74,
+        28.19
+      ]
     },
     {
       "id": "kenya",
@@ -4365,7 +4549,11 @@
         "source": "U.S. Department of State Travel Advisories — Kenya",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kenya-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        -1.28,
+        36.82
+      ]
     },
     {
       "id": "morocco",
@@ -4443,7 +4631,11 @@
       "officialPortal": {
         "label": "Accès Maroc (Official e-Visa Portal)",
         "url": "https://www.acces-maroc.ma/"
-      }
+      },
+      "coords": [
+        34.01,
+        -6.83
+      ]
     },
     {
       "id": "egypt",
@@ -4473,7 +4665,11 @@
         "source": "U.S. Department of State Travel Advisories — Egypt",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/egypt-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        30.06,
+        31.25
+      ]
     },
     {
       "id": "brazil",
@@ -4549,7 +4745,11 @@
       "officialPortal": {
         "label": "Polícia Federal — Immigration in Brazil",
         "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao"
-      }
+      },
+      "coords": [
+        -15.78,
+        -47.93
+      ]
     },
     {
       "id": "argentina",
@@ -4625,7 +4825,11 @@
       "officialPortal": {
         "label": "Dirección Nacional de Migraciones",
         "url": "https://www.argentina.gob.ar/migraciones"
-      }
+      },
+      "coords": [
+        -34.61,
+        -58.38
+      ]
     },
     {
       "id": "chile",
@@ -4701,7 +4905,11 @@
       "officialPortal": {
         "label": "Servicio Nacional de Migraciones (SERMIG)",
         "url": "https://serviciomigraciones.cl/"
-      }
+      },
+      "coords": [
+        -33.46,
+        -70.65
+      ]
     },
     {
       "id": "colombia",
@@ -4777,7 +4985,11 @@
       "officialPortal": {
         "label": "Cancillería — Visas (Ministry of Foreign Affairs)",
         "url": "https://www.cancilleria.gov.co/tramites_servicios/visa"
-      }
+      },
+      "coords": [
+        4.61,
+        -74.08
+      ]
     },
     {
       "id": "peru",
@@ -4855,7 +5067,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 10,
         "countryside_space": 7
-      }
+      },
+      "coords": [
+        -12.04,
+        -77.03
+      ]
     },
     {
       "id": "uruguay",
@@ -4931,7 +5147,11 @@
       "officialPortal": {
         "label": "Dirección Nacional de Migración (GUB.UY)",
         "url": "https://www.gub.uy/ministerio-interior/direccion-nacional-migracion"
-      }
+      },
+      "coords": [
+        -34.9,
+        -56.19
+      ]
     },
     {
       "id": "panama",
@@ -5009,7 +5229,11 @@
         "childcare_quality": 3,
         "largest_city_scale": 7,
         "countryside_space": 6
-      }
+      },
+      "coords": [
+        8.99,
+        -79.52
+      ]
     },
     {
       "id": "ecuador",
@@ -5087,7 +5311,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 8,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        -0.23,
+        -78.53
+      ]
     },
     {
       "id": "dominican_republic",
@@ -5111,7 +5339,11 @@
         "La Altagracia",
         "Higuey"
       ],
-      "region": "Americas"
+      "region": "Americas",
+      "coords": [
+        18.47,
+        -69.89
+      ]
     },
     {
       "id": "georgia",
@@ -5189,7 +5421,11 @@
       "officialPortal": {
         "label": "Public Service Development Agency (PSDA)",
         "url": "https://sda.gov.ge/en/?lang=en"
-      }
+      },
+      "coords": [
+        41.69,
+        44.83
+      ]
     },
     {
       "id": "armenia",
@@ -5213,7 +5449,11 @@
         "Artashat",
         "Kapan"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        40.18,
+        44.51
+      ]
     },
     {
       "id": "kazakhstan",
@@ -5237,7 +5477,11 @@
         "Pavlodar",
         "Ust-Kamenogorsk"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        51.18,
+        71.45
+      ]
     },
     {
       "id": "israel",
@@ -5321,7 +5565,11 @@
       "officialPortal": {
         "label": "Population and Immigration Authority (PIBA)",
         "url": "https://www.gov.il/en/departments/population_and_immigration_authority"
-      }
+      },
+      "coords": [
+        31.77,
+        35.22
+      ]
     },
     {
       "id": "saudi_arabia",
@@ -5399,7 +5647,11 @@
         "childcare_quality": 4,
         "largest_city_scale": 10,
         "countryside_space": 8
-      }
+      },
+      "coords": [
+        24.69,
+        46.72
+      ]
     },
     {
       "id": "qatar",
@@ -5477,7 +5729,11 @@
         "childcare_quality": 6,
         "largest_city_scale": 5,
         "countryside_space": 4
-      }
+      },
+      "coords": [
+        25.29,
+        51.53
+      ]
     },
     {
       "id": "bulgaria",
@@ -5555,7 +5811,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 6,
         "countryside_space": 6
-      }
+      },
+      "coords": [
+        42.7,
+        23.32
+      ]
     },
     {
       "id": "slovakia",
@@ -5579,7 +5839,11 @@
         "Trnava",
         "Martin"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        48.15,
+        17.11
+      ]
     },
     {
       "id": "slovenia",
@@ -5657,7 +5921,11 @@
         "childcare_quality": 8,
         "largest_city_scale": 2,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        46.05,
+        14.51
+      ]
     },
     {
       "id": "montenegro",
@@ -5735,7 +6003,11 @@
         "childcare_quality": 6,
         "largest_city_scale": 1,
         "countryside_space": 6
-      }
+      },
+      "coords": [
+        42.44,
+        19.26
+      ]
     },
     {
       "id": "albania",
@@ -5813,7 +6085,11 @@
         "childcare_quality": 6,
         "largest_city_scale": 4,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        41.33,
+        19.82
+      ]
     },
     {
       "id": "sri_lanka",
@@ -5837,7 +6113,11 @@
         "Kurunegala",
         "Ratnapura"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        6.92,
+        79.83
+      ]
     },
     {
       "id": "luxembourg",
@@ -5915,7 +6195,11 @@
         "childcare_quality": 7,
         "largest_city_scale": 0,
         "countryside_space": 4
-      }
+      },
+      "coords": [
+        49.61,
+        6.13
+      ]
     },
     {
       "id": "liechtenstein",
@@ -5939,7 +6223,11 @@
         "Triesenberg",
         "Ruggell"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        47.14,
+        9.52
+      ]
     },
     {
       "id": "andorra",
@@ -5963,7 +6251,11 @@
         "Canillo",
         "Pas de la Casa"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        42.51,
+        1.52
+      ]
     },
     {
       "id": "monaco",
@@ -5987,7 +6279,11 @@
         "Les Revoires",
         "Saint Roman"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        43.74,
+        7.42
+      ]
     },
     {
       "id": "san_marino",
@@ -6011,7 +6307,11 @@
         "Faetano",
         "Chiesanuova"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        43.94,
+        12.45
+      ]
     },
     {
       "id": "serbia",
@@ -6089,7 +6389,11 @@
         "childcare_quality": 6,
         "largest_city_scale": 6,
         "countryside_space": 5
-      }
+      },
+      "coords": [
+        44.8,
+        20.47
+      ]
     },
     {
       "id": "bosnia_herzegovina",
@@ -6113,7 +6417,11 @@
         "Brcko",
         "Bihac"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        43.85,
+        18.36
+      ]
     },
     {
       "id": "north_macedonia",
@@ -6137,7 +6445,11 @@
         "Veles",
         "Stip"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        42.0,
+        21.43
+      ]
     },
     {
       "id": "kosovo",
@@ -6161,7 +6473,11 @@
         "Ferizaj",
         "Podujeva"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        42.67,
+        21.17
+      ]
     },
     {
       "id": "ukraine",
@@ -6244,7 +6560,11 @@
       "officialPortal": {
         "label": "State Migration Service of Ukraine",
         "url": "https://dmsu.gov.ua/en-home.html"
-      }
+      },
+      "coords": [
+        50.45,
+        30.52
+      ]
     },
     {
       "id": "belarus",
@@ -6327,7 +6647,11 @@
       "officialPortal": {
         "label": "Ministry of Foreign Affairs — Visas to Belarus",
         "url": "https://mfa.gov.by/en/visa/"
-      }
+      },
+      "coords": [
+        53.9,
+        27.57
+      ]
     },
     {
       "id": "moldova",
@@ -6351,7 +6675,11 @@
         "Orhei",
         "Comrat"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        47.01,
+        28.86
+      ]
     },
     {
       "id": "jordan",
@@ -6375,7 +6703,11 @@
         "Mafraq",
         "Jerash"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "coords": [
+        31.96,
+        35.95
+      ]
     },
     {
       "id": "lebanon",
@@ -6405,7 +6737,11 @@
         "source": "U.S. Department of State Travel Advisories — Lebanon",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/lebanon-travel-advisory.html"
       },
-      "region": "Middle East"
+      "region": "Middle East",
+      "coords": [
+        33.89,
+        35.5
+      ]
     },
     {
       "id": "oman",
@@ -6483,7 +6819,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 6,
         "countryside_space": 8
-      }
+      },
+      "coords": [
+        23.58,
+        58.41
+      ]
     },
     {
       "id": "bahrain",
@@ -6507,7 +6847,11 @@
         "Sitra",
         "Budaiya"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "coords": [
+        26.23,
+        50.59
+      ]
     },
     {
       "id": "kuwait",
@@ -6531,7 +6875,11 @@
         "Ahmadi",
         "Mubarak Al-Kabeer"
       ],
-      "region": "Middle East"
+      "region": "Middle East",
+      "coords": [
+        29.37,
+        47.97
+      ]
     },
     {
       "id": "azerbaijan",
@@ -6555,7 +6903,11 @@
         "Shaki",
         "Shirvan"
       ],
-      "region": "Europe"
+      "region": "Europe",
+      "coords": [
+        40.38,
+        49.89
+      ]
     },
     {
       "id": "uzbekistan",
@@ -6579,7 +6931,11 @@
         "Fergana",
         "Nukus"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        41.26,
+        69.22
+      ]
     },
     {
       "id": "kyrgyzstan",
@@ -6603,7 +6959,11 @@
         "Naryn",
         "Talas"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        42.87,
+        74.59
+      ]
     },
     {
       "id": "tajikistan",
@@ -6627,7 +6987,11 @@
         "Konibodom",
         "Isfara"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        38.54,
+        68.78
+      ]
     },
     {
       "id": "turkmenistan",
@@ -6657,7 +7021,11 @@
         "source": "U.S. Department of State Travel Information — Turkmenistan",
         "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Turkmenistan.html"
       },
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        37.95,
+        58.38
+      ]
     },
     {
       "id": "china",
@@ -6735,7 +7103,11 @@
       "officialPortal": {
         "label": "National Immigration Administration (NIA)",
         "url": "https://en.nia.gov.cn/"
-      }
+      },
+      "coords": [
+        39.91,
+        116.4
+      ]
     },
     {
       "id": "nepal",
@@ -6759,7 +7131,11 @@
         "Dharan",
         "Janakpur"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        27.7,
+        85.32
+      ]
     },
     {
       "id": "bangladesh",
@@ -6789,7 +7165,11 @@
         "source": "U.S. Department of State Travel Advisories — Bangladesh",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bangladesh-travel-advisory.html"
       },
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        23.71,
+        90.41
+      ]
     },
     {
       "id": "pakistan",
@@ -6819,7 +7199,11 @@
         "source": "U.S. Department of State Travel Advisories — Pakistan",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/pakistan-travel-advisory.html"
       },
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        33.72,
+        73.04
+      ]
     },
     {
       "id": "maldives",
@@ -6843,7 +7227,11 @@
         "Thinadhoo",
         "Naifaru"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        4.18,
+        73.51
+      ]
     },
     {
       "id": "cambodia",
@@ -6867,7 +7255,11 @@
         "Poipet",
         "Kampong Cham"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        11.56,
+        104.92
+      ]
     },
     {
       "id": "laos",
@@ -6891,7 +7283,11 @@
         "Phonsavan",
         "Huay Xai"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        17.97,
+        102.6
+      ]
     },
     {
       "id": "brunei",
@@ -6915,7 +7311,11 @@
         "Jerudong",
         "Sengkurong"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        4.89,
+        114.94
+      ]
     },
     {
       "id": "myanmar",
@@ -6945,7 +7345,11 @@
         "source": "U.S. Department of State Travel Advisories — Burma (Myanmar)",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burma-travel-advisory.html"
       },
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        19.62,
+        96.2
+      ]
     },
     {
       "id": "tunisia",
@@ -6969,7 +7373,11 @@
         "Ariana",
         "La Marsa"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        36.82,
+        10.17
+      ]
     },
     {
       "id": "algeria",
@@ -6993,7 +7401,11 @@
         "Setif",
         "Sidi Bel Abbes"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        36.73,
+        3.09
+      ]
     },
     {
       "id": "libya",
@@ -7023,7 +7435,11 @@
         "source": "U.S. Department of State Travel Advisories — Libya",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/libya-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        32.89,
+        13.19
+      ]
     },
     {
       "id": "senegal",
@@ -7047,7 +7463,11 @@
         "Touba",
         "Rufisque"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        14.69,
+        -17.44
+      ]
     },
     {
       "id": "ghana",
@@ -7071,7 +7491,11 @@
         "Cape Coast",
         "Obuasi"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        5.56,
+        -0.2
+      ]
     },
     {
       "id": "nigeria",
@@ -7101,7 +7525,11 @@
         "source": "U.S. Department of State Travel Advisories — Nigeria",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nigeria-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        9.06,
+        7.5
+      ]
     },
     {
       "id": "ethiopia",
@@ -7131,7 +7559,11 @@
         "source": "U.S. Department of State Travel Advisories — Ethiopia",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ethiopia-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        9.03,
+        38.75
+      ]
     },
     {
       "id": "tanzania",
@@ -7155,7 +7587,11 @@
         "Mbeya",
         "Tanga"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        -6.17,
+        35.74
+      ]
     },
     {
       "id": "uganda",
@@ -7185,7 +7621,11 @@
         "source": "U.S. Department of State Travel Advisories — Uganda",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/uganda-travel-advisory.html"
       },
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        0.32,
+        32.58
+      ]
     },
     {
       "id": "rwanda",
@@ -7209,7 +7649,11 @@
         "Cyangugu",
         "Gitarama"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        -1.95,
+        30.06
+      ]
     },
     {
       "id": "mauritius",
@@ -7287,7 +7731,11 @@
         "childcare_quality": 5,
         "largest_city_scale": 1,
         "countryside_space": 2
-      }
+      },
+      "coords": [
+        -20.16,
+        57.5
+      ]
     },
     {
       "id": "seychelles",
@@ -7311,7 +7759,11 @@
         "Baie Sainte Anne",
         "La Digue"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        -4.62,
+        55.45
+      ]
     },
     {
       "id": "madagascar",
@@ -7335,7 +7787,11 @@
         "Antsiranana",
         "Nosy Be"
       ],
-      "region": "Africa"
+      "region": "Africa",
+      "coords": [
+        -18.91,
+        47.54
+      ]
     },
     {
       "id": "fiji",
@@ -7413,7 +7869,11 @@
         "childcare_quality": 3,
         "largest_city_scale": 1,
         "countryside_space": 6
-      }
+      },
+      "coords": [
+        -18.14,
+        178.43
+      ]
     },
     {
       "id": "samoa",
@@ -7437,7 +7897,11 @@
         "Apolima",
         "Safotu"
       ],
-      "region": "Oceania"
+      "region": "Oceania",
+      "coords": [
+        -13.83,
+        -171.77
+      ]
     },
     {
       "id": "tonga",
@@ -7461,7 +7925,11 @@
         "Ma'ufanga",
         "Vaini"
       ],
-      "region": "Oceania"
+      "region": "Oceania",
+      "coords": [
+        -21.14,
+        -175.2
+      ]
     },
     {
       "id": "papua_new_guinea",
@@ -7491,7 +7959,11 @@
         "source": "U.S. Department of State Travel Advisories — Papua New Guinea",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/papua-new-guinea-travel-advisory.html"
       },
-      "region": "Oceania"
+      "region": "Oceania",
+      "coords": [
+        -9.48,
+        147.15
+      ]
     },
     {
       "id": "vanuatu",
@@ -7515,7 +7987,11 @@
         "Lenakel",
         "Port Olry"
       ],
-      "region": "Oceania"
+      "region": "Oceania",
+      "coords": [
+        -17.74,
+        168.31
+      ]
     },
     {
       "id": "mongolia",
@@ -7539,7 +8015,11 @@
         "Bayankhongor",
         "Ulaangom"
       ],
-      "region": "Asia"
+      "region": "Asia",
+      "coords": [
+        47.91,
+        106.88
+      ]
     },
     {
       "id": "hong_kong",
@@ -7617,7 +8097,11 @@
         "childcare_quality": 9,
         "largest_city_scale": 10,
         "countryside_space": 0
-      }
+      },
+      "coords": [
+        22.32,
+        114.17
+      ]
     }
   ]
 }

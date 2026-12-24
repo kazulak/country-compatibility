@@ -36,23 +36,24 @@
       <li><strong>Med</strong> = 6</li>
       <li><strong>High</strong> = 10</li>
     </ul>
-    <p>Each metric then gets a match score between 0 and 1, depending on its type:</p>
+    <p>Each metric gets a match score between 0 and 1 using a sharp curve so genuine standouts separate cleanly from poor fits:</p>
     <ul>
-      <li><strong>Maximize</strong> metrics (higher is better): <code>score = value / 10</code></li>
-      <li><strong>Preference</strong> metrics (you pick a target): <code>score = 1 &minus; |target &minus; value| / 10</code></li>
+      <li><strong>Maximize</strong> metrics (higher is better): <code>score = (value / 10)<sup>1.35</sup></code></li>
+      <li><strong>Preference</strong> metrics (you pick a target): <code>score = exp(&minus;(|target &minus; value| / 4.2)<sup>2</sup>)</code></li>
     </ul>
-    <p>The total is the weighted average of those scores, times 100, rounded:</p>
-    <span class="formula">total = 100 &times; sum(score &times; weight) / sum(weight)</span>
-    <p>Metrics that are Off, or that have no data for an item, are skipped rather than guessed. If every metric is Off, everything scores 100. If you turned metrics on but none of them has data for an item, it shows "n/a" and is listed last instead of scoring 100.</p>
+    <p>The total blends <strong>50% weighted arithmetic mean + 50% weighted geometric mean</strong> (with a 0.05 floor per metric), times 100, rounded:</p>
+    <span class="formula">total = 100 &times; (0.5 &times; arithMean + 0.5 &times; geomMean)</span>
+    <p>Blending in a geometric mean ensures that failing a key priority clearly drags a country's score down instead of hiding in the 60&ndash;70% pack. When no country stands out, the rankings panel explains which active priorities are acting as bottlenecks.</p>
+    <p>Metrics that are Off, or that have no data for an item (including <strong>Close to Family / Home</strong> when no home country is selected), are skipped rather than guessed. If every metric is Off, everything scores 100.</p>
 
-    <p><strong>Worked example.</strong> You set Warm Weather (preference) to a target of 8 with High importance, and Safety (maximize) with Med importance. A country has warm weather 6 and safety 9.</p>
+    <p><strong>Worked example.</strong> You set Warm Weather (preference) to a target of 8 with High importance (10), and Safety (maximize) with Med importance (6). A country has warm weather 6 and safety 9.</p>
     <ul>
-      <li>Warm weather: 1 &minus; |8 &minus; 6| / 10 = 0.80, weight 10</li>
-      <li>Safety: 9 / 10 = 0.90, weight 6</li>
-      <li>Total: (0.80 &times; 10 + 0.90 &times; 6) / (10 + 6) = 13.4 / 16 = 0.8375, so <strong>84</strong></li>
+      <li>Warm weather: exp(&minus;(2 / 4.2)<sup>2</sup>) = 0.80, weight 10</li>
+      <li>Safety: 0.9<sup>1.35</sup> = 0.87, weight 6</li>
+      <li>Blended total: <strong>82%</strong>. By contrast, a cold country (warm weather 1, safety 10) drops to <strong>33%</strong> instead of masking a major miss.</li>
     </ul>
 
-    <div class="data-note">The model is simple and has not been validated against anything. It is linear, has no interactions between metrics, uses arbitrary weights (3/6/10), and "preference" metrics treat being over your target exactly the same as being under it (a country 2 points too hot scores the same as one 2 points too cold).</div>
+    <div class="data-note">The model is simple and has not been validated against anything. It has no interactions between metrics, uses hand-chosen curves and weights (3/6/10), and "preference" metrics treat being over your target the same as being under it.</div>
 
     <h2 id="metrics">3. Metrics</h2>
     <p>Generated from <code>js/metrics.js</code>, the same list the site scores with.</p>
@@ -104,6 +105,7 @@
 
     <h2 id="changelog">7. Changelog</h2>
     <ul>
+      <li><strong>2026-12:</strong> added live <strong>Family / Home proximity</strong> (great-circle distance, estimated flight time, time-zone difference, and a <code>Flight from Home</code> map lens); sharpened scoring with Gaussian preference curves + 50/50 arithmetic/geometric blending so standouts separate cleanly; added a live Standout / Bottleneck diagnostic banner and per-card strength/drag pills explaining why top matches lead or stall.</li>
       <li><strong>2026-12:</strong> map-first UI/UX redesign with one-click Explore Vibes, Living Setting chips (Big city / Mid-size / Countryside), 9 interactive Map Lenses, Surprise Me spotlight, and a spacious 2-column Fine-Tune modal for all 34 metrics; added 2 real-data City vs. Countryside indicators (World Bank 2025 largest metro population + population density, 121/121 coverage) and urban share.</li>
       <li><strong>2026-12:</strong> removed the separate University Compass page to keep the project focused on country exploration; kept the PhD Academic persona preset, Academia &amp; Research country metrics, and Hong Kong country profile.</li>
       <li><strong>2026-12:</strong> generated sidebar controls from <code>js/metrics.js</code>, added live ICP/ILOSTAT fetchers, <code>tools/supplements.json</code>, Node ESM unit tests and GitHub Actions CI; added shareable 3-country side-by-side Compare tab, real-world raw-number snapshot strip, Region/Advisory/Coastal filters, and official government portal links; added Hong Kong and expanded curated profiles to 70 countries.</li>

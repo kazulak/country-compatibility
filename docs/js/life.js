@@ -12,9 +12,9 @@ import {
 } from "./engine.js";
 import {
   METRIC_SECTIONS, METRICS,
-  countryMetrics, loadCountryData, describeSource, formatNumber, formatPopShort,
-} from "./metrics.js";
-import { createWorldMap } from "./map.js?v=2";
+  countryMetrics, homeDistanceInfo, loadCountryData, describeSource, formatNumber, formatPopShort,
+} from "./metrics.js?v=2";
+import { createWorldMap } from "./map.js?v=3";
 
 const IMPORTANCE_LEVELS = [["0", "Off"], ["3", "Low"], ["6", "Med"], ["10", "High"]];
 const PAGE_SIZE = 15;
@@ -112,7 +112,8 @@ const QUICK_CHIPS = {
 
 // Interactive World Map Lenses
 const MAP_LENSES = [
-  { id: "match", label: "🎯 Match %", title: "Match %", min: 30, max: 100, ticks: ["30%", "65%", "100%"] },
+  { id: "match", label: "🎯 Match %", title: "Match %", min: 20, max: 95, ticks: ["20%", "58%", "95%"] },
+  { id: "home_proximity", label: "✈️ Flight from Home", title: "Proximity to Home", min: 0, max: 10, ticks: ["14h+ flight", "~5h flight", "Nearby"] },
   { id: "largest_city_scale", label: "🏙️ Largest City", title: "Largest Metro", min: 0, max: 10, ticks: ["<100k", "1M", "10M+"] },
   { id: "countryside_space", label: "🌿 Open Space", title: "Open Space (low density)", min: 0, max: 10, ticks: ["Dense", "100/km²", "Spacious"] },
   { id: "warm_weather", label: "🌡️ Temp", title: "Avg Temp (capital)", min: 0, max: 10, ticks: ["0°C", "14°C", "28°C+"] },
@@ -135,16 +136,20 @@ let compareIds = [];
 let activeTab = "map";
 let activeLensId = "match";
 let activeTuneCategory = "all";
+let homeCountryId = "";
 
 const $ = (id) => document.getElementById(id);
 const form = $("preferences-form");
 const resultsList = $("results-list");
 const resultsCount = $("results-count");
+const standoutInsight = $("standout-insight");
 const mapPane = $("map-pane");
 const mapView = $("map-view");
 const detailsView = $("details-view");
 const compareView = $("compare-view");
 const spotlightBar = $("spotlight-bar");
+const homeCountrySelect = $("home-country");
+const homeProxChip = $("home-prox-chip");
 const searchInput = $("search-country");
 const scoreFilter = $("filter-score");
 const regionFilter = $("filter-region");
@@ -303,14 +308,37 @@ function resetToDefaults() {
   updateCompatibility();
 }
 
+function getHomeCountry() {
+  return homeCountryId ? allCountries.find(c => c.id === homeCountryId) || null : null;
+}
+
+function populateHomeCountrySelect() {
+  const sorted = [...allCountries].sort((a, b) => a.name.localeCompare(b.name));
+  homeCountrySelect.innerHTML = `<option value="">Not set (ignore distance)</option>`
+    + sorted.map(c => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("");
+}
+
+function syncHomeProximityChip() {
+  const hasHome = Boolean(homeCountryId);
+  homeProxChip.hidden = !hasHome;
+  if (!hasHome) return;
+  const imp = getPreferences().home_proximity?.importance || 0;
+  const label = imp === 10 ? "✈️ Close (High)" : imp === 6 ? "✈️ Close (Med)" : imp === 3 ? "✈️ Close (Low)" : "✈️ Proximity: Off";
+  homeProxChip.textContent = label;
+  homeProxChip.classList.toggle("active", imp > 0);
+  homeProxChip.setAttribute("aria-pressed", String(imp > 0));
+}
+
 function applyPreset(persona) {
   activePersona = persona;
   if (persona === "custom") return;
   const preset = PERSONA_PRESETS[persona] || {};
+  const keepHomeImp = homeCountryId ? (getPreferences().home_proximity?.importance || 0) : 0;
   for (const [key, def] of Object.entries(METRICS)) {
     const p = preset[key];
     if (def.type === "preference") setSliderValue(key, p?.value ?? def.defaultTarget ?? 5);
-    setPref(key, null, p?.importance ?? 0);
+    if (key === "home_proximity") setPref(key, null, keepHomeImp);
+    else setPref(key, null, p?.importance ?? 0);
   }
   syncQuickChipsFromPrefs();
 }
@@ -341,7 +369,7 @@ function syncQuickChipsFromPrefs() {
   });
 
   // Sync quick priority chips
-  document.querySelectorAll(".quick-chip").forEach(btn => {
+  document.querySelectorAll(".quick-chip[data-quick]").forEach(btn => {
     const q = QUICK_CHIPS[btn.dataset.quick];
     if (!q) return;
     const p = prefs[q.key];
@@ -351,12 +379,14 @@ function syncQuickChipsFromPrefs() {
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", String(on));
   });
+  syncHomeProximityChip();
 }
 
 // Keep the URL in sync so the current setup can be shared as a link.
 function syncHash() {
   writeHashState(METRICS, getPreferences(), {
     p: activePersona === "custom" ? null : activePersona,
+    home: homeCountryId || null,
     all: includeTemplates.checked,
     reg: regionFilter.value === "all" ? null : regionFilter.value,
     safe: safeOnlyFilter.checked,
@@ -375,6 +405,11 @@ function applySharedState() {
   const persona = shared.params.get("p");
   activePersona = PERSONA_PRESETS[persona] ? persona : "custom";
   setActivePersonaButton(activePersona);
+  const home = shared.params.get("home");
+  if (home && allCountries.some(c => c.id === home)) {
+    homeCountryId = home;
+    homeCountrySelect.value = home;
+  }
   includeTemplates.checked = shared.params.get("all") === "1";
   const reg = shared.params.get("reg");
   if (reg && [...regionFilter.options].some(o => o.value === reg)) regionFilter.value = reg;
@@ -419,8 +454,9 @@ function isHighAdvisory(c) {
 }
 
 function updateCompatibility() {
+  const home = getHomeCountry();
   const pool = allCountries.filter(c => includeTemplates.checked || c.quality === "curated");
-  rankings = rank(pool, countryMetrics, METRICS, getPreferences());
+  rankings = rank(pool, c => countryMetrics(c, home), METRICS, getPreferences());
   visibleCount = PAGE_SIZE;
   syncSelection();
   renderRankingsList();
@@ -479,30 +515,105 @@ function onActivate(el, handler) {
 
 function cardMiniStats(c) {
   const bits = [];
+  const dist = homeDistanceInfo(c, getHomeCountry());
   const city = formatRawValue(c, "largest_city_scale");
   const temp = formatRawValue(c, "warm_weather");
   const cost = formatRawValue(c, "cost_of_living");
+  if (dist) bits.push(dist.km === 0 ? "🏠 Home" : `✈️ ${dist.flightHours}h`);
   if (city) bits.push(`🏙️ ${city}`);
   if (temp) bits.push(`🌡️ ${temp}`);
-  if (cost) bits.push(`💰 ${cost}`);
+  if (cost && !dist) bits.push(`💰 ${cost}`);
   return bits.join(" · ");
+}
+
+function shortMetricName(label) {
+  return label.replace(/\s*\(.*\)\s*$/, "");
+}
+
+// Explains either who stands out clearly OR why nobody scored high (identifying bottleneck metrics).
+function renderStandoutInsight(filtered) {
+  const prefs = getPreferences();
+  const activeKeys = Object.keys(METRICS).filter(k => (prefs[k]?.importance || 0) > 0);
+  if (!filtered.length || !activeKeys.length) {
+    standoutInsight.hidden = true;
+    return;
+  }
+
+  const top5 = filtered.slice(0, 5);
+  const top1 = top5[0];
+  const ref = filtered[Math.min(4, filtered.length - 1)];
+  const topScore = top1.score ?? 0;
+  const spread = topScore - (ref.score ?? topScore);
+
+  // Average metricScore across top 5 for every active metric to find bottlenecks & strongest drivers
+  const avgByMetric = activeKeys.map(key => {
+    const scores = top5
+      .map(r => r.breakdown.find(b => b.key === key)?.metricScore)
+      .filter(s => s != null);
+    if (!scores.length) return null;
+    const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+    return { key, label: shortMetricName(METRICS[key].label), avg, imp: prefs[key].importance };
+  }).filter(Boolean);
+
+  avgByMetric.sort((a, b) => a.avg - b.avg);
+  const bottlenecks = avgByMetric.filter(m => m.avg < 65).slice(0, 2);
+  const winners = [...avgByMetric].sort((a, b) => b.avg - a.avg).slice(0, 2);
+
+  if (topScore < 75 || (filtered.length >= 5 && spread <= 3 && bottlenecks.length > 0)) {
+    const dragText = bottlenecks.length
+      ? bottlenecks.map(b => `<strong>${escapeHTML(b.label)}</strong> (top-5 avg ${b.avg}%)`).join(" &amp; ")
+      : "competing priorities";
+    const winText = winners[0] ? ` while scoring high on <strong>${escapeHTML(winners[0].label)}</strong> (${winners[0].avg}%)` : "";
+    standoutInsight.className = "standout-insight is-warn";
+    standoutInsight.innerHTML = `
+      <div class="insight-body">
+        <strong>No clear standout (top: ${topScore}%):</strong> Even your top matches are held back by ${dragText}${winText}.
+      </div>
+      <button type="button" class="insight-btn" id="insight-tune-btn">Adjust active priorities</button>`;
+    standoutInsight.hidden = false;
+    $("insight-tune-btn")?.addEventListener("click", () => {
+      tuneActiveOnly.checked = true;
+      openTuneModal();
+    });
+  } else {
+    const leaders = top5.filter(r => r.score >= topScore - 3).slice(0, 3);
+    const leaderText = leaders.map(r => `<strong>${escapeHTML(r.item.name)}</strong> (${r.score}%)`).join(", ");
+    const why = winners.map(w => escapeHTML(w.label)).join(" &amp; ");
+    standoutInsight.className = "standout-insight is-clear";
+    standoutInsight.innerHTML = `
+      <div class="insight-body">
+        <strong>🌟 Standouts:</strong> ${leaderText} lead on ${why}.
+      </div>`;
+    standoutInsight.hidden = false;
+  }
 }
 
 function renderRankingsList() {
   resultsList.innerHTML = "";
   const filtered = getFilteredRankings();
   resultsCount.textContent = `${filtered.length} / ${rankings.length}`;
+  renderStandoutInsight(filtered);
 
   if (filtered.length === 0) {
     resultsList.innerHTML = `<div class="empty-state"><p>No countries match these filters.</p></div>`;
     return;
   }
 
-  filtered.slice(0, visibleCount).forEach(({ item: country, score }, index) => {
+  filtered.slice(0, visibleCount).forEach(({ item: country, score, breakdown }, index) => {
     const active = country.id === activeId;
     const compared = compareIds.includes(country.id);
     const cls = matchClass(score);
     const mini = cardMiniStats(country);
+    const best = breakdown[0];
+    const worst = breakdown.length > 1 ? breakdown[breakdown.length - 1] : null;
+    const driverBits = [];
+    if (best && best.metricScore >= 75) {
+      driverBits.push(`<span class="driver-pill is-win">✓ ${escapeHTML(shortMetricName(best.label))} ${best.metricScore}%</span>`);
+    }
+    if (worst && worst.metricScore < 60) {
+      driverBits.push(`<span class="driver-pill is-drag">✗ ${escapeHTML(shortMetricName(worst.label))} ${worst.metricScore}%</span>`);
+    }
+
     const card = document.createElement("article");
     card.className = `country-card ${active ? "active" : ""}`;
     card.tabIndex = 0;
@@ -518,6 +629,7 @@ function renderRankingsList() {
         <span class="card-match-badge ${cls}">${scoreText(score)}</span>
       </div>
       ${mini ? `<div class="card-mini-stats">${escapeHTML(mini)}</div>` : ""}
+      ${driverBits.length ? `<div class="card-drivers">${driverBits.join("")}</div>` : ""}
       <div class="card-footer-row">
         <div class="match-bar-bg"><div class="match-bar-fill ${cls}" style="width: ${score ?? 0}%;"></div></div>
         <button type="button" class="card-compare-btn${compared ? " is-compared" : ""}" data-compare="${escapeHTML(country.id)}" aria-pressed="${compared}">${compared ? "✓ Comparing" : "+ Compare"}</button>
@@ -660,12 +772,24 @@ function toggleCompare(id, openTab = false) {
 }
 
 function updateMap() {
-  const lens = MAP_LENSES.find(l => l.id === activeLensId) || MAP_LENSES[0];
+  const home = getHomeCountry();
+  const baseLens = MAP_LENSES.find(l => l.id === activeLensId) || MAP_LENSES[0];
+  const lens = baseLens.id === "home_proximity" && home
+    ? { ...baseLens, title: `Flight from ${home.name}` }
+    : baseLens;
   const rows = rankings.map(r => {
     const c = r.item;
-    const cm = countryMetrics(c);
+    const cm = countryMetrics(c, home);
     const lensValue = lens.id === "match" ? r.score : cm[lens.id];
-    const lensText = lens.id === "match" ? scoreText(r.score) : (formatRawValue(c, lens.id) || (lensValue != null ? `${lensValue}/10` : null));
+    let lensText;
+    if (lens.id === "match") {
+      lensText = scoreText(r.score);
+    } else if (lens.id === "home_proximity") {
+      const d = homeDistanceInfo(c, home);
+      lensText = d ? (d.km === 0 ? "Home country" : `~${d.flightHours}h flight (${formatNumber(d.km)} km)`) : "Pick a Home country first";
+    } else {
+      lensText = formatRawValue(c, lens.id) || (lensValue != null ? `${lensValue}/10` : null);
+    }
     return { country: c, score: r.score, lensValue, lensText };
   });
   worldMap?.update(rows, { activeId, lens });
@@ -705,6 +829,11 @@ function densityLabel(d) {
 }
 
 function formatRawValue(country, key) {
+  if (key === "home_proximity") {
+    const d = homeDistanceInfo(country, getHomeCountry());
+    if (!d) return null;
+    return d.km === 0 ? "Home" : `~${d.flightHours}h (${formatNumber(d.km)} km)`;
+  }
   const src = country.sources?.[key];
   if (!src || src.kind !== "data") return null;
   if (src.raw == null) return src.shortSource === "Native" ? "Native" : (src.note || "—");
@@ -739,10 +868,14 @@ function formatRawValue(country, key) {
 }
 
 function cityCountrysideBannerHTML(c) {
+  const dist = homeDistanceInfo(c, getHomeCountry());
   const citySrc = c.sources?.largest_city_scale;
   const spaceSrc = c.sources?.countryside_space;
   const urbanFact = c.indicatorFacts?.urbanPct;
-  if (citySrc?.kind !== "data" && spaceSrc?.kind !== "data") return "";
+  if (!dist && citySrc?.kind !== "data" && spaceSrc?.kind !== "data") return "";
+  const homeBit = dist
+    ? `<div class="city-pill"><strong>✈️ From ${escapeHTML(dist.homeName)}:</strong> ${dist.km === 0 ? "Your home country" : `~${dist.flightHours}h flight <em>· ${escapeHTML(formatNumber(dist.km))} km · ${dist.tzDiff === 0 ? "same time zone" : `±${dist.tzDiff}h time diff`}</em>`}</div>`
+    : "";
   const cityBit = citySrc?.kind === "data"
     ? `<div class="city-pill"><strong>🏙️ Largest Metro${citySrc.cityName ? ` (${escapeHTML(citySrc.cityName)})` : ""}:</strong> ${escapeHTML(formatPopShort(citySrc.raw))} <em>· ${cityScaleLabel(citySrc.raw)}</em></div>`
     : "";
@@ -753,8 +886,8 @@ function cityCountrysideBannerHTML(c) {
     ? `<div class="city-pill"><strong>🏘️ Urban Share:</strong> ${Math.round(urbanFact.value)}% urban</div>`
     : "";
   return `
-    <div class="city-countryside-strip" aria-label="City versus countryside scale">
-      ${cityBit}${spaceBit}${urbanBit}
+    <div class="city-countryside-strip" aria-label="Distance from home and city versus countryside scale">
+      ${homeBit}${cityBit}${spaceBit}${urbanBit}
     </div>`;
 }
 
@@ -807,11 +940,12 @@ function renderCompare() {
     return;
   }
 
+  const home = getHomeCountry();
   const prefs = getPreferences();
   const entries = compareIds
     .map(id => allCountries.find(c => c.id === id))
     .filter(Boolean)
-    .map(c => ({ c, ...scoreMetrics(countryMetrics(c), METRICS, prefs) }));
+    .map(c => ({ c, ...scoreMetrics(countryMetrics(c, home), METRICS, prefs) }));
 
   const chips = entries.map(({ c }) => `
     <span class="compare-chip">
@@ -846,7 +980,7 @@ function renderCompare() {
     const best = Math.max(...rowScores.filter(s => s != null), -1);
     const showBest = entries.length > 1 && best >= 0 && rowScores.some(s => s != null && s < best);
     const cells = entries.map((e, i) => {
-      const v = countryMetrics(e.c)[key];
+      const v = countryMetrics(e.c, home)[key];
       const sc = rowScores[i];
       const raw = formatRawValue(e.c, key);
       const isBest = showBest && sc === best;
@@ -880,6 +1014,10 @@ function renderCompare() {
         <thead><tr><th>Factor</th>${colHeads}</tr></thead>
         <tbody>
           ${factRow("Region", ({ c }) => escapeHTML(c.region || "—"))}
+          ${home ? factRow(`Flight from ${escapeHTML(home.name)}`, ({ c }) => {
+            const d = homeDistanceInfo(c, home);
+            return d ? (d.km === 0 ? "Home country" : `~${d.flightHours}h <span class="cmp-raw">(${escapeHTML(formatNumber(d.km))} km · ±${d.tzDiff}h)</span>`) : "—";
+          }) : ""}
           ${factRow("Largest Metro", ({ c }) => {
             const s = c.sources?.largest_city_scale;
             return s?.kind === "data" ? `${escapeHTML(formatPopShort(s.raw))} <span class="cmp-raw">(${cityScaleLabel(s.raw)})</span>` : "—";
@@ -947,13 +1085,14 @@ function renderDetails() {
   const tag = isTemplate ? ` <span class="quality-badge template">Generic template text</span>` : "";
   const cls = matchClass(score);
 
+  const home = getHomeCountry();
   const breakdownHTML = breakdown.map(b => {
     const bc = matchClass(b.metricScore);
     const src = c.sources?.[b.key];
-    const isReal = src?.kind === "data";
+    const isReal = src?.kind === "data" || b.key === "home_proximity";
     const transform = indicators?.metrics?.[b.key]?.transform || "";
-    const pill = isReal ? `<span class="wb-pill">${escapeHTML(src.shortSource || "DATA")}</span> ` : "";
-    const sourceLine = `<div class="metric-source${isReal ? " metric-source-wb" : ""}"${isReal && transform ? ` title="${escapeHTML(transform)}"` : ""}>${pill}${escapeHTML(describeSource(c, b.key, indicators))}</div>`;
+    const pill = isReal ? `<span class="wb-pill">${escapeHTML(b.key === "home_proximity" ? "GPS" : (src?.shortSource || "DATA"))}</span> ` : "";
+    const sourceLine = `<div class="metric-source${isReal ? " metric-source-wb" : ""}"${isReal && transform ? ` title="${escapeHTML(transform)}"` : ""}>${pill}${escapeHTML(describeSource(c, b.key, indicators, home))}</div>`;
     const rating = b.type === "preference" ? `Target: ${b.target} | Rating: ${b.value}` : `Rating: ${b.value}/10`;
     return `
       <div class="breakdown-card">
@@ -1298,6 +1437,12 @@ const QUIZ_ADJUSTMENTS = {
 
 function finishQuiz() {
   const answers = new FormData(quizForm);
+  const pickedHomeName = answers.get("q-current-country");
+  const pickedHome = pickedHomeName ? allCountries.find(c => c.name === pickedHomeName) : null;
+  if (pickedHome) {
+    homeCountryId = pickedHome.id;
+    homeCountrySelect.value = pickedHome.id;
+  }
   applyPreset(answers.get("q-goal") || "nomad");
 
   const rankImportance = [10, 6, 3, 0, 0];
@@ -1371,8 +1516,28 @@ function setupEventListeners() {
     });
   });
 
+  // Family / Home country selector & quick proximity cycle chip
+  homeCountrySelect.addEventListener("change", () => {
+    homeCountryId = homeCountrySelect.value;
+    if (homeCountryId) {
+      if ((getPreferences().home_proximity?.importance || 0) === 0) setPref("home_proximity", null, 6);
+    } else {
+      setPref("home_proximity", null, 0);
+      if (activeLensId === "home_proximity") activeLensId = "match";
+    }
+    syncQuickChipsFromPrefs();
+    updateCompatibility();
+  });
+
+  homeProxChip.addEventListener("click", () => {
+    const cur = getPreferences().home_proximity?.importance || 0;
+    const next = cur === 0 ? 6 : cur === 6 ? 10 : cur === 10 ? 3 : 0;
+    setPref("home_proximity", null, next);
+    markCustom();
+  });
+
   // Quick Priority chips
-  document.querySelectorAll(".quick-chip").forEach(btn => {
+  document.querySelectorAll(".quick-chip[data-quick]").forEach(btn => {
     btn.addEventListener("click", () => {
       const q = QUICK_CHIPS[btn.dataset.quick];
       if (!q) return;
@@ -1439,6 +1604,7 @@ loadCountryData()
     meta = data.meta;
     indicators = data.indicators;
     allCountries = data.countries;
+    populateHomeCountrySelect();
     const startTab = applySharedState();
     syncQuickChipsFromPrefs();
     initMap();
