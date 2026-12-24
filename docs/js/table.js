@@ -135,7 +135,7 @@ function setupCountries(data) {
 
   // Values are shown as ease for the inverted keys, so CSV headers must say so too.
   const csvName = key => (INVERTED.includes(key) ? `${key.replace(/_(difficulty|barrier)$/, "")}_ease` : key);
-  const metricCols = Object.entries(METRICS).flatMap(([key, def]) => [
+  const metricCols = Object.entries(METRICS).filter(([, def]) => !def.computed).flatMap(([key, def]) => [
     {
       id: key,
       label: def.label.replace(/\s*\(.*\)\s*$/, ""),

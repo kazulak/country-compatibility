@@ -3,10 +3,12 @@
  * Shared by the country page, map, data table, and about page.
  * type: "preference" = closest to your target wins, "maximize" = higher is better.
  */
-import { loadJSON, resolveCountry } from "./engine.js";
+import {
+  loadJSON, resolveCountry, haversineKm, estimateFlightHours, estimateTimezoneDiff, proximityScore,
+} from "./engine.js";
 
 export const METRIC_SECTIONS = [
-  { id: "city_space", title: "City vs. Countryside", toggleTitle: "City size and open space metrics" },
+  { id: "city_space", title: "Location, City & Space", toggleTitle: "Distance from home, city size, and open space metrics" },
   { id: "climate_nature", title: "Climate & Nature", toggleTitle: "Climate and nature metrics" },
   { id: "cost_visas", title: "Cost & Visas", toggleTitle: "Financial and visa metrics" },
   { id: "society_lifestyle", title: "Society & Lifestyle", toggleTitle: "Social and lifestyle metrics" },
@@ -15,7 +17,17 @@ export const METRIC_SECTIONS = [
 ];
 
 export const METRICS = {
-  // City vs. Countryside
+  // Location, City & Space
+  home_proximity: {
+    label: "Close to Family / Home",
+    type: "maximize",
+    section: "city_space",
+    advanced: false,
+    computed: true,
+    desc: "Shorter flights & easier holiday visits",
+    defaultImportance: 0,
+    info: "Computed from great-circle distance between your selected Family/Home country's capital and each destination (~1.5h flight = 9+, ~3h = 7, ~6h = 4, 12h+ < 1.5). Pick your Home country first.",
+  },
   largest_city_scale: {
     label: "Largest City Size (metro pop.)",
     type: "preference",
@@ -353,9 +365,27 @@ export const ADVANCED_METRIC_SECTIONS = Object.fromEntries(
 // The data stores these as DIFFICULTY (high = worse) but the UI labels/maximizes them as EASE.
 export const INVERTED = ["visa_difficulty", "english_barrier", "bureaucracy_difficulty"];
 
-export function countryMetrics(country) {
+// Computes distance, flight hours, timezone delta, and 0-10 proximity score from homeCountry.
+export function homeDistanceInfo(country, homeCountry) {
+  if (!homeCountry || !country.coords || !homeCountry.coords) return null;
+  if (country.id === homeCountry.id) {
+    return { km: 0, flightHours: 0, tzDiff: 0, score: 10, homeName: homeCountry.name };
+  }
+  const km = haversineKm(homeCountry.coords[0], homeCountry.coords[1], country.coords[0], country.coords[1]);
+  return {
+    km,
+    flightHours: estimateFlightHours(km),
+    tzDiff: estimateTimezoneDiff(homeCountry.coords[1], country.coords[1]),
+    score: proximityScore(km),
+    homeName: homeCountry.name,
+  };
+}
+
+export function countryMetrics(country, homeCountry = null) {
   const m = { ...country.metrics };
   for (const key of INVERTED) if (m[key] != null) m[key] = 10 - m[key];
+  const dist = homeDistanceInfo(country, homeCountry);
+  if (dist) m.home_proximity = dist.score;
   return m;
 }
 
@@ -407,7 +437,14 @@ export function formatPopShort(n) {
 }
 
 // Short provenance text for one metric of one country, e.g. "World Bank, WDI 2023: 0.72 per 100k".
-export function describeSource(country, key, indicatorsMeta) {
+export function describeSource(country, key, indicatorsMeta, homeCountry = null) {
+  if (key === "home_proximity") {
+    const d = homeDistanceInfo(country, homeCountry);
+    if (!d) return "Pick a Family/Home country to score proximity";
+    if (d.km === 0) return `Your Family / Home country (${d.homeName})`;
+    const tz = d.tzDiff === 0 ? "same time zone" : `±${d.tzDiff}h time diff`;
+    return `~${d.flightHours}h flight from ${d.homeName} (${formatNumber(d.km)} km, ${tz})`;
+  }
   const src = country.sources?.[key];
   if (!src) return "No data";
   if (src.kind === "data") {

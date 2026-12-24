@@ -103,6 +103,10 @@ class CountriesTest(unittest.TestCase):
         for c in self.countries:
             self.assertIn(c["quality"], {"curated", "template"}, c["id"])
             self.assertIn(c.get("region"), valid_regions, c["id"])
+            coords = c.get("coords")
+            self.assertIsInstance(coords, list, f"{c['id']}.coords")
+            self.assertEqual(len(coords), 2, f"{c['id']}.coords")
+            self.assertTrue(-90 <= coords[0] <= 90 and -180 <= coords[1] <= 180, f"{c['id']}.coords={coords}")
             if "officialPortal" in c:
                 self.assertTrue(c["officialPortal"].get("label"), c["id"])
                 self.assertTrue(c["officialPortal"].get("url", "").startswith("https://"), c["id"])
@@ -166,9 +170,11 @@ class SiteConsistencyTest(unittest.TestCase):
     def test_metrics_sync_between_js_and_tests(self):
         metrics_js = (DOCS / "js" / "metrics.js").read_text(encoding="utf-8")
         section_ids = set(re.findall(r'\{\s*id:\s*"(\w+)"', metrics_js))
-        self.assertGreaterEqual(len(section_ids), 5)
+        self.assertGreaterEqual(len(section_ids), 6)
         js_keys = set(re.findall(r"^\s{2}(\w+):\s*\{\s*$", metrics_js, re.M))
-        self.assertEqual(js_keys, METRIC_KEYS)
+        # home_proximity is computed dynamically from country coords at runtime
+        self.assertIn("home_proximity", js_keys)
+        self.assertEqual(js_keys - {"home_proximity"}, METRIC_KEYS)
         for sec in re.findall(r'section:\s*"(\w+)"', metrics_js):
             self.assertIn(sec, section_ids)
         # Ensure supplements.json is valid and references real countries

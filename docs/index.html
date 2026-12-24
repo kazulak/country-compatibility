@@ -10,7 +10,7 @@
   <meta property="og:title" content="Country Compass">
   <meta property="og:description" content="Explore 121 countries on an interactive world map: compare big cities vs. countryside, pick a vibe or fine-tune 34 metrics backed by 28 public datasets.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <div class="app-shell">
@@ -19,7 +19,7 @@
     <header class="top-bar">
       <div class="top-brand">
         <h1>🧭 Country Compass</h1>
-        <span class="top-pill" title="28 of 34 metrics come from public datasets; 6 are subjective estimates">28 open datasets · 6 estimates</span>
+        <span class="top-pill" title="28 of 34 static metrics come from public datasets + live flight proximity from your home">28 open datasets · live flight distance</span>
       </div>
       <div class="top-actions">
         <button type="button" class="action-btn surprise" id="surprise-btn" title="Jump to a random country with a real-data highlight">🎲 Surprise me</button>
@@ -56,8 +56,15 @@
       <!-- Left Pane: Simple Controls + Ranked Matches -->
       <section class="results-panel" aria-label="Compatibility Rankings">
         <header class="results-header-container">
-          <!-- Effortless Living Setting + 5 Quick Chips -->
+          <!-- Effortless Living Setting + Family Home + 5 Quick Chips -->
           <div class="quick-explore-box">
+            <div class="home-row">
+              <label for="home-country" class="quick-label">🏠 Family / Home:</label>
+              <select id="home-country" class="home-select" aria-label="Select your family or home country">
+                <option value="">Not set (ignore distance)</option>
+              </select>
+              <button type="button" class="quick-chip" id="home-prox-chip" title="Toggle how much staying close to family/home matters" hidden>✈️ Close to home</button>
+            </div>
             <div class="setting-row" role="group" aria-label="City vs. Countryside preference">
               <span class="quick-label">Setting:</span>
               <button type="button" class="setting-chip active" data-setting="any" aria-pressed="true">🌍 Any</button>
@@ -73,6 +80,8 @@
               <button type="button" class="quick-chip" data-quick="nature" aria-pressed="false">⛰️ Nature</button>
             </div>
           </div>
+
+          <div id="standout-insight" class="standout-insight" hidden></div>
 
           <div class="results-header">
             <h2>Matches</h2>
@@ -156,7 +165,7 @@
     <div class="modal-card tune-modal-card" role="dialog" aria-modal="true" aria-labelledby="tune-title">
       <header class="modal-header">
         <div>
-          <h2 id="tune-title">🎛️ Fine-Tune All 34 Metrics</h2>
+          <h2 id="tune-title">🎛️ Fine-Tune All 35 Metrics</h2>
           <p class="modal-sub">Set importance (Off / Low / Med / High) and targets. Rankings and map update live.</p>
         </div>
         <button type="button" class="close-modal-btn" id="close-tune-btn" aria-label="Close fine-tune panel">&times;</button>
@@ -211,6 +220,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/life.js?v=14"></script>
+  <script type="module" src="js/life.js?v=15"></script>
 </body>
 </html>

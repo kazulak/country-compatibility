@@ -1,15 +1,18 @@
 /*
- * Shared scoring engine and helpers for both pages.
+ * Shared scoring engine, distance/proximity helpers, and URL state helpers.
  *
  * metricDefs: { key: { label, type: "maximize" | "preference" } }
- *   - maximize:   score = value / 10
- *   - preference: score = 1 - |target - value| / 10
+ *   - maximize:   metricScore = (value / 10) ^ 1.35
+ *   - preference: metricScore = exp(-(|target - value| / 4.2) ^ 2)
+ *   Total blends 50% weighted arithmetic mean + 50% weighted geometric mean (0.05 floor)
+ *   so balanced winners stand out clearly while misses on key priorities drag the score down.
  * prefs:      { key: { value, importance } }   (importance 0 = ignored)
  * metrics:    { key: number 0-10 }             (missing keys are skipped, not guessed)
  */
 
 export function scoreMetrics(metrics, metricDefs, prefs) {
-  let weighted = 0;
+  let arithSum = 0;
+  let geomLogSum = 0;
   let totalWeight = 0;
   const breakdown = [];
 
@@ -20,17 +23,19 @@ export function scoreMetrics(metrics, metricDefs, prefs) {
     if (weight === 0 || value == null) continue;
 
     const target = def.type === "preference" ? Number(pref.value) : 10;
+    const clamped = Math.max(0, Math.min(10, Number(value)));
     const metricScore = def.type === "preference"
-      ? 1 - Math.abs(target - value) / 10
-      : value / 10;
+      ? Math.exp(-Math.pow(Math.abs(target - clamped) / 4.2, 2))
+      : Math.pow(clamped / 10, 1.35);
 
-    weighted += metricScore * weight;
+    arithSum += metricScore * weight;
+    geomLogSum += Math.log(Math.max(0.05, metricScore)) * weight;
     totalWeight += weight;
     breakdown.push({
       key,
       label: def.label,
       type: def.type,
-      value,
+      value: Math.round(clamped * 10) / 10,
       target,
       importance: weight,
       metricScore: Math.round(metricScore * 100),
@@ -41,7 +46,14 @@ export function scoreMetrics(metrics, metricDefs, prefs) {
   // Nothing requested at all: everything matches equally (100). Something requested but no data
   // for any of it: null ("no data"), so data-less items can't outrank real matches.
   const requested = Object.values(prefs).some(p => Number(p.importance) > 0);
-  const score = totalWeight > 0 ? Math.round((weighted / totalWeight) * 100) : requested ? null : 100;
+  let score;
+  if (totalWeight > 0) {
+    const arith = arithSum / totalWeight;
+    const geom = Math.exp(geomLogSum / totalWeight);
+    score = Math.round((0.5 * arith + 0.5 * geom) * 100);
+  } else {
+    score = requested ? null : 100;
+  }
   return { score, breakdown };
 }
 
@@ -50,6 +62,34 @@ export function rank(items, getMetrics, metricDefs, prefs) {
   return items
     .map(item => ({ item, ...scoreMetrics(getMetrics(item), metricDefs, prefs) }))
     .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.item.name.localeCompare(b.item.name));
+}
+
+// Great-circle distance (km) between two [lat, lon] points via Haversine formula.
+export function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = d => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2
+    + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(a))));
+}
+
+// Approximate direct flight duration in hours (0.5h takeoff/landing + 820 km/h cruise).
+export function estimateFlightHours(km) {
+  if (km < 50) return 0;
+  return Math.round((0.5 + km / 820) * 10) / 10;
+}
+
+// Approximate timezone difference in hours from longitude delta (0..12h).
+export function estimateTimezoneDiff(lon1, lon2) {
+  const delta = Math.abs(lon1 - lon2);
+  return Math.round(Math.min(delta, 360 - delta) / 15);
+}
+
+// Converts distance in km to a 0-10 proximity score (0 km = 10, ~1,500 km = 7.3, ~4,500 km = 3.9, 12,000+ km < 1).
+export function proximityScore(km) {
+  return Math.round(Math.min(10, Math.max(0, 10 * Math.exp(-Math.max(0, km) / 4800))) * 10) / 10;
 }
 
 export async function loadJSON(path) {

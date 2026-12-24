@@ -16,7 +16,7 @@ const D3_MODULES = [
 const TOPOJSON_URL = "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm";
 const ATLAS_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
 
-const DEFAULT_LENS = { id: "match", title: "Match %", min: 30, max: 100, ticks: ["30%", "65%", "100%"] };
+const DEFAULT_LENS = { id: "match", title: "Match %", min: 20, max: 95, ticks: ["20%", "58%", "95%"] };
 const MICROSTATE_AREA_PX = 20;
 const FILL_NOT_INCLUDED = "#4a4a56";
 const FILL_NO_DATA = "#222226";

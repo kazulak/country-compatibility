@@ -6,13 +6,14 @@ import assert from "node:assert/strict";
 import {
   scoreMetrics, rank, escapeHTML, matchClass, scoreText,
   resolveCountry, readHashState, writeHashState,
+  haversineKm, estimateFlightHours, estimateTimezoneDiff, proximityScore,
 } from "../docs/js/engine.js";
 import {
   METRICS, METRIC_SECTIONS, ADVANCED_METRIC_SECTIONS, INVERTED,
-  countryMetrics, withIndicators, describeSource, formatNumber, formatPopShort,
+  countryMetrics, homeDistanceInfo, withIndicators, describeSource, formatNumber, formatPopShort,
 } from "../docs/js/metrics.js";
 
-test("scoreMetrics computes maximize and preference weighted averages accurately", () => {
+test("scoreMetrics computes sharper maximize/preference curves and penalizes weak-link misses", () => {
   const defs = {
     warm_weather: { label: "Warm Weather", type: "preference" },
     safety: { label: "Safety", type: "maximize" },
@@ -21,12 +22,34 @@ test("scoreMetrics computes maximize and preference weighted averages accurately
     warm_weather: { value: 8, importance: 10 },
     safety: { value: 5, importance: 6 },
   };
-  // Worked example from about.html: (0.8*10 + 0.9*6) / 16 = 83.75 -> 84
-  const res = scoreMetrics({ warm_weather: 6, safety: 9 }, defs, prefs);
-  assert.equal(res.score, 84);
-  assert.equal(res.breakdown.length, 2);
-  assert.equal(res.breakdown[0].key, "safety");
-  assert.equal(res.breakdown[0].metricScore, 90);
+  // Close match on both: warm d=2 -> exp(-(2/4.2)^2)=0.797, safety 9 -> 0.9^1.35=0.867
+  const good = scoreMetrics({ warm_weather: 6, safety: 9 }, defs, prefs);
+  assert.equal(good.score, 82);
+  assert.equal(good.breakdown.length, 2);
+  assert.equal(good.breakdown[0].key, "safety");
+
+  // Severe miss on High priority drags score well below old linear average (which gave ~59%)
+  const miss = scoreMetrics({ warm_weather: 1, safety: 10 }, defs, prefs);
+  assert.ok(miss.score < 40, `expected strong weak-link drag (<40), got ${miss.score}`);
+});
+
+test("distance & home proximity helpers compute realistic flights and scores", () => {
+  // Warsaw (52.23, 21.01) -> Lisbon (38.73, -9.15) ≈ 2,750 km, ~3.9h flight, ~2h tz diff
+  const km = haversineKm(52.23, 21.01, 38.73, -9.15);
+  assert.ok(km > 2500 && km < 3000, `Warsaw-Lisbon km=${km}`);
+  const hrs = estimateFlightHours(km);
+  assert.ok(hrs >= 3.5 && hrs <= 4.3, `flight hours=${hrs}`);
+  assert.equal(estimateTimezoneDiff(21.01, -9.15), 2);
+  assert.equal(proximityScore(0), 10);
+  assert.ok(proximityScore(1500) > 7 && proximityScore(1500) < 8);
+  assert.ok(proximityScore(14000) < 1);
+
+  const pl = { id: "poland", name: "Poland", coords: [52.23, 21.01], metrics: { safety: 8 } };
+  const pt = { id: "portugal", name: "Portugal", coords: [38.73, -9.15], metrics: { safety: 9 } };
+  const d = homeDistanceInfo(pt, pl);
+  assert.equal(d.homeName, "Poland");
+  assert.equal(countryMetrics(pt, pl).home_proximity, d.score);
+  assert.ok(describeSource(pt, "home_proximity", null, pl).includes("flight from Poland"));
 });
 
 test("scoreMetrics handles all-off (100) vs requested-with-no-data (null)", () => {

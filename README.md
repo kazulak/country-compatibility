@@ -8,7 +8,7 @@ A small, just-for-fun static website: move a few sliders, filter by region or de
 
 ## Pages
 
-- **Country Compass** (`docs/index.html`): map-first explorer for 121 countries & territories across 34 metrics — featuring one-click **Explore Vibes**, **City vs. Countryside** living setting chips, 9 interactive **Map Lenses** (Match %, Largest Metro, Open Space, Temp, Cost, Safety, Happiness, Sunshine, English), **🎲 Surprise Me** spotlight, a spacious 2-column **Fine-Tune All 34 Metrics** modal, persona quiz, Region / Advisory / Coastal filters, real-world raw-value snapshots, shareable 3-country side-by-side **Compare** tab, travel advisory banners, and official immigration portal links.
+- **Country Compass** (`docs/index.html`): map-first explorer for 121 countries & territories across 35 metrics (28 public datasets, 6 subjective estimates, plus live **Family / Home flight distance & time-zone proximity**) — featuring one-click **Explore Vibes**, **City vs. Countryside** living setting chips, 10 interactive **Map Lenses** (including **✈️ Flight from Home**), **🎲 Surprise Me** spotlight, live **Standout / Bottleneck diagnostics**, a spacious 2-column **Fine-Tune** modal, persona quiz, Region / Advisory / Coastal filters, real-world raw-value snapshots, shareable 3-country side-by-side **Compare** tab, travel advisory banners, and official immigration portal links.
 - **How it works** (`docs/about.html`): the scoring formula, every metric and public dataset source/conversion, data age, and known limitations.
 - **All data** (`docs/table.html`): every number the site uses, sortable, with CSV download including per-value sources.
 
