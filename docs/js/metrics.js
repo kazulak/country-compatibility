@@ -1,44 +1,331 @@
 /*
- * Country metric definitions and data loading shared by the country page, map, data table
- * and university page.
+ * Single source of truth for country metric definitions, form sections, and data loading.
+ * Shared by the country page, map, data table, about page, and university page.
  * type: "preference" = closest to your target wins, "maximize" = higher is better.
  */
 import { loadJSON, resolveCountry } from "./engine.js";
 
+export const METRIC_SECTIONS = [
+  { id: "climate_nature", title: "Climate & Nature", toggleTitle: "Toggle extra climate and nature metrics" },
+  { id: "cost_visas", title: "Cost & Visas", toggleTitle: "Toggle extra financial and visa metrics" },
+  { id: "society_lifestyle", title: "Society & Lifestyle", toggleTitle: "Toggle extra social metrics" },
+  { id: "infrastructure_work", title: "Infrastructure & Work", toggleTitle: "Toggle extra infrastructure and work metrics" },
+  { id: "academia_research", title: "Academia & Research", toggleTitle: "Toggle academia and research metrics" },
+];
+
 export const METRICS = {
-  warm_weather: { label: "Warm Weather (mean temp)", type: "preference" },
-  seasonal_variety: { label: "Seasonal Variety (temp swing)", type: "preference" },
-  nature_mountains: { label: "Mountains & Elevation", type: "maximize" },
-  nature_lakes_rivers: { label: "Freshwater Resources (internal)", type: "maximize" },
-  nature_sea_beaches: { label: "Coastline & Sea Access", type: "maximize" },
-  nature_forests_greenery: { label: "Forest Cover", type: "maximize" },
-  humidity_level: { label: "Humidity Level", type: "preference" },
-  air_quality: { label: "Air Quality (PM2.5)", type: "maximize" },
-  sunshine_hours: { label: "Sunshine Hours (ERA5)", type: "maximize" },
-  cost_of_living: { label: "Cost of Living (price level)", type: "preference" },
-  housing_affordability: { label: "Housing & Utilities Cost (ICP)", type: "maximize" },
-  tax_burden: { label: "Tax Revenue (% GDP)", type: "preference" },
-  visa_difficulty: { label: "Visa & Residency Ease", type: "maximize" },
-  childcare_education_cost: { label: "Public Education Spending (% GDP)", type: "maximize" },
-  dining_food_cost: { label: "Dining & Restaurant Cost (ICP)", type: "maximize" },
-  pace_of_life: { label: "Pace of Life", type: "preference" },
-  safety: { label: "Safety (low homicide rate)", type: "maximize" },
-  healthcare_quality: { label: "Health (life expectancy)", type: "maximize" },
-  english_barrier: { label: "English Proficiency (EF EPI)", type: "maximize" },
-  social_tolerance: { label: "Civil Liberties & Rights (V-Dem)", type: "maximize" },
-  bureaucracy_difficulty: { label: "Government Effectiveness (WGI)", type: "maximize" },
-  foreigner_friendliness: { label: "Friendliness to Foreigners", type: "maximize" },
-  walkability_transit: { label: "Walkability & Public Transit", type: "maximize" },
-  internet_speed: { label: "Internet Access", type: "maximize" },
-  work_culture: { label: "Work Hours (ILO weekly avg)", type: "preference" },
-  road_quality: { label: "Transport Infrastructure (LPI)", type: "maximize" },
-  local_job_market: { label: "Income Level (GDP per capita)", type: "maximize" },
-  phd_stipend_ppp: { label: "PhD Stipend Value (PPP)", type: "maximize" },
-  academic_satisfaction: { label: "Academic & Research Satisfaction", type: "maximize" },
-  happiness_index: { label: "Happiness (World Happiness Report)", type: "maximize" },
-  ease_of_doing_business: { label: "Regulatory Quality (WGI)", type: "maximize" },
-  childcare_quality: { label: "Child Health & Schooling (HCI)", type: "maximize" },
+  // Climate & Nature
+  warm_weather: {
+    label: "Warm Weather (mean temp)",
+    type: "preference",
+    section: "climate_nature",
+    advanced: false,
+    desc: "0 = Cold, 10 = Hot",
+    defaultTarget: 6,
+    defaultImportance: 6,
+    info: "Open-Meteo ERA5 5-year mean annual temperature at the country's capital (0°C = 0, 28°C+ = 10). Regional climates within large countries vary widely.",
+  },
+  seasonal_variety: {
+    label: "Seasonal Variety (temp swing)",
+    type: "preference",
+    section: "climate_nature",
+    advanced: false,
+    desc: "0 = Constant, 10 = 4 Seasons",
+    defaultTarget: 5,
+    defaultImportance: 0,
+    info: "Open-Meteo ERA5 temperature swing between warmest and coldest month at the capital (2°C = 0, 28°C+ = 10).",
+  },
+  nature_mountains: {
+    label: "Mountains & Elevation",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: false,
+    desc: "Highest & mean elevation",
+    defaultImportance: 0,
+    info: "CIA World Factbook highest and mean elevation blend (highest scores in Nepal, Chile, Switzerland, Austria; 0 in flat island/desert states).",
+  },
+  nature_lakes_rivers: {
+    label: "Freshwater Resources (internal)",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: false,
+    desc: "Renewable water per capita",
+    defaultImportance: 0,
+    info: "World Bank renewable internal freshwater resources per capita (m³/person). Counts internal flows only, undercounting transboundary rivers like the Rhine or Nile.",
+  },
+  nature_sea_beaches: {
+    label: "Coastline & Sea Access",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: false,
+    desc: "Maritime coastline & density",
+    defaultImportance: 0,
+    info: "CIA World Factbook maritime coastline length and coastal density (0 for landlocked countries). Measures sea access, not warm swimming beaches.",
+  },
+  nature_forests_greenery: {
+    label: "Forest Cover",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: false,
+    desc: "Share of land forested",
+    defaultImportance: 0,
+    info: "World Bank forest area as a share of land. Counts forest only, not parks, lakes, mountains or other nature.",
+  },
+  humidity_level: {
+    label: "Humidity Level",
+    type: "preference",
+    section: "climate_nature",
+    advanced: true,
+    desc: "0 = Very Dry, 10 = Tropical/Wet",
+    defaultTarget: 5,
+    defaultImportance: 0,
+    info: "Open-Meteo ERA5 5-year mean annual relative humidity at the capital (30% = 0, 85%+ = 10).",
+  },
+  air_quality: {
+    label: "Air Quality (PM2.5)",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: true,
+    desc: "Low PM2.5 pollution",
+    defaultImportance: 0,
+    info: "World Bank national average PM2.5 exposure (modelled). Lower is cleaner, but city and seasonal air can differ a lot from the national average.",
+  },
+  sunshine_hours: {
+    label: "Sunshine Hours (ERA5)",
+    type: "maximize",
+    section: "climate_nature",
+    advanced: true,
+    desc: "Sunlight, blue skies",
+    defaultImportance: 0,
+    info: "Open-Meteo ERA5 5-year mean annual sunshine duration at the capital (ERA5-calibrated scale: 2,200 h/yr = 0, 4,000 h/yr = 10).",
+  },
+
+  // Cost & Visas
+  cost_of_living: {
+    label: "Cost of Living (price level)",
+    type: "preference",
+    section: "cost_visas",
+    advanced: false,
+    desc: "0 = Cheap, 10 = Expensive",
+    defaultTarget: 4,
+    defaultImportance: 6,
+    info: "World Bank price level ratio (economy-wide). Your budget profile: high matches expensive countries. It does not capture expat rents in expensive cities (e.g. Singapore).",
+  },
+  housing_affordability: {
+    label: "Housing & Utilities Cost (ICP)",
+    type: "maximize",
+    section: "cost_visas",
+    advanced: false,
+    desc: "Lower USD housing price level",
+    defaultImportance: 0,
+    info: "World Bank ICP 2021 housing and utilities price level index (market USD). Higher score = cheaper in USD; does not measure local rent-to-income ratios.",
+  },
+  tax_burden: {
+    label: "Tax Revenue (% GDP)",
+    type: "preference",
+    section: "cost_visas",
+    advanced: false,
+    desc: "0 = Low tax, 10 = High tax",
+    defaultTarget: 5,
+    defaultImportance: 0,
+    info: "UNU-WIDER Government Revenue Dataset (via OWID): total tax plus social contributions as % of GDP (0% = 0, 45%+ = 10). Macro average, not individual tax brackets.",
+  },
+  visa_difficulty: {
+    label: "Visa & Residency Ease",
+    type: "maximize",
+    section: "cost_visas",
+    advanced: false,
+    desc: "Relocation ease, nomad visas",
+    defaultImportance: 0,
+    info: "Subjective estimate of welcoming residency paths (e.g. Digital Nomad visas, passive income, or skilled tracks) rather than restricted borders.",
+  },
+  childcare_education_cost: {
+    label: "Public Education Spending (% GDP)",
+    type: "maximize",
+    section: "cost_visas",
+    advanced: true,
+    desc: "Gov. education spending / GDP",
+    defaultImportance: 0,
+    info: "World Bank government expenditure on education (% of GDP, 1% = 0, 7%+ = 10). Measures public funding share, not out-of-pocket private childcare or tuition fees.",
+  },
+  dining_food_cost: {
+    label: "Dining & Restaurant Cost (ICP)",
+    type: "maximize",
+    section: "cost_visas",
+    advanced: true,
+    desc: "Lower USD dining price level",
+    defaultImportance: 0,
+    info: "World Bank ICP 2021 Restaurants & Hotels price level index (market USD). Higher score = cheaper dining out in USD (highest in Vietnam, Thailand, Nigeria).",
+  },
+  childcare_quality: {
+    label: "Child Health & Schooling (HCI)",
+    type: "maximize",
+    section: "cost_visas",
+    advanced: true,
+    desc: "World Bank Human Capital Index",
+    defaultImportance: 0,
+    info: "World Bank Human Capital Index (0.35 = 0, 0.85+ = 10), combining early childhood health survival and learning-adjusted years of schooling.",
+  },
+
+  // Society & Lifestyle
+  pace_of_life: {
+    label: "Pace of Life",
+    type: "preference",
+    section: "society_lifestyle",
+    advanced: false,
+    desc: "0 = Relaxed, 10 = Fast/Hustle",
+    defaultTarget: 4,
+    defaultImportance: 0,
+    info: "Subjective estimate of cultural tempo. Lower scores match laid-back cultures (Spain/Portugal/Costa Rica); higher scores match fast-paced hubs (Singapore/Tokyo).",
+  },
+  safety: {
+    label: "Safety (low homicide rate)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: false,
+    desc: "Low homicide rate",
+    defaultImportance: 10,
+    info: "World Bank homicide rate per 100k people. It counts homicides only, not war, terrorism or petty crime, and some data is old (Ukraine is 2021).",
+  },
+  healthcare_quality: {
+    label: "Health (life expectancy)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: false,
+    desc: "Longer life expectancy",
+    defaultImportance: 0,
+    info: "World Bank life expectancy at birth. It is an outcome influenced by many factors, not a direct measure of healthcare quality.",
+  },
+  english_barrier: {
+    label: "English Proficiency (EF EPI)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: false,
+    desc: "Getting by with only English",
+    defaultImportance: 0,
+    info: "EF English Proficiency Index 2026 (plus native English-speaking countries at 10/10). Falls back to hand-made estimate where EF EPI has no data.",
+  },
+  social_tolerance: {
+    label: "Civil Liberties & Rights (V-Dem)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: true,
+    desc: "Freedoms & civil rights index",
+    defaultImportance: 0,
+    info: "V-Dem Human Rights / Civil Liberties Index (via OWID, 0–1 scaled to 0–10). Measures institutional freedoms and rights rather than everyday cultural attitudes.",
+  },
+  bureaucracy_difficulty: {
+    label: "Government Effectiveness (WGI)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: true,
+    desc: "Public service & admin quality",
+    defaultImportance: 0,
+    info: "World Bank Worldwide Governance Indicators — Government Effectiveness (-2.5 to +2.5 scaled to 0–10 ease). Measures public administration quality, not specific expat paperwork.",
+  },
+  foreigner_friendliness: {
+    label: "Friendliness to Foreigners",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: true,
+    desc: "Hospitable, warm people",
+    defaultImportance: 0,
+    info: "Subjective estimate of welcoming social behavior towards foreigners (not taken from any global survey).",
+  },
+  happiness_index: {
+    label: "Happiness (World Happiness Report)",
+    type: "maximize",
+    section: "society_lifestyle",
+    advanced: true,
+    desc: "Gallup Cantril life evaluation",
+    defaultImportance: 0,
+    info: "World Happiness Report 2026 (Gallup World Poll Cantril Ladder, 0–10 scale) via Our World in Data.",
+  },
+
+  // Infrastructure & Work
+  walkability_transit: {
+    label: "Walkability & Public Transit",
+    type: "maximize",
+    section: "infrastructure_work",
+    advanced: false,
+    desc: "Transit network, bike paths",
+    defaultImportance: 0,
+    info: "Subjective estimate of getting around easily without a car via rail, cycling paths, and public transit.",
+  },
+  internet_speed: {
+    label: "Internet Access",
+    type: "maximize",
+    section: "infrastructure_work",
+    advanced: false,
+    desc: "Share of people online",
+    defaultImportance: 0,
+    info: "World Bank share of the population using the internet. This measures access, not connection speed or reliability.",
+  },
+  work_culture: {
+    label: "Work Hours (ILO weekly avg)",
+    type: "preference",
+    section: "infrastructure_work",
+    advanced: false,
+    desc: "0 = Shorter hrs, 10 = Long hrs",
+    defaultTarget: 4,
+    defaultImportance: 0,
+    info: "ILOSTAT mean weekly hours worked per employed person (25 h/wk = 0, 50 h/wk = 10). Includes part-time workers, so countries with high part-time rates score lower.",
+  },
+  road_quality: {
+    label: "Transport Infrastructure (LPI)",
+    type: "maximize",
+    section: "infrastructure_work",
+    advanced: true,
+    desc: "World Bank LPI infrastructure",
+    defaultImportance: 0,
+    info: "World Bank Logistics Performance Index trade and transport infrastructure score (1.5 = 0, 4.5+ = 10).",
+  },
+  local_job_market: {
+    label: "Income Level (GDP per capita)",
+    type: "maximize",
+    section: "infrastructure_work",
+    advanced: true,
+    desc: "GDP per capita",
+    defaultImportance: 0,
+    info: "World Bank GDP per capita (PPP). An economy-wide average, not the wages or job prospects for your own field.",
+  },
+  ease_of_doing_business: {
+    label: "Regulatory Quality (WGI)",
+    type: "maximize",
+    section: "infrastructure_work",
+    advanced: true,
+    desc: "World Bank WGI regulatory score",
+    defaultImportance: 0,
+    info: "World Bank Worldwide Governance Indicators — Regulatory Quality (-2.5 to +2.5 scaled to 0–10), measuring government ability to formulate sound private-sector regulations.",
+  },
+
+  // Academia & Research
+  phd_stipend_ppp: {
+    label: "PhD Stipend Value (PPP)",
+    type: "maximize",
+    section: "academia_research",
+    advanced: true,
+    desc: "Adjusted for local living costs",
+    defaultImportance: 0,
+    info: "Rough estimate of doctoral stipends relative to purchasing power (higher in places like Switzerland, Norway, Netherlands).",
+  },
+  academic_satisfaction: {
+    label: "Academic & Research Satisfaction",
+    type: "maximize",
+    section: "academia_research",
+    advanced: true,
+    desc: "Work-life balance, supervision",
+    defaultImportance: 0,
+    info: "Rough estimate of supervision quality, mental health, and research satisfaction. Not taken from any survey.",
+  },
 };
+
+// Derived map: advanced metric key -> section toggle checkbox ID.
+export const ADVANCED_METRIC_SECTIONS = Object.fromEntries(
+  Object.entries(METRICS)
+    .filter(([, def]) => def.advanced)
+    .map(([key, def]) => [key, `toggle-${def.section}`])
+);
 
 // The data stores these as DIFFICULTY (high = worse) but the UI labels/maximizes them as EASE.
 export const INVERTED = ["visa_difficulty", "english_barrier", "bureaucracy_difficulty"];
@@ -66,7 +353,7 @@ export async function loadCountryData() {
   return { meta: data.meta, templates: data.templates, indicators: ind ? ind.meta : null, countries };
 }
 
-function withIndicators(country, ind) {
+export function withIndicators(country, ind) {
   const real = ind?.countries[country.id];
   const metaMetrics = ind?.meta?.metrics || {};
   const kind = country.quality === "template" ? "template" : "estimate";

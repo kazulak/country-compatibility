@@ -7,28 +7,14 @@ import {
   rank, escapeHTML, matchClass, scoreText, debounce,
   readHashState, writeHashState, setupCopyLink, reloadOnExternalHashChange,
 } from "./engine.js";
-import { METRICS, countryMetrics, loadCountryData, describeSource, formatNumber } from "./metrics.js";
+import {
+  METRIC_SECTIONS, METRICS, ADVANCED_METRIC_SECTIONS,
+  countryMetrics, loadCountryData, describeSource, formatNumber,
+} from "./metrics.js";
 import { createWorldMap } from "./map.js";
 
-// Advanced metrics: hidden behind a section toggle, ignored (importance 0) while it is off.
-const ADVANCED_METRIC_SECTIONS = {
-  humidity_level: "toggle-climate_nature",
-  air_quality: "toggle-climate_nature",
-  sunshine_hours: "toggle-climate_nature",
-  childcare_education_cost: "toggle-cost_visas",
-  dining_food_cost: "toggle-cost_visas",
-  childcare_quality: "toggle-cost_visas",
-  social_tolerance: "toggle-society_lifestyle",
-  bureaucracy_difficulty: "toggle-society_lifestyle",
-  foreigner_friendliness: "toggle-society_lifestyle",
-  happiness_index: "toggle-society_lifestyle",
-  road_quality: "toggle-infrastructure_work",
-  local_job_market: "toggle-infrastructure_work",
-  ease_of_doing_business: "toggle-infrastructure_work",
-  phd_stipend_ppp: "toggle-academia_research",
-  academic_satisfaction: "toggle-academia_research",
-};
 const ALL_TOGGLES = [...new Set(Object.values(ADVANCED_METRIC_SECTIONS))];
+const IMPORTANCE_LEVELS = [["0", "Off"], ["3", "Low"], ["6", "Med"], ["10", "High"]];
 const PAGE_SIZE = 15;
 
 const PERSONA_LABELS = {
@@ -109,6 +95,60 @@ const includeTemplates = $("include-templates");
 const qualityBadge = (c) => c.quality === "template"
   ? `<span class="quality-badge template">Template</span>`
   : `<span class="quality-badge">Curated</span>`;
+
+// ---------- Build preference form from METRICS ----------
+function metricControlHTML(key, def) {
+  const isPref = def.type === "preference";
+  const target = def.defaultTarget ?? 5;
+  const imp = String(def.defaultImportance ?? 0);
+  const pillStyle = isPref ? "" : ' style="flex: 1;"';
+  const pills = IMPORTANCE_LEVELS.map(([val, text]) => `
+    <input type="radio" id="imp-${key}-${val}" name="imp-${key}" value="${val}"${val === imp ? " checked" : ""}>
+    <label for="imp-${key}-${val}" class="importance-pill"${pillStyle}>${text}</label>`).join("");
+  const slider = isPref ? `
+    <div class="slider-container">
+      <input type="range" id="pref-${key}" min="0" max="10" value="${target}" aria-labelledby="label-${key}">
+      <span class="slider-val" id="val-${key}">${target}</span>
+    </div>` : "";
+  return `
+    <div class="preference-item">
+      <div class="pref-label-row">
+        <span class="pref-name" id="label-${key}">
+          ${escapeHTML(def.label)}
+          <button type="button" class="info-btn" data-info="${key}" aria-label="About ${escapeHTML(def.label)}" aria-expanded="false">i</button>
+        </span>
+        <span class="pref-desc">${escapeHTML(def.desc || "")}</span>
+      </div>
+      <div class="metric-info-box" id="info-${key}" hidden>${escapeHTML(def.info || "")}</div>
+      <div class="pref-controls">
+        ${slider}
+        <div class="importance-select"${isPref ? "" : ' style="width: 100%;"'}>${pills}</div>
+      </div>
+    </div>`;
+}
+
+function buildPreferenceForm() {
+  const entries = Object.entries(METRICS);
+  form.innerHTML = METRIC_SECTIONS.map(sec => {
+    const core = entries.filter(([, d]) => d.section === sec.id && !d.advanced);
+    const adv = entries.filter(([, d]) => d.section === sec.id && d.advanced);
+    return `
+      <section class="form-section">
+        <div class="section-header-row">
+          <h2 class="section-title">${escapeHTML(sec.title)}</h2>
+          <label class="toggle-switch" title="${escapeHTML(sec.toggleTitle)}">
+            <input type="checkbox" id="toggle-${sec.id}" class="advanced-toggle">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Advanced</span>
+          </label>
+        </div>
+        ${core.map(([k, d]) => metricControlHTML(k, d)).join("")}
+        <div id="adv-${sec.id}" class="advanced-container" hidden>
+          ${adv.map(([k, d]) => metricControlHTML(k, d)).join("")}
+        </div>
+      </section>`;
+  }).join("");
+}
 
 // ---------- Form <-> preferences ----------
 function setSliderValue(key, value) {
@@ -802,6 +842,7 @@ function setupEventListeners() {
   });
 }
 
+buildPreferenceForm();
 setupEventListeners();
 setupCopyLink($("copy-link-btn"));
 reloadOnExternalHashChange();
