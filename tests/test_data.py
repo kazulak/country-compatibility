@@ -97,8 +97,13 @@ class CountriesTest(unittest.TestCase):
             self.assertLessEqual(len(c["cities"]), 8, c["id"])
 
     def test_every_country_has_a_known_quality(self):
+        valid_regions = {"Europe", "Asia", "Americas", "Middle East", "Africa", "Oceania"}
         for c in self.countries:
             self.assertIn(c["quality"], {"curated", "template"}, c["id"])
+            self.assertIn(c.get("region"), valid_regions, c["id"])
+            if "officialPortal" in c:
+                self.assertTrue(c["officialPortal"].get("label"), c["id"])
+                self.assertTrue(c["officialPortal"].get("url", "").startswith("https://"), c["id"])
 
 
 class UniversitiesTest(unittest.TestCase):

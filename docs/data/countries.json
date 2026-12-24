@@ -860,7 +860,8 @@
             "Slow immigration authority (AIMA) processing times."
           ]
         }
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "spain",
@@ -931,7 +932,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 6,
         "childcare_quality": 7
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "germany",
@@ -1056,7 +1058,8 @@
             "Strict tax laws regarding permanent establishments."
           ]
         }
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "japan",
@@ -1127,7 +1130,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 8,
         "childcare_quality": 6
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "canada",
@@ -1198,7 +1202,8 @@
         "happiness_index": 8,
         "ease_of_doing_business": 8,
         "childcare_quality": 7
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "australia",
@@ -1269,7 +1274,8 @@
         "happiness_index": 8,
         "ease_of_doing_business": 7,
         "childcare_quality": 7
-      }
+      },
+      "region": "Oceania"
     },
     {
       "id": "thailand",
@@ -1340,7 +1346,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 7,
         "childcare_quality": 5
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "costa_rica",
@@ -1411,7 +1418,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 5,
         "childcare_quality": 6
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "finland",
@@ -1482,7 +1490,8 @@
         "happiness_index": 10,
         "ease_of_doing_business": 8,
         "childcare_quality": 10
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "switzerland",
@@ -1553,7 +1562,8 @@
         "happiness_index": 9,
         "ease_of_doing_business": 8,
         "childcare_quality": 7
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "united_states",
@@ -1624,7 +1634,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 9,
         "childcare_quality": 5
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "united_kingdom",
@@ -1695,7 +1706,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 9,
         "childcare_quality": 6
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "netherlands",
@@ -1766,7 +1778,8 @@
         "happiness_index": 9,
         "ease_of_doing_business": 8,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "singapore",
@@ -1837,7 +1850,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 10,
         "childcare_quality": 8
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "new_zealand",
@@ -1908,7 +1922,8 @@
         "happiness_index": 8,
         "ease_of_doing_business": 9,
         "childcare_quality": 8
-      }
+      },
+      "region": "Oceania"
     },
     {
       "id": "mexico",
@@ -1979,7 +1994,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "italy",
@@ -2050,7 +2066,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 5,
         "childcare_quality": 7
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "france",
@@ -2121,7 +2138,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 7,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "vietnam",
@@ -2192,7 +2210,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "norway",
@@ -2263,7 +2282,8 @@
         "happiness_index": 9,
         "ease_of_doing_business": 8,
         "childcare_quality": 9
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "austria",
@@ -2332,7 +2352,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 7,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "belgium",
@@ -2355,7 +2376,8 @@
         "Bruges",
         "Namur",
         "Leuven"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "sweden",
@@ -2424,7 +2446,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 8,
         "childcare_quality": 9
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "denmark",
@@ -2493,7 +2516,8 @@
         "happiness_index": 8,
         "ease_of_doing_business": 8,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "ireland",
@@ -2562,7 +2586,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 8,
         "childcare_quality": 9
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "iceland",
@@ -2585,7 +2610,8 @@
         "Gardabaer",
         "Mosfellsbaer",
         "Arborg"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "greece",
@@ -2654,7 +2680,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 7
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "croatia",
@@ -2723,7 +2750,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 7
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "czechia",
@@ -2792,7 +2820,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 7,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "poland",
@@ -2861,7 +2890,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 7,
         "childcare_quality": 8
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "hungary",
@@ -2884,7 +2914,8 @@
         "Gyor",
         "Nyiregyhaza",
         "Kecskemet"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "romania",
@@ -2907,7 +2938,8 @@
         "Craiova",
         "Brasov",
         "Galati"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "estonia",
@@ -2930,7 +2962,8 @@
         "Viljandi",
         "Rakvere",
         "Maardu"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "latvia",
@@ -2953,7 +2986,8 @@
         "Ventspils",
         "Rezekne",
         "Valmiera"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "lithuania",
@@ -2976,7 +3010,8 @@
         "Alytus",
         "Marijampole",
         "Mazeikiai"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "cyprus",
@@ -2999,7 +3034,8 @@
         "Famagusta",
         "Protaras",
         "Ayia Napa"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "malta",
@@ -3022,7 +3058,8 @@
         "Sliema",
         "St. Julian's",
         "Zabbar"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "south_korea",
@@ -3093,7 +3130,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 8,
         "childcare_quality": 7
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "taiwan",
@@ -3164,7 +3202,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 8,
         "childcare_quality": 7
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "malaysia",
@@ -3235,7 +3274,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 8,
         "childcare_quality": 6
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "indonesia",
@@ -3306,7 +3346,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "philippines",
@@ -3329,7 +3370,8 @@
         "Antipolo",
         "Pasig",
         "Taguig"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "india",
@@ -3400,7 +3442,8 @@
         "happiness_index": 5,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "turkey",
@@ -3471,7 +3514,8 @@
         "happiness_index": 5,
         "ease_of_doing_business": 6,
         "childcare_quality": 6
-      }
+      },
+      "region": "Middle East"
     },
     {
       "id": "uae",
@@ -3542,7 +3586,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 9,
         "childcare_quality": 7
-      }
+      },
+      "region": "Middle East"
     },
     {
       "id": "south_africa",
@@ -3613,7 +3658,8 @@
         "happiness_index": 5,
         "ease_of_doing_business": 5,
         "childcare_quality": 5
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "kenya",
@@ -3642,7 +3688,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) warnings for counties bordering Somalia, parts of the Ethiopian border, and select Nairobi neighborhoods due to crime, terrorism, and kidnapping.",
         "source": "U.S. Department of State Travel Advisories — Kenya",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/kenya-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "morocco",
@@ -3713,7 +3760,8 @@
         "happiness_index": 5,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "egypt",
@@ -3742,7 +3790,8 @@
         "note": "US State Dept Level 2 (Exercise Increased Caution) nationwide, with Level 4 (Do Not Travel) zones in the Northern and Middle Sinai Peninsula and Western Desert near Libya due to terrorism; major tourist hubs remain open.",
         "source": "U.S. Department of State Travel Advisories — Egypt",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/egypt-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "brazil",
@@ -3811,7 +3860,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 4,
         "childcare_quality": 4
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "argentina",
@@ -3880,7 +3930,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 5,
         "childcare_quality": 5
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "chile",
@@ -3949,7 +4000,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 6
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "colombia",
@@ -4018,7 +4070,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 5,
         "childcare_quality": 5
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "peru",
@@ -4041,7 +4094,8 @@
         "Iquitos",
         "Cusco",
         "Huancayo"
-      ]
+      ],
+      "region": "Americas"
     },
     {
       "id": "uruguay",
@@ -4110,7 +4164,8 @@
         "happiness_index": 7,
         "ease_of_doing_business": 6,
         "childcare_quality": 5
-      }
+      },
+      "region": "Americas"
     },
     {
       "id": "panama",
@@ -4133,7 +4188,8 @@
         "La Chorrera",
         "Pacora",
         "Colon"
-      ]
+      ],
+      "region": "Americas"
     },
     {
       "id": "ecuador",
@@ -4156,7 +4212,8 @@
         "Manta",
         "Portoviejo",
         "Loja"
-      ]
+      ],
+      "region": "Americas"
     },
     {
       "id": "dominican_republic",
@@ -4179,7 +4236,8 @@
         "San Francisco de Macoris",
         "La Altagracia",
         "Higuey"
-      ]
+      ],
+      "region": "Americas"
     },
     {
       "id": "georgia",
@@ -4250,7 +4308,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 8,
         "childcare_quality": 5
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "armenia",
@@ -4273,7 +4332,8 @@
         "Abovyan",
         "Artashat",
         "Kapan"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "kazakhstan",
@@ -4296,7 +4356,8 @@
         "Taraz",
         "Pavlodar",
         "Ust-Kamenogorsk"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "israel",
@@ -4373,7 +4434,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) for Israel generally, with Level 4 (Do Not Travel) for Gaza and northern/Gaza border areas due to active armed conflict, missile threats, and terrorism. Note: World Bank homicide rate does not capture war/terrorism risk.",
         "source": "U.S. Department of State Travel Advisories — Israel, the West Bank, and Gaza",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/israel-west-bank-and-gaza-travel-advisory.html"
-      }
+      },
+      "region": "Middle East"
     },
     {
       "id": "saudi_arabia",
@@ -4396,7 +4458,8 @@
         "Khobar",
         "Taif",
         "Tabuk"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "qatar",
@@ -4419,7 +4482,8 @@
         "Al Shahaniya",
         "Madinat ash Shamal",
         "Mesaieed"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "bulgaria",
@@ -4442,7 +4506,8 @@
         "Stara Zagora",
         "Pleven",
         "Sliven"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "slovakia",
@@ -4465,7 +4530,8 @@
         "Banska Bystrica",
         "Trnava",
         "Martin"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "slovenia",
@@ -4488,7 +4554,8 @@
         "Velenje",
         "Novo Mesto",
         "Ptuj"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "montenegro",
@@ -4511,7 +4578,8 @@
         "Bar",
         "Bijelo Polje",
         "Cetinje"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "albania",
@@ -4534,7 +4602,8 @@
         "Fier",
         "Korce",
         "Berat"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "sri_lanka",
@@ -4557,7 +4626,8 @@
         "Gampaha",
         "Kurunegala",
         "Ratnapura"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "luxembourg",
@@ -4580,7 +4650,8 @@
         "Diekirch",
         "Wiltz",
         "Echternach"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "liechtenstein",
@@ -4603,7 +4674,8 @@
         "Mauren",
         "Triesenberg",
         "Ruggell"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "andorra",
@@ -4626,7 +4698,8 @@
         "Ordino",
         "Canillo",
         "Pas de la Casa"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "monaco",
@@ -4649,7 +4722,8 @@
         "Larvotto",
         "Les Revoires",
         "Saint Roman"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "san_marino",
@@ -4672,7 +4746,8 @@
         "Acquaviva",
         "Faetano",
         "Chiesanuova"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "serbia",
@@ -4695,7 +4770,8 @@
         "Zrenjanin",
         "Pancevo",
         "Cacak"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "bosnia_herzegovina",
@@ -4718,7 +4794,8 @@
         "Bijeljina",
         "Brcko",
         "Bihac"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "north_macedonia",
@@ -4741,7 +4818,8 @@
         "Tetovo",
         "Veles",
         "Stip"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "kosovo",
@@ -4764,7 +4842,8 @@
         "Gjilan",
         "Ferizaj",
         "Podujeva"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "ukraine",
@@ -4840,7 +4919,8 @@
         "note": "Active war & martial law: Major governments advise against all travel (Level 4). Civilian airspace is closed; missile/drone threats, curfews, and wartime mobilization restrictions apply.",
         "source": "U.S. Department of State Travel Advisories",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "belarus",
@@ -4916,7 +4996,8 @@
         "note": "Sanctions & arbitrary detention risk: US/UK/EU maintain Level 4 'Do Not Travel' advisories. Western payment cards rarely work, direct EU/UK flights are suspended, and border device checks carry detention risks.",
         "source": "U.S. Department of State Travel Advisories",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html"
-      }
+      },
+      "region": "Europe"
     },
     {
       "id": "moldova",
@@ -4939,7 +5020,8 @@
         "Soroca",
         "Orhei",
         "Comrat"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "jordan",
@@ -4962,7 +5044,8 @@
         "Madaba",
         "Mafraq",
         "Jerash"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "lebanon",
@@ -4991,7 +5074,8 @@
         "note": "US State Dept Level 4 (Do Not Travel): armed conflict, regional hostilities, terrorism, civil unrest, and severe economic/banking crisis. Previous 'warm_europe' template falsely portrayed it as a calm Mediterranean lifestyle destination.",
         "source": "U.S. Department of State Travel Advisories — Lebanon",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/lebanon-travel-advisory.html"
-      }
+      },
+      "region": "Middle East"
     },
     {
       "id": "oman",
@@ -5014,7 +5098,8 @@
         "Seeb",
         "Bawshar",
         "Muttrah"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "bahrain",
@@ -5037,7 +5122,8 @@
         "Isa Town",
         "Sitra",
         "Budaiya"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "kuwait",
@@ -5060,7 +5146,8 @@
         "Jahra",
         "Ahmadi",
         "Mubarak Al-Kabeer"
-      ]
+      ],
+      "region": "Middle East"
     },
     {
       "id": "azerbaijan",
@@ -5083,7 +5170,8 @@
         "Nakchivan",
         "Shaki",
         "Shirvan"
-      ]
+      ],
+      "region": "Europe"
     },
     {
       "id": "uzbekistan",
@@ -5106,7 +5194,8 @@
         "Namangan",
         "Fergana",
         "Nukus"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "kyrgyzstan",
@@ -5129,7 +5218,8 @@
         "Balykchy",
         "Naryn",
         "Talas"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "tajikistan",
@@ -5152,7 +5242,8 @@
         "Panjakent",
         "Konibodom",
         "Isfara"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "turkmenistan",
@@ -5181,7 +5272,8 @@
         "note": "Although rated Level 1 for general street safety, Turkmenistan is one of the world's most closed states: entry requires a government-approved Letter of Invitation, global internet/social media are heavily censored, and the previous 'desert_gulf' template was completely inaccurate.",
         "source": "U.S. Department of State Travel Information — Turkmenistan",
         "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Turkmenistan.html"
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "china",
@@ -5252,7 +5344,8 @@
         "happiness_index": 6,
         "ease_of_doing_business": 6,
         "childcare_quality": 6
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "nepal",
@@ -5275,7 +5368,8 @@
         "Birgunj",
         "Dharan",
         "Janakpur"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "bangladesh",
@@ -5304,7 +5398,8 @@
         "note": "US State Dept Level 2 (Exercise Increased Caution) nationwide, with Level 4 (Do Not Travel) warnings for the Chittagong Hill Tracts, Myanmar border areas, and Cox's Bazar refugee camps due to unrest, crime, and kidnapping.",
         "source": "U.S. Department of State Travel Advisories — Bangladesh",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/bangladesh-travel-advisory.html"
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "pakistan",
@@ -5333,7 +5428,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) zones in Balochistan, Khyber Pakhtunkhwa, and areas near the Line of Control due to terrorism and armed conflict.",
         "source": "U.S. Department of State Travel Advisories — Pakistan",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/pakistan-travel-advisory.html"
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "maldives",
@@ -5356,7 +5452,8 @@
         "Kulhudhuffushi",
         "Thinadhoo",
         "Naifaru"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "cambodia",
@@ -5379,7 +5476,8 @@
         "Kep",
         "Poipet",
         "Kampong Cham"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "laos",
@@ -5402,7 +5500,8 @@
         "Vang Vieng",
         "Phonsavan",
         "Huay Xai"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "brunei",
@@ -5425,7 +5524,8 @@
         "Muara",
         "Jerudong",
         "Sengkurong"
-      ]
+      ],
+      "region": "Asia"
     },
     {
       "id": "myanmar",
@@ -5454,7 +5554,8 @@
         "note": "US State Dept Level 4 (Do Not Travel): widespread civil war and armed conflict following the military coup, arbitrary detention, landmines, and severely degraded infrastructure. Previous 'asia_tropical' template falsely portrayed it as a peaceful budget paradise.",
         "source": "U.S. Department of State Travel Advisories — Burma (Myanmar)",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/burma-travel-advisory.html"
-      }
+      },
+      "region": "Asia"
     },
     {
       "id": "tunisia",
@@ -5477,7 +5578,8 @@
         "Gabes",
         "Ariana",
         "La Marsa"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "algeria",
@@ -5500,7 +5602,8 @@
         "Batna",
         "Setif",
         "Sidi Bel Abbes"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "libya",
@@ -5529,7 +5632,8 @@
         "note": "US State Dept Level 4 (Do Not Travel): active armed conflict, terrorism, civil unrest, kidnapping, unexploded landmines, and no active US embassy presence. Previous 'desert_gulf' template falsely claimed high safety and zero tax.",
         "source": "U.S. Department of State Travel Advisories — Libya",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/libya-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "senegal",
@@ -5552,7 +5656,8 @@
         "Mbour",
         "Touba",
         "Rufisque"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "ghana",
@@ -5575,7 +5680,8 @@
         "Tema",
         "Cape Coast",
         "Obuasi"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "nigeria",
@@ -5604,7 +5710,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) warnings across multiple northern and central states due to violent crime, kidnapping-for-ransom, terrorism, and civil unrest.",
         "source": "U.S. Department of State Travel Advisories — Nigeria",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/nigeria-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "ethiopia",
@@ -5633,7 +5740,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) nationwide, with Level 4 (Do Not Travel) zones in Amhara, Tigray, Afar, and border regions due to armed conflict, civil unrest, kidnapping, and communications disruptions.",
         "source": "U.S. Department of State Travel Advisories — Ethiopia",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ethiopia-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "tanzania",
@@ -5656,7 +5764,8 @@
         "Stone Town",
         "Mbeya",
         "Tanga"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "uganda",
@@ -5685,7 +5794,8 @@
         "note": "US State Dept Level 4 (Do Not Travel): violent crime, terrorism risks in public spaces, civil unrest, localized health outbreak risks, and severe legal risks under the Anti-Homosexuality Act.",
         "source": "U.S. Department of State Travel Advisories — Uganda",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/uganda-travel-advisory.html"
-      }
+      },
+      "region": "Africa"
     },
     {
       "id": "rwanda",
@@ -5708,7 +5818,8 @@
         "Byumba",
         "Cyangugu",
         "Gitarama"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "mauritius",
@@ -5731,7 +5842,8 @@
         "Grand Baie",
         "Flic-en-Flac",
         "Mahebourg"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "seychelles",
@@ -5754,7 +5866,8 @@
         "Grand Anse",
         "Baie Sainte Anne",
         "La Digue"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "madagascar",
@@ -5777,7 +5890,8 @@
         "Toliara",
         "Antsiranana",
         "Nosy Be"
-      ]
+      ],
+      "region": "Africa"
     },
     {
       "id": "fiji",
@@ -5800,7 +5914,8 @@
         "Savusavu",
         "Sigatoka",
         "Levuka"
-      ]
+      ],
+      "region": "Oceania"
     },
     {
       "id": "samoa",
@@ -5823,7 +5938,8 @@
         "Manono",
         "Apolima",
         "Safotu"
-      ]
+      ],
+      "region": "Oceania"
     },
     {
       "id": "tonga",
@@ -5846,7 +5962,8 @@
         "Kolofo'ou",
         "Ma'ufanga",
         "Vaini"
-      ]
+      ],
+      "region": "Oceania"
     },
     {
       "id": "papua_new_guinea",
@@ -5875,7 +5992,8 @@
         "note": "US State Dept Level 3 (Reconsider Travel) due to high violent crime, armed robbery, tribal violence in the Highlands, civil unrest, and maritime piracy.",
         "source": "U.S. Department of State Travel Advisories — Papua New Guinea",
         "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/papua-new-guinea-travel-advisory.html"
-      }
+      },
+      "region": "Oceania"
     },
     {
       "id": "vanuatu",
@@ -5898,7 +6016,8 @@
         "Lakatoro",
         "Lenakel",
         "Port Olry"
-      ]
+      ],
+      "region": "Oceania"
     },
     {
       "id": "mongolia",
@@ -5921,7 +6040,8 @@
         "Nalaikh",
         "Bayankhongor",
         "Ulaangom"
-      ]
+      ],
+      "region": "Asia"
     }
   ]
 }

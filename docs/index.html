@@ -10,7 +10,7 @@
   <meta property="og:title" content="Country Compass">
   <meta property="og:description" content="A just-for-fun country matcher: set your priorities and rank 120 countries using 26 public-dataset indicators and 6 subjective estimates.">
   <meta property="og:url" content="https://kazulak.github.io/country-compatibility/">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <div class="app-container">
@@ -62,13 +62,34 @@
           </div>
           <div class="search-filter-controls">
             <input type="text" id="search-country" class="search-input" placeholder="Search country by name..." aria-label="Search country">
-            <select id="filter-score" class="filter-select" aria-label="Filter by minimum match score">
-              <option value="0">Show all matches</option>
-              <option value="90">Show 90%+ matches</option>
-              <option value="80">Show 80%+ matches</option>
-              <option value="70">Show 70%+ matches</option>
-              <option value="60">Show 60%+ matches</option>
-            </select>
+            <div class="filter-row">
+              <select id="filter-score" class="filter-select" aria-label="Filter by minimum match score">
+                <option value="0">All scores</option>
+                <option value="90">90%+ match</option>
+                <option value="80">80%+ match</option>
+                <option value="70">70%+ match</option>
+                <option value="60">60%+ match</option>
+              </select>
+              <select id="filter-region" class="filter-select" aria-label="Filter by region">
+                <option value="all">All regions</option>
+                <option value="Europe">Europe</option>
+                <option value="Asia">Asia</option>
+                <option value="Americas">Americas</option>
+                <option value="Middle East">Middle East</option>
+                <option value="Africa">Africa</option>
+                <option value="Oceania">Oceania</option>
+              </select>
+            </div>
+            <div class="quick-filters">
+              <label class="quick-filter-chip">
+                <input type="checkbox" id="filter-safe-only">
+                Hide Level 3/4 advisories
+              </label>
+              <label class="quick-filter-chip">
+                <input type="checkbox" id="filter-coastal">
+                Coastal only
+              </label>
+            </div>
           </div>
           <label class="template-toggle">
             <input type="checkbox" id="include-templates">
@@ -80,11 +101,12 @@
         </div>
       </section>
 
-      <!-- Details Panel: Map & Country Details -->
-      <section id="details-panel" class="details-panel panel-with-tabs" aria-label="Country map and details">
+      <!-- Details Panel: Map, Country Details & Side-by-Side Comparison -->
+      <section id="details-panel" class="details-panel panel-with-tabs" aria-label="Country map, details and comparison">
         <div class="rankings-tabs" role="tablist" aria-label="Right panel view">
           <button type="button" class="tab-btn active" id="tab-map" role="tab" aria-selected="true" aria-controls="map-view">🗺 Map</button>
           <button type="button" class="tab-btn" id="tab-details" role="tab" aria-selected="false" aria-controls="details-view">📄 Details</button>
+          <button type="button" class="tab-btn" id="tab-compare" role="tab" aria-selected="false" aria-controls="compare-view">⚖ Compare (0)</button>
         </div>
         <div id="map-view" class="map-view" role="tabpanel" aria-labelledby="tab-map"></div>
         <div id="details-view" class="details-view" role="tabpanel" aria-labelledby="tab-details" hidden>
@@ -97,6 +119,7 @@
             <p>Select a country from the rankings list to see how it matches your priorities, with pros &amp; cons and visa notes.</p>
           </div>
         </div>
+        <div id="compare-view" class="compare-view" role="tabpanel" aria-labelledby="tab-compare" hidden></div>
       </section>
 
     </main>
@@ -129,6 +152,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/life.js?v=11"></script>
+  <script type="module" src="js/life.js?v=12"></script>
 </body>
 </html>
